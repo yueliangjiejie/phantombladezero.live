@@ -1,7 +1,7 @@
 // Generated configuration seam. Application code imports src/config/game.ts.
 export const generatedGameConfig = {
   siteName: 'Phantom Blade Zero Guide',
-  domain: 'phantombladezero.gg',
+  domain: 'phantombladezero.live',
   gameFullName: 'Phantom Blade Zero',
   gameShortName: 'PBZ',
   tagline: 'Walkthroughs, boss guides, builds, and a living reference for Phantom Blade Zero.',

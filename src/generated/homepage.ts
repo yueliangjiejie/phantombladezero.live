@@ -28,7 +28,7 @@ export const generatedHomeBlocks = [
           'Combat basics, the 66-day structure, and what to do first — the pillar guide for new assassins.',
         readingTime: '5 min',
         tag: 'PILLAR',
-        tagTone: 'red',
+        tagTone: 'amber',
       },
     ],
   },

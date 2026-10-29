@@ -3,7 +3,7 @@
   "game": "Phantom Blade Zero",
   "genre": ["dark wuxia action RPG guide"],
   "world": ["dark wuxia", "kungfu punk"],
-  "artStyle": ["ink wash", "crimson accent on dark surfaces"],
+  "artStyle": ["ink-black surfaces", "calligraphy gold accent"],
   "mood": ["sharp", "cinematic", "readable"],
   "contentDensity": "medium",
   "primaryUserTasks": ["find boss strategies", "follow the walkthrough", "compare builds"],
@@ -12,8 +12,8 @@
   "evidence": [
     {
       "sourceType": "official-store",
-      "source": "S-GAME official Phantom Blade Zero trailers and State of Play gameplay, 2026",
-      "observation": "Dark ink-wash wuxia art direction with heavy crimson reds; cinematic slasher combat; launch Oct 29, 2026 on PS5 and PC."
+      "source": "pbz.s-game.com official site, color-sampled Oct 2026",
+      "observation": "Near-black surfaces with ink-smoke texture, calligraphy gold accent (#E3BF73) on titles, borders, and buttons; dark ink-brown button fill; launch Oct 29, 2026 on PS5 and PC."
     }
   ]
 }

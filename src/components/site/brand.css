@@ -14,9 +14,9 @@
  * accents (it's the text/icon color that sits ON the brand color).
  */
 :root {
-  --brand-primary: #b91c1c; /* crimson — PBZ ink-and-blood art direction */
-  --brand-primary-dim: #7f1212; /* darker tint for gradient/hover */
-  --brand-on-primary: #ffffff; /* ink on the brand color */
+  --brand-primary: #e3bf73; /* official-site gold, sampled from pbz.s-game.com */
+  --brand-primary-dim: #b08d4f; /* deeper gold for gradient/hover */
+  --brand-on-primary: #231c14; /* dark ink-brown on the gold, per official buttons */
 }
 
 /* Map the brand knob into the Tailwind color utilities. `inline` lets the
