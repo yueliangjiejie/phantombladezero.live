@@ -3,7 +3,7 @@ import { getGuideCategories } from '@/config/guides-content';
 
 /**
  * /llms.txt — generated at build time from the same config that drives the
- * site (gameConfig + content/guides/**), so the version stamp and guide list
+ * site (gameConfig + content/guides/**), so the game facts and guide list
  * never drift from the rest of the site. Prose blocks that have no structured source
  * (sourcing policy, the about paragraph, affiliation) live here as the source
  * of truth — edit them for your game.
@@ -22,7 +22,7 @@ const SITE = gameConfig.origin;
 const REFERENCE: { label: string; path: string }[] = [
   { label: 'FAQ', path: '/faq' },
   { label: 'System requirements', path: '/system-requirements' },
-  { label: 'Troubleshooting', path: '/troubleshooting' },
+  { label: 'Official support', path: '/support' },
   { label: 'About + sourcing policy', path: '/about' },
   { label: 'Contact', path: '/contact' },
   { label: 'Sitemap', path: '/sitemap.xml' },
@@ -47,14 +47,14 @@ function buildLlmsTxt(): string {
   return `# ${gameConfig.siteName} — ${gameConfig.domain}
 
 > Independent fan site for ${gameConfig.gameFullName} (${gameConfig.disclaimer.publisher}).
-> All content version-stamped against the patch it was last verified on.
-> Currently tracking v${gameConfig.gameVersion}.
+> Official facts link to their source pages; historical gameplay previews are dated.
+> The source review date does not indicate final-game testing.
 
 ## Sourcing policy
 
-No fabricated facts. Every value is verified against an in-game screen or
-an official source before it ships. Patch summaries quote official
-announcements and pages retain their validation version.
+Official facts link to S-GAME pages or official stores. Historical previews
+are labelled with their publication dates and are not presented as final-build
+guides. We do not invent stats, rankings, or drop locations.
 
 ## Guides
 

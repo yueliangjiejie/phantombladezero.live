@@ -9,18 +9,13 @@ import { setRequestLocale } from 'next-intl/server';
 import { gameConfig } from '@/config/game';
 import { locales } from '@/config/locale';
 
-// force-static: SiteShell renders a footer column from getGuideCategories(),
-// which reads the filesystem at call time. On Cloudflare Workers there is no fs
-// at runtime, so this page must be pre-rendered — otherwise it is served as a
-// runtime render and the guides footer/nav silently comes back empty.
-// Pair with staticAssetsIncrementalCache in open-next.config.ts.
 export const dynamic = 'force-static';
 
 export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-const DESCRIPTION = `About ${gameConfig.domain} — an independent ${gameConfig.gameFullName} guide site. Our editorial standards, sourcing policy, and what we won't publish.`;
+const DESCRIPTION = `About ${gameConfig.domain} — an independent ${gameConfig.gameFullName} reference with cited official sources and dated preview coverage.`;
 
 export async function generateMetadata({
   params,
@@ -43,116 +38,73 @@ export default async function AboutPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const zh = locale === 'zh';
 
   return (
     <PageRoot>
       <PageFrame
         activeHref="/about"
         breadcrumbs={[
-          { label: locale === 'zh' ? '首页' : 'Home', href: '/' },
-          { label: locale === 'zh' ? '关于' : 'About', href: '/about' },
+          { label: zh ? '首页' : 'Home', href: '/' },
+          { label: zh ? '关于本站' : 'About', href: '/about' },
         ]}
       >
         <SectionTitle
           as="h1"
-          eyebrow={locale === 'zh' ? '关于本站' : 'About'}
-          title={
-            locale === 'zh'
-              ? `关于 ${gameConfig.domain}`
-              : `About ${gameConfig.domain}`
-          }
+          eyebrow={zh ? '关于本站' : 'About'}
+          title={`About ${gameConfig.domain}`}
         />
-
         <p className="site-body-lg text-site-on-surface-variant max-w-[70ch]">
-          {locale === 'zh' ? (
-            `${gameConfig.domain} 是一个独立的《影之刃零》非官方玩家站，提供攻略、版本动态与经核实的游戏资料。`
-          ) : (
-            <>
-              {gameConfig.domain} is an independent, unofficial fan site for{' '}
-              {gameConfig.gameFullName}. We write guides, track updates, and
-              maintain a verified reference for the game.
-            </>
-          )}
+          {zh
+            ? `${gameConfig.domain} 是独立的《影之刃零》非官方资料站。我们整理公开的官方信息，并对历史实机演示标注原始日期。本站与 S-GAME 无隶属、背书或赞助关系。`
+            : `${gameConfig.domain} is an independent, unofficial reference site for ${gameConfig.gameFullName}. We organize public official information and label historical gameplay previews with their original dates. We are not affiliated with, endorsed by, or sponsored by S-GAME.`}
         </p>
 
         <h2 className="site-headline-md text-site-on-surface mt-12">
-          {locale === 'zh' ? '资料核实原则' : 'Our sourcing policy'}
+          {zh ? '资料来源与边界' : 'Sources and limits'}
         </h2>
-        <p className="site-body-md text-site-on-surface-variant mt-3 max-w-[70ch]">
-          {locale === 'zh' ? (
-            <>
-              我们只发布经过游戏内画面核对的数据。尚未确认的内容会标记为{' '}
-              <code>[待核实]</code>，不会猜测；发现错误时会公开更正并记录变更。
-            </>
-          ) : (
-            <>
-              We never publish a champion stat, skill value, or tier rating that
-              we haven&apos;t verified ourselves against the in-game screen.
-              Where a value is missing, you&apos;ll see <code>[TBD]</code>{' '}
-              instead of a guess. If we make a mistake we fix it visibly and
-              link the diff in the patch log.
-            </>
-          )}
-        </p>
-
-        <h2 className="site-headline-md text-site-on-surface mt-12">
-          {locale === 'zh' ? (
-            '本站不会发布'
-          ) : (
-            <>What you won&apos;t find here</>
-          )}
-        </h2>
-        <ul className="site-body-md text-site-on-surface-variant mt-3 list-disc space-y-2 pl-6">
+        <ul className="site-body-md text-site-on-surface-variant mt-3 max-w-[70ch] list-disc space-y-3 pl-6">
           <li>
-            {locale === 'zh'
-              ? '编造或未经核实、却包装成权威结论的数据。'
-              : 'Made-up numbers dressed up to look authoritative.'}
+            {zh
+              ? '游戏发售、平台、版本内容与 PC 配置等事实链接到 S-GAME 官方页面，并标明公告日期。'
+              : 'Facts such as release, platforms, editions, and PC requirements link to S-GAME pages and include publication dates.'}
           </li>
           <li>
-            {locale === 'zh'
-              ? '把其他游戏或旧版本的数据标成当前数据。'
-              : 'Stats from a different game or version re-labelled as current.'}
+            {zh
+              ? '旧实机演示只说明当时公开展示的内容，不据此推断正式版招式、数值、掉落或通关打法。'
+              : 'Older gameplay previews describe what was shown at the time; they are not used to infer final-release moves, stats, drops, or boss strategies.'}
           </li>
           <li>
-            {locale === 'zh' ? (
-              '仅凭主观印象给出排名；版本更新后会先复核再发布。'
-            ) : (
-              <>
-                Ratings based on vibes; we wait for a patch&apos;s dust to
-                settle.
-              </>
-            )}
+            {zh
+              ? '没有官方依据或可复核实机证据时，不编造武器属性、掉落位置、排行榜或性能认证。'
+              : 'We do not invent weapon stats, drop locations, tier rankings, or performance certifications without official sources or reproducible in-game evidence.'}
+          </li>
+          <li>
+            {zh
+              ? '页面的“最近核对”表示核对了所列来源页面，不表示该条目已经在游戏正式版中实测。'
+              : 'A “source reviewed” date means the linked source was checked; it does not mean the claim was tested in the final game.'}
           </li>
         </ul>
 
         <h2 className="site-headline-md text-site-on-surface mt-12">
-          {locale === 'zh' ? '声明' : 'Disclosure'}
+          {zh ? '官方来源' : 'Official source'}
         </h2>
         <p className="site-body-md text-site-on-surface-variant mt-3 max-w-[70ch]">
-          {locale === 'zh' ? (
-            <>
-              {gameConfig.domain} 是独立的玩家站，与{' '}
-              {gameConfig.disclaimer.publisher} 无隶属、背书或赞助关系。
-              {gameConfig.disclaimer.trademarkOwners} 官方新闻与公告请查看
-            </>
-          ) : (
-            <>
-              {gameConfig.domain} is an independent fan-made site. We are not
-              affiliated with, endorsed by, or sponsored by{' '}
-              {gameConfig.disclaimer.publisher}.{' '}
-              {gameConfig.disclaimer.trademarkOwners} For official news and
-              announcements, see the official site at
-            </>
-          )}{' '}
+          {zh
+            ? '游戏新闻、公告和产品资料请以'
+            : 'For game news, announcements, and product information, refer to'}{' '}
           <a
-            href="https://pbz.s-game.com/"
+            href="https://pbz.s-game.com/zh-CN/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-site-primary underline underline-offset-4"
           >
-            pbz.s-game.com
+            S-GAME 官方中文网站
           </a>
-          .
+          。
+          {zh
+            ? '《影之刃零》及相关标识的权利归属以官方页面声明为准。'
+            : 'Rights to Phantom Blade Zero and related marks are as stated on the official site.'}
         </p>
       </PageFrame>
     </PageRoot>

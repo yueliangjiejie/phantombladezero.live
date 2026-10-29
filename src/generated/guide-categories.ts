@@ -2,44 +2,20 @@
 export const generatedGuideCategories = [
   {
     slug: 'guide',
-    title: 'Getting Started',
+    title: 'Game information',
     iconKey: 'BookOpen',
-    overviewDescription: 'Beginner-friendly walkthroughs to get you up to speed fast.',
+    overviewDescription: 'Release, editions, platforms, and an official-source timeline.',
   },
   {
     slug: 'bosses',
-    title: 'Bosses',
+    title: 'Official boss previews',
     iconKey: 'Swords',
-    overviewDescription: 'Boss mechanics, attack patterns, and kill strategies.',
+    overviewDescription: 'Mechanics shown in dated public previews, clearly separated from final-release facts.',
   },
   {
-    slug: 'tier-list',
-    title: 'Tier Lists',
-    iconKey: 'Trophy',
-    overviewDescription: 'Ranked picks for every meta decision, updated each patch.',
-  },
-  {
-    slug: 'codes',
-    title: 'Codes',
-    iconKey: 'Code2',
-    overviewDescription: 'Working redemption codes and how to claim them.',
-  },
-  {
-    slug: 'maps',
-    title: 'Maps & Areas',
-    iconKey: 'Map',
-    overviewDescription: 'Area maps, locations, and where to find what.',
-  },
-  {
-    slug: 'skills',
-    title: 'Skills',
+    slug: 'combat',
+    title: 'Combat previews',
     iconKey: 'Flame',
-    overviewDescription: 'Skill builds and ability breakdowns.',
-  },
-  {
-    slug: 'items',
-    title: 'Items',
-    iconKey: 'Package',
-    overviewDescription: 'Item stats, drops, and usage.',
+    overviewDescription: 'Weapons and combat elements shown in official pre-release gameplay.',
   },
 ] as const;

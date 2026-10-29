@@ -31,11 +31,7 @@ export type GameConfig = {
   coverImage?: string;
   /** A clean gameplay screenshot for the gameplay-panel hero. */
   gameplayImage?: string;
-  heroStyle?:
-    | 'cover-split'
-    | 'gameplay-panel'
-    | 'video-center'
-    | 'text-only';
+  heroStyle?: 'cover-split' | 'gameplay-panel' | 'video-center' | 'text-only';
   trailerUrl?: string;
   game?: {
     description?: string;
@@ -59,7 +55,7 @@ const footerExtras: FooterLinkGroup[] = [
     links: [
       { label: 'FAQ', href: '/faq' },
       { label: 'System requirements', href: '/system-requirements' },
-      { label: 'Troubleshooting', href: '/troubleshooting' },
+      { label: 'Official support', href: '/support' },
     ],
   },
   {

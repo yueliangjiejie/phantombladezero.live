@@ -9,18 +9,13 @@ import { setRequestLocale } from 'next-intl/server';
 import { gameConfig } from '@/config/game';
 import { locales } from '@/config/locale';
 
-// force-static: SiteShell renders a footer column from getGuideCategories(),
-// which reads the filesystem at call time. On Cloudflare Workers there is no fs
-// at runtime, so this page must be pre-rendered — otherwise it is served as a
-// runtime render and the guides footer/nav silently comes back empty.
-// Pair with staticAssetsIncrementalCache in open-next.config.ts.
 export const dynamic = 'force-static';
 
 export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-const DESCRIPTION = `Frequently asked questions about ${gameConfig.gameFullName}: releases, system requirements, and how this guide site works.`;
+const DESCRIPTION = `Frequently asked questions about ${gameConfig.gameFullName}, its published specifications, and the sources used by this fan reference.`;
 
 export async function generateMetadata({
   params,
@@ -43,71 +38,75 @@ export default async function FaqPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const zh = locale === 'zh';
 
   return (
     <PageRoot>
       <PageFrame
         activeHref="/faq"
         breadcrumbs={[
-          { label: locale === 'zh' ? '首页' : 'Home', href: '/' },
-          { label: locale === 'zh' ? '常见问题' : 'FAQ', href: '/faq' },
+          { label: zh ? '首页' : 'Home', href: '/' },
+          { label: zh ? '常见问题' : 'FAQ', href: '/faq' },
         ]}
       >
         <SectionTitle
           as="h1"
-          eyebrow={locale === 'zh' ? '常见问题' : 'FAQ'}
-          title={
-            locale === 'zh'
-              ? '影之刃零常见问题'
-              : `${gameConfig.gameFullName} FAQ`
-          }
+          eyebrow={zh ? '常见问题' : 'FAQ'}
+          title={zh ? '影之刃零常见问题' : `${gameConfig.gameFullName} FAQ`}
         />
-
         <FaqAccordion
           items={
-            locale === 'zh'
+            zh
               ? [
                   {
                     q: '《影之刃零》已经发售了吗？',
-                    a: `已于 ${gameConfig.eaLaunchDate} 发售。本指南目前记录的版本为 v${gameConfig.gameVersion}。`,
+                    a: '已发售。S-GAME 官方网站列出的发售日期为 2026 年 10 月 29 日。',
                   },
                   {
-                    q: '本站资料来自哪里？',
-                    a: '资料仅依据游戏内画面和官方公告。我们不会把其他游戏或版本的数据当作当前数据，也不会采用未经核实的传闻。尚未确认的内容会标记为待核实。',
+                    q: '游戏有哪些平台？',
+                    a: '官方页面列出 PlayStation 5、Steam 和 Epic Games Store。具体地区可购买情况及价格请查看对应商店。',
                   },
                   {
-                    q: '本站多久更新一次？',
-                    a: '每次重要更新后都会尽快复核；每篇页面会注明最近核对所依据的游戏版本。',
+                    q: '基础版和豪华版有什么区别？',
+                    a: '官方版本说明：两版均含完整游戏；豪华版另含两套服装、数字美术设定集和数字原声带。预购赠品也可通过游戏进程获得。详情见游戏介绍页面的官方链接。',
                   },
                   {
-                    q: '我可以投稿吗？',
-                    a: '可以。请通过“联系”页面提交游戏内数据截图或更正建议。',
+                    q: '本站攻略是正式版实测吗？',
+                    a: '目前本站发布的是带官方来源的游戏信息和历史公开演示整理，不代表我们已实测正式版攻略。历史演示会明确标注日期。',
+                  },
+                  {
+                    q: '如何联系游戏客服？',
+                    a: '账号、购买和运行问题请通过 S-GAME 官方客服表单提交，见“官方客服”页面。',
                   },
                   {
                     q: `本站与 ${gameConfig.disclaimer.publisher} 有关联吗？`,
-                    a: `没有。${gameConfig.domain} 是非官方玩家站；官方网站为 pbz.s-game.com。${gameConfig.disclaimer.trademarkOwners}`,
+                    a: `没有。本站是非官方资料站，未获 S-GAME 背书或赞助。官方信息请查看 pbz.s-game.com。`,
                   },
                 ]
               : [
                   {
                     q: `Is ${gameConfig.gameFullName} out?`,
-                    a: `${gameConfig.gameFullName} launched on ${gameConfig.eaLaunchDate}. This site currently tracks version v${gameConfig.gameVersion}.`,
+                    a: 'Yes. The official S-GAME site lists October 29, 2026 as the release date.',
                   },
                   {
-                    q: 'Where do your facts come from?',
-                    a: 'Only from the in-game screens and official announcements. We never use values from a different game or version, or community rumours. If a value is missing, the page shows [TBD] until verified.',
+                    q: 'Which platforms are listed?',
+                    a: 'The official site lists PlayStation 5, Steam, and the Epic Games Store. Check each store for regional availability and pricing.',
                   },
                   {
-                    q: 'How often do you update?',
-                    a: 'Each major update gets reviewed within a few days, and every page is stamped with the version it was last validated against.',
+                    q: 'What is included in the Basic and Deluxe editions?',
+                    a: 'The official edition overview says both include the full game. Deluxe adds two outfits, a digital artbook, and a digital soundtrack. The preorder bonuses can also be obtained through game progression. See the linked official details in the game overview.',
                   },
                   {
-                    q: 'Can I contribute?',
-                    a: 'Yes — see /contact for the email address. We accept screenshots of in-game data and corrections.',
+                    q: 'Are these guides tested in the final game?',
+                    a: 'This site currently publishes official-source game information and summaries of historical public previews; it does not claim to have tested final-release guides. Preview articles are dated.',
+                  },
+                  {
+                    q: 'How do I contact game support?',
+                    a: 'For account, purchase, and technical issues, submit a request using the S-GAME official support form linked from the Support page.',
                   },
                   {
                     q: `Is this site affiliated with ${gameConfig.disclaimer.publisher}?`,
-                    a: `No. ${gameConfig.domain} is an unofficial fan site — the official site is pbz.s-game.com. ${gameConfig.disclaimer.trademarkOwners}`,
+                    a: `No. This is an unofficial reference site and is not endorsed or sponsored by S-GAME. See pbz.s-game.com for official information.`,
                   },
                 ]
           }

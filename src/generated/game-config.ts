@@ -4,19 +4,13 @@ export const generatedGameConfig = {
   domain: 'phantombladezero.live',
   gameFullName: 'Phantom Blade Zero',
   gameShortName: 'PBZ',
-  tagline: 'Walkthroughs, boss guides, builds, and a living reference for Phantom Blade Zero.',
-  gameVersion: '1.0.0',
-  statusBadge: 'Just launched',
+  tagline: 'Officially sourced information, PC requirements, and clearly dated previews for Phantom Blade Zero.',
+  gameVersion: '',
   eaLaunchDate: '2026-10-29',
-  steamAppId: '',
-  heroFacts: [
-    { label: 'Out now · Oct 29, 2026' },
-    { label: 'PS5 & PC' },
-    { label: 'Action RPG · Wuxia' },
-    { label: 'By S-GAME' },
-  ],
-  playUrl: '', // TODO: paste Steam store URL after purchase
-  playLabel: 'Play now',
+  steamAppId: '4115450',
+  heroFacts: [],
+  playUrl: 'https://store.steampowered.com/app/4115450/Phantom_Blade_Zero/',
+  playLabel: 'View on Steam',
   social: {},
   contactEmail: 'contact@phantombladezero.live',
   coverImage: '/media/phantom-blade-zero-key-art.jpg',
@@ -24,8 +18,8 @@ export const generatedGameConfig = {
   heroStyle: 'cover-split',
   trailerUrl: '',
   game: {
-    genre: ['Action RPG', 'Wuxia'],
-    platforms: ['PS5', 'PC (Steam)', 'PC (Epic)'],
+    genre: ['Action-adventure RPG', 'Wuxia'],
+    platforms: ['PS5', 'PC (Steam)', 'PC (Epic Games Store)'],
   },
   nav: [
     { label: 'Guides', href: '/guides' },
@@ -35,6 +29,6 @@ export const generatedGameConfig = {
   disclaimer: {
     publisher: 'S-GAME',
     trademarkOwners:
-      'Phantom Blade Zero and all related logos, character names, and trademarks are property of S-GAME. This is an unofficial fan site.',
+      'Phantom Blade Zero and related marks are identified on the official site as property of PARAWULIN PRODUCTION LIMITED. This is an unofficial fan site.',
   },
 } as const;

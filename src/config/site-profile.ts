@@ -28,13 +28,13 @@ export type NavigationGroup = {
 };
 
 export type DataStatus = {
-  /** Short label before the version, e.g. "Tracked build". */
+  /** Short label for the source review date. */
   label: string;
-  /** Optional ISO date for the last manual/data verification. */
+  /** Optional ISO date for the last manual source review. */
   verifiedAt?: string;
   /** Explains the provenance without claiming more than the site can prove. */
   sourceLabel?: string;
-  /** Optional patch notes or methodology destination. */
+  /** Optional methodology destination. */
   changelogHref?: string;
   changelogLabel?: string;
 };
@@ -46,16 +46,12 @@ export type SiteProfile = {
   readonly dataStatus?: Readonly<DataStatus>;
 };
 
-/**
- * Template default: retain the current wiki portal, add a lightweight global
- * version/status strip, and keep larger product capabilities opt-in.
- */
 export const siteProfile: SiteProfile = {
   shellPreset: 'wiki',
   features: {
     search: false,
     patchStatus: true,
-    entities: true,
+    entities: false,
     tools: false,
     saveImport: false,
     community: false,
@@ -69,8 +65,11 @@ export const siteProfile: SiteProfile = {
     },
   ],
   dataStatus: {
-    label: 'Tracked build',
-    sourceLabel: 'Version-stamped guides',
+    label: 'Source review',
+    sourceLabel: 'Official S-GAME pages',
+    verifiedAt: '2026-10-30',
+    changelogHref: '/about',
+    changelogLabel: 'Sourcing policy',
   },
 };
 

@@ -204,32 +204,17 @@ export function getGuideCategories(locale = 'en'): GuideCategoryGroup[] {
     ...(locale === 'zh'
       ? ({
           guide: {
-            title: '入门指南',
-            overviewDescription: '适合新玩家的流程与基础指引。',
+            title: '游戏资料',
+            overviewDescription: '发售、版本、平台和官方资料时间线。',
           },
           bosses: {
-            title: 'Boss 攻略',
-            overviewDescription: 'Boss 机制、招式与应对策略。',
+            title: '官方 Boss 演示',
+            overviewDescription:
+              '注明发布日期的公开演示资料，不代表正式版打法。',
           },
-          'tier-list': {
-            title: '强度榜',
-            overviewDescription: '根据版本实测整理的推荐与排名。',
-          },
-          codes: {
-            title: '兑换码',
-            overviewDescription: '可用兑换码及领取方式。',
-          },
-          maps: {
-            title: '地图与区域',
-            overviewDescription: '区域地图、地点与探索指引。',
-          },
-          skills: {
-            title: '技能',
-            overviewDescription: '技能搭配与能力解析。',
-          },
-          items: {
-            title: '物品',
-            overviewDescription: '物品属性、获取方式与用途。',
+          combat: {
+            title: '战斗演示资料',
+            overviewDescription: '整理官方预发布实机画面并注明其历史性质。',
           },
         }[cat.slug] ?? {})
       : {}),

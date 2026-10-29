@@ -6,21 +6,17 @@ import {
 import { SectionTitle } from '@/components/site/ui';
 import { setRequestLocale } from 'next-intl/server';
 
+import { Link } from '@/core/i18n/navigation';
 import { gameConfig } from '@/config/game';
 import { locales } from '@/config/locale';
 
-// force-static: SiteShell renders a footer column from getGuideCategories(),
-// which reads the filesystem at call time. On Cloudflare Workers there is no fs
-// at runtime, so this page must be pre-rendered — otherwise it is served as a
-// runtime render and the guides footer/nav silently comes back empty.
-// Pair with staticAssetsIncrementalCache in open-next.config.ts.
 export const dynamic = 'force-static';
 
 export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-const DESCRIPTION = `Contact ${gameConfig.domain} — submit a correction, share verified in-game data, or report a bug on the site.`;
+const DESCRIPTION = `Contact ${gameConfig.domain} with a correction to a cited source or a problem with this website.`;
 
 export async function generateMetadata({
   params,
@@ -43,26 +39,28 @@ export default async function ContactPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const zh = locale === 'zh';
 
   return (
     <PageRoot>
       <PageFrame
         activeHref="/contact"
         breadcrumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Contact', href: '/contact' },
+          { label: zh ? '首页' : 'Home', href: '/' },
+          { label: zh ? '联系本站' : 'Contact', href: '/contact' },
         ]}
       >
         <SectionTitle
           as="h1"
-          eyebrow="Contact"
-          title={`Contact ${gameConfig.domain}`}
+          eyebrow={zh ? '联系' : 'Contact'}
+          title={
+            zh ? `联系 ${gameConfig.domain}` : `Contact ${gameConfig.domain}`
+          }
         />
-
         <p className="site-body-lg text-site-on-surface-variant max-w-[70ch]">
-          The best way to reach us is email. We read everything; we reply to
-          anything that contains screenshots of in-game numbers, a draft log, or
-          a clear bug report.
+          {zh
+            ? '欢迎报告本站页面中的来源链接错误、信息更正或网站故障。请附上页面地址和可公开核实的来源。游戏账号、购买或运行问题请使用 S-GAME 官方客服表单；本站无法处理游戏内问题。'
+            : 'Report a broken source link, factual correction, or problem with this website. Include the page URL and a source that can be checked publicly. For game account, purchase, or technical issues, use S-GAME’s official support form; this site cannot handle in-game issues.'}
         </p>
 
         <div className="border-site-outline-variant bg-site-surface-container mt-8 rounded-lg border p-6">
@@ -76,15 +74,35 @@ export default async function ContactPage({
         </div>
 
         <h2 className="site-headline-md text-site-on-surface mt-12">
-          What helps
+          {zh ? '更正建议请附上' : 'For a correction, include'}
         </h2>
         <ul className="site-body-md text-site-on-surface-variant mt-3 list-disc space-y-2 pl-6">
           <li>
-            Screenshots of the in-game champion screen with stats visible.
+            {zh
+              ? '需要更正的本站页面链接。'
+              : 'The URL of the page that needs correction.'}
           </li>
-          <li>Patch version (we version-stamp everything).</li>
-          <li>A URL on this site you want corrected, if applicable.</li>
+          <li>
+            {zh
+              ? '对应的官方公告或商店来源链接，以及发布日期（如有）。'
+              : 'The official announcement or store link, with its publication date if available.'}
+          </li>
+          <li>
+            {zh
+              ? '如反馈网站故障，请描述问题及复现步骤。'
+              : 'For a website issue, describe the problem and how to reproduce it.'}
+          </li>
         </ul>
+        <p className="site-body-md text-site-on-surface-variant mt-6">
+          {zh ? '游戏问题请前往' : 'For game issues, visit'}{' '}
+          <Link
+            href="/support"
+            className="text-site-primary underline underline-offset-4"
+          >
+            {zh ? '官方客服说明' : 'official support information'}
+          </Link>
+          。
+        </p>
       </PageFrame>
     </PageRoot>
   );

@@ -114,14 +114,11 @@ export default async function TermsOfServicePage({
                 Game Information &amp; Accuracy
               </h2>
               <p className="site-body-md text-site-on-surface-variant mb-4">
-                {gameConfig.gameFullName}
-                {gameConfig.statusBadge
-                  ? ` is in ${gameConfig.statusBadge}`
-                  : ''}
-                . Class balance, upgrades, builds, weapons, and other game
-                systems change frequently. We update our guides as new
-                information becomes available, but at any given moment some
-                content may be outdated or incorrect.
+                {gameConfig.gameFullName} information on this site is based on
+                cited official pages and dated public previews. A preview may
+                not match the final release, and official information can
+                change. We do not claim that preview notes are final-build
+                guides.
               </p>
               <p className="site-body-md text-site-on-surface-variant">
                 Use our guides as a starting point for your own play and

@@ -101,10 +101,9 @@ export default async function PrivacyPolicyPage({
                   <strong className="text-site-on-surface">
                     Anonymous analytics
                   </strong>{' '}
-                  — page views, country, device type, and referrer, through
-                  Plausible, Google Analytics and/or Microsoft Clarity if those
-                  are enabled. No personally identifying information is
-                  collected by us.
+                  — page views and aggregated visit information through
+                  Plausible. Google Analytics and Microsoft Clarity are only
+                  loaded if their corresponding site settings are configured.
                 </li>
                 <li>
                   <strong className="text-site-on-surface">Server logs</strong>{' '}
@@ -127,8 +126,9 @@ export default async function PrivacyPolicyPage({
                   <strong className="text-site-on-surface">
                     Analytics cookies
                   </strong>{' '}
-                  set by Google Analytics or Microsoft Clarity to count unique
-                  visits.
+                  Plausible is configured for aggregate site analytics. Google
+                  Analytics or Microsoft Clarity may set cookies if enabled in
+                  site settings.
                 </li>
                 <li>
                   <strong className="text-site-on-surface">

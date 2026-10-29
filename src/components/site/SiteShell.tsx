@@ -149,7 +149,7 @@ function SiteFooter({
             links: [
               { label: '常见问题', href: '/faq' },
               { label: '系统需求', href: '/system-requirements' },
-              { label: '故障排查', href: '/troubleshooting' },
+              { label: '官方客服', href: '/support' },
             ],
           },
           {
@@ -288,7 +288,7 @@ export function SiteShell({
       {...uiDataAttributes}
     >
       <SiteHeader activeHref={activeHref} navItems={navItems} locale={locale} />
-      <PatchBar />
+      <PatchBar locale={locale} />
       <main>{children}</main>
       <SiteFooter entityKinds={entityKinds} locale={locale} />
     </div>
@@ -353,8 +353,7 @@ export function EarlyAccessNote({ children }: { children?: ReactNode }) {
         {gameConfig.statusBadge.toUpperCase()}
       </span>
       <span>
-        {children ??
-          `Site content is version-stamped against ${gameConfig.gameShortName} v${gameConfig.gameVersion}.`}
+        {children ?? `Official source pages reviewed on October 30, 2026.`}
       </span>
     </div>
   );

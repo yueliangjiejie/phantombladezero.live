@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { DragScrollRow } from '@/components/site/DragScrollRow';
 import { EntityFieldValue } from '@/components/site/entities/EntityFieldValue';
-import { HeroTrailer } from '@/components/site/HeroTrailer';
 import { HeroCarousel } from '@/components/site/HeroCarousel';
+import { HeroTrailer } from '@/components/site/HeroTrailer';
 import {
   Chip,
   CtaPrimary,
@@ -428,8 +428,8 @@ function HeroBlock({
                   'gameplay-panel',
                   'text-only',
                 ].includes(style)
-            ? `heroStyle '${style}' is not a supported value`
-            : null;
+              ? `heroStyle '${style}' is not a supported value`
+              : null;
     if (reason) {
       throw new Error(
         `[gameConfig] ${reason} — hero would silently render as text-only. Fix the config or unset heroStyle.`
@@ -454,7 +454,9 @@ function HeroBlock({
           {gameConfig.statusBadge.toUpperCase()}
         </Chip>
       ) : null}
-      <Chip tone="amber">VERSION {gameConfig.gameVersion}</Chip>
+      {gameConfig.gameVersion ? (
+        <Chip tone="amber">VERSION {gameConfig.gameVersion}</Chip>
+      ) : null}
       <Chip tone="mute">
         {totalGuides} {totalGuides === 1 ? 'guide' : 'guides'}
       </Chip>
@@ -499,9 +501,11 @@ function HeroBlock({
           <p className="site-body-lg mt-7 max-w-[52ch]">{block.description}</p>
           <div className="mt-6 flex flex-wrap gap-2.5">{chips}</div>
           <Ctas ctas={block.ctas} />
-          <p className="site-mono text-site-primary mt-10 border-t border-[var(--site-outline-strong)] pt-4">
-            {gameConfig.gameShortName} · v{gameConfig.gameVersion}
-          </p>
+          {gameConfig.gameVersion ? (
+            <p className="site-mono text-site-primary mt-10 border-t border-[var(--site-outline-strong)] pt-4">
+              {gameConfig.gameShortName} · v{gameConfig.gameVersion}
+            </p>
+          ) : null}
         </div>
         <div className="bg-site-surface-container relative min-h-[320px] overflow-hidden lg:min-h-0">
           <img
@@ -1086,7 +1090,7 @@ function LatestGuidesBlock({
         title={block.title ?? 'Latest updates'}
         sub={
           block.sub ??
-          'The most recently updated guides — every page version-stamped.'
+          'Recently updated articles, with source dates shown on each page.'
         }
         rightSlot={hubLink('/guides')}
       />

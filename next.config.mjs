@@ -31,7 +31,14 @@ const nextConfig = {
   async redirects() {
     // Add 301s here when you move or rename a URL, e.g.
     //   { source: '/old-path', destination: '/new-path', permanent: true }
-    return [];
+    return [
+      { source: '/troubleshooting', destination: '/support', permanent: true },
+      {
+        source: '/zh/troubleshooting',
+        destination: '/zh/support',
+        permanent: true,
+      },
+    ];
   },
   experimental: {
     // mdxRs is the Rust MDX compiler. It breaks fumadocs-mdx on Vercel's build

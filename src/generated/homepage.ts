@@ -5,12 +5,12 @@ export const generatedHomeBlocks = [
   {
     id: 'hero',
     type: 'hero',
-    eyebrow: 'Unofficial Fan Guide & Reference',
+    eyebrow: 'Independent fan reference · Official sources cited',
     title: 'Phantom Blade Zero',
     description:
-      'Boss strategies, the full walkthrough, weapon builds, and launch-day answers for S-GAME\'s dark wuxia action RPG — version-stamped against the live build.',
+      'A source-linked reference to the game, its editions and PC requirements, with public gameplay previews identified by their original dates.',
     ctas: [
-      { label: 'Browse the guides', href: '/guides' },
+      { label: 'Explore game information', href: '/guides/guide/game-overview' },
       { label: 'About this site', href: '/about' },
     ],
   },
@@ -21,59 +21,46 @@ export const generatedHomeBlocks = [
     items: [
       {
         type: 'featured',
-        id: 'example-boss',
-        href: '/guides/bosses/example-boss',
-        title: 'Getting started in Phantom Blade Zero',
+        id: 'game-overview',
+        href: '/guides/guide/game-overview',
+        title: 'Game overview and editions',
         description:
-          'Combat basics, the 66-day structure, and what to do first — the pillar guide for new assassins.',
-        readingTime: '5 min',
-        tag: 'PILLAR',
+          'Release date, platforms, editions, and official store links in one place.',
+        readingTime: '4 min',
+        tag: 'OFFICIAL SOURCES',
         tagTone: 'amber',
       },
     ],
   },
   {
-    id: 'database-stats',
-    type: 'database-stats',
-    title: 'Database at a glance',
-    sub: 'A live summary calculated from the structured records published on this site.',
-  },
-  {
-    id: 'entity-index',
-    type: 'entity-index',
-    title: 'Browse the database',
-    sub: 'Weapons, items, and bosses with comparable attributes and guide references.',
-    previewLimit: 3,
-  },
-  {
     id: 'latest-guides',
     type: 'latest-guides',
-    title: 'Latest updates',
-    sub: 'The most recently updated guides — every page version-stamped.',
+    title: 'Latest references',
+    sub: 'Articles show when their cited official sources were published.',
   },
   {
     id: 'categories',
     type: 'category-grid',
-    title: 'Explore the wiki',
-    sub: 'Every guide, organized by type.',
+    title: 'Explore the reference',
+    sub: 'Browse game facts and dated public gameplay previews.',
   },
   {
     id: 'faq',
     type: 'faq',
     title: 'Frequently asked',
-    sub: 'A few common questions. Full list on the FAQ page.',
+    sub: 'Answers link back to official information where available.',
     items: [
       {
-        q: 'What is Phantom Blade Zero?',
-        a: 'A dark wuxia action RPG by S-GAME, launched October 29, 2026 on PS5 and PC (Steam/Epic). You play a legendary assassin with 66 days to uncover who ordered the massacre of his order.',
+        q: 'When and where did Phantom Blade Zero launch?',
+        a: 'The official site lists October 29, 2026, for PlayStation 5 and PC via Steam and the Epic Games Store.',
       },
       {
-        q: 'Where do your facts come from?',
-        a: 'Everything is sourced from in-game screens and official announcements, cross-checked as we verify each patch.',
+        q: 'Are the combat articles based on the final game?',
+        a: 'No. Articles about the 2024 and 2025 public demonstrations are labelled as historical previews and do not claim to describe the final release build.',
       },
       {
-        q: 'How often is the site updated?',
-        a: 'During the launch window we update every few days — boss pages and build notes land as we verify them against the live build.',
+        q: 'Where can I find PC requirements?',
+        a: 'See the official PC requirements article and this site’s translated summary, including the publication date and source link.',
       },
     ],
   },
@@ -81,16 +68,14 @@ export const generatedHomeBlocks = [
 
 export const generatedHomeBlocksI18n = {
   zh: [
-    { id: 'hero', type: 'hero', eyebrow: '非官方玩家攻略与资料站', title: 'Phantom Blade Zero｜影之刃零', description: '汇集流程指引、Boss 战术、武器配装与版本资料，持续依据正式版游戏内容核对更新。', ctas: [{ label: '浏览攻略', href: '/guides' }, { label: '关于本站', href: '/about' }] },
-    { id: 'start', type: 'start-cards', title: '从这里开始', items: [{ type: 'featured', id: 'example-boss', href: '/guides/bosses/example-boss', title: '影之刃零新手入门', description: '战斗基础、66 天限时结构与初期行动建议，帮助新手快速了解游戏。', readingTime: '5 分钟', tag: '入门指南', tagTone: 'amber' }] },
-    { id: 'database-stats', type: 'database-stats', title: '资料库概览', sub: '根据本站已发布的结构化资料实时汇总。' },
-    { id: 'entity-index', type: 'entity-index', title: '浏览资料库', sub: '查看武器、道具与 Boss 的资料及相关攻略。', previewLimit: 3 },
-    { id: 'latest-guides', type: 'latest-guides', title: '近期更新', sub: '查看最近更新的攻略；页面会标注核对版本。' },
-    { id: 'categories', type: 'category-grid', title: '探索 Wiki', sub: '按主题浏览全部攻略。' },
-    { id: 'faq', type: 'faq', title: '常见问题', sub: '先看几个常见问题，更多内容请前往 FAQ 页面。', items: [
-      { q: 'Phantom Blade Zero 是什么游戏？', a: '《影之刃零》是 S-GAME 开发的武侠动作角色扮演游戏，于 2026 年 10 月 29 日登陆 PS5 和 PC。玩家将扮演一名传奇刺客，在 66 天内查明门派惨案的幕后真相。' },
-      { q: '本站资料来自哪里？', a: '攻略资料以游戏内画面和官方公告为依据，并会在核实后标注版本信息。' },
-      { q: '本站多久更新一次？', a: '发售初期会持续核对游戏内容并更新攻略；Boss 页面与配装建议将在确认后发布。' },
+    { id: 'hero', type: 'hero', eyebrow: '独立玩家资料站 · 标注官方来源', title: 'Phantom Blade Zero｜影之刃零', description: '整理游戏版本、平台与 PC 配置等官方信息，并把公开演示资料按原始日期标注，避免与正式版内容混淆。', ctas: [{ label: '查看游戏资料', href: '/guides/guide/game-overview' }, { label: '关于本站', href: '/about' }] },
+    { id: 'start', type: 'start-cards', title: '从这里开始', items: [{ type: 'featured', id: 'game-overview', href: '/guides/guide/game-overview', title: '游戏介绍与版本区别', description: '发售日期、平台、版本内容与官方商店入口。', readingTime: '约 4 分钟', tag: '官方来源', tagTone: 'amber' }] },
+    { id: 'latest-guides', type: 'latest-guides', title: '近期资料', sub: '文章注明其所引用的官方信息发布日期。' },
+    { id: 'categories', type: 'category-grid', title: '浏览资料', sub: '查看游戏信息及注明日期的公开演示资料。' },
+    { id: 'faq', type: 'faq', title: '常见问题', sub: '可核实的答案附有官方信息来源。', items: [
+      { q: '《影之刃零》何时发售，登陆哪些平台？', a: '官方网站列出的发售日期为 2026 年 10 月 29 日，平台为 PlayStation 5，以及 Steam 和 Epic Games Store。' },
+      { q: '战斗文章是正式版实测吗？', a: '不是。2024、2025 年公开演示文章会标明历史演示及发布日期，不会声称描述正式版内容。' },
+      { q: '在哪里查看 PC 配置需求？', a: '请查看本站整理的官方 PC 配置页面，其中保留公告日期和官方来源链接。' },
     ] },
   ],
 } satisfies Record<string, HomeBlock[]>;
