@@ -79,7 +79,7 @@ export default async function FaqPage({
             },
             {
               q: `Is this site affiliated with ${gameConfig.disclaimer.publisher}?`,
-              a: `No. ${gameConfig.domain} is an unofficial fan site. ${gameConfig.disclaimer.trademarkOwners}`,
+              a: `No. ${gameConfig.domain} is an unofficial fan site — the official site is pbz.s-game.com. ${gameConfig.disclaimer.trademarkOwners}`,
             },
           ]}
         />

@@ -152,8 +152,8 @@ function SiteFooter({
               }}
             >
               {isChinese
-                ? `${gameConfig.gameFullName} 非官方玩家攻略站，与 ${gameConfig.disclaimer.publisher} 没有隶属关系。${gameConfig.disclaimer.trademarkOwners}`
-                : `Independent fan guide for ${gameConfig.gameFullName}. Not affiliated with ${gameConfig.disclaimer.publisher}. ${gameConfig.disclaimer.trademarkOwners}`}
+                ? `${gameConfig.gameFullName} 非官方玩家攻略站，与 ${gameConfig.disclaimer.publisher} 没有隶属关系。官方网站：pbz.s-game.com。${gameConfig.disclaimer.trademarkOwners}`
+                : `Independent fan guide for ${gameConfig.gameFullName}. Not affiliated with ${gameConfig.disclaimer.publisher}. Official site: pbz.s-game.com. ${gameConfig.disclaimer.trademarkOwners}`}
             </p>
             <SocialLinks className="mt-5" />
           </div>

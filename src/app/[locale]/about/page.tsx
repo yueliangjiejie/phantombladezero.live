@@ -96,7 +96,17 @@ export default async function AboutPage({
           {gameConfig.domain} is an independent fan-made site. We are not
           affiliated with, endorsed by, or sponsored by{' '}
           {gameConfig.disclaimer.publisher}.{' '}
-          {gameConfig.disclaimer.trademarkOwners}
+          {gameConfig.disclaimer.trademarkOwners} For official news and
+          announcements, see the official site at{' '}
+          <a
+            href="https://pbz.s-game.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-site-primary underline underline-offset-4"
+          >
+            pbz.s-game.com
+          </a>
+          .
         </p>
       </PageFrame>
     </PageRoot>
