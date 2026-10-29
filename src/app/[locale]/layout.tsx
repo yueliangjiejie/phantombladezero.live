@@ -36,7 +36,6 @@ export default async function LocaleLayout({
 
   const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID || '';
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID || '';
-  const plausibleId = process.env.NEXT_PUBLIC_PLAUSIBLE_ID || '';
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -44,6 +43,12 @@ export default async function LocaleLayout({
         {/* Site-wide @graph: WebSite + Organization + VideoGame, cross-linked
          * by @id. Per-page Article JSON-LD references #website / #game. */}
         <SiteJsonLd />
+        <Script
+          src="https://plausible.shipsolo.io/js/script.js"
+          data-domain="phantombladezero.live"
+          defer
+          strategy="beforeInteractive"
+        />
         {/* GA must load in <head> with beforeInteractive — afterInteractive at
          * the end of <body> can miss the initial pageview on fast navigations,
          * so analytics under-reports. See docs/PITFALLS.md. */}
@@ -64,18 +69,6 @@ gtag('config', '${gaId}');`}
       </head>
       <body suppressHydrationWarning className="overflow-x-hidden">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
-
-        {plausibleId && (
-          <>
-            <Script
-              src={`https://plausible.io/js/${plausibleId}.js`}
-              strategy="afterInteractive"
-            />
-            <Script id="plausible" strategy="afterInteractive">
-              {`window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()`}
-            </Script>
-          </>
-        )}
 
         {clarityId && (
           <Script id="clarity" strategy="afterInteractive">
