@@ -201,6 +201,38 @@ export function getGuideCategories(locale = 'en'): GuideCategoryGroup[] {
   const all = getAllGuides(locale);
   return GUIDE_CATEGORIES.map((cat) => ({
     ...cat,
+    ...(locale === 'zh'
+      ? ({
+          guide: {
+            title: '入门指南',
+            overviewDescription: '适合新玩家的流程与基础指引。',
+          },
+          bosses: {
+            title: 'Boss 攻略',
+            overviewDescription: 'Boss 机制、招式与应对策略。',
+          },
+          'tier-list': {
+            title: '强度榜',
+            overviewDescription: '根据版本实测整理的推荐与排名。',
+          },
+          codes: {
+            title: '兑换码',
+            overviewDescription: '可用兑换码及领取方式。',
+          },
+          maps: {
+            title: '地图与区域',
+            overviewDescription: '区域地图、地点与探索指引。',
+          },
+          skills: {
+            title: '技能',
+            overviewDescription: '技能搭配与能力解析。',
+          },
+          items: {
+            title: '物品',
+            overviewDescription: '物品属性、获取方式与用途。',
+          },
+        }[cat.slug] ?? {})
+      : {}),
     items: all.filter((it) => it.category === cat.slug),
   }))
     .filter((cat) => cat.items.length > 0)

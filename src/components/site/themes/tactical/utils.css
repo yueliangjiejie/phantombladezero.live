@@ -1,7 +1,65 @@
 /* TACTICAL CONSOLE — effect utilities.
  *
- * This theme uses no special effect classes (the look is flat + square, driven
- * entirely by tokens.css). The file exists so every theme bundle has the same
- * three parts (tokens.css / utils.css / fonts.ts) and active-theme.css can
- * import it unconditionally. Add theme-specific utility classes here if needed.
+ * Warm glass and ink-wash interactions for the Phantom Blade Zero site.
  */
+
+.site-theme header {
+  background-color: rgba(9, 7, 6, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.site-theme a.ui-shaped,
+.site-theme a.group {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease,
+    color 180ms ease;
+}
+
+.site-theme a.ui-shaped:hover,
+.site-theme a.group:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--site-primary) 70%, transparent);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.34);
+}
+
+.site-theme a:not(.ui-shaped):hover {
+  text-shadow: 0 0 18px color-mix(in srgb, var(--site-primary) 24%, transparent);
+}
+
+.news-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: news-ticker-scroll 70s linear infinite;
+}
+
+.news-ticker:hover .news-ticker-track,
+.news-ticker:focus-within .news-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes news-ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-theme a.ui-shaped,
+  .site-theme a.group {
+    transition: none;
+  }
+
+  .site-theme a.ui-shaped:hover,
+  .site-theme a.group:hover {
+    transform: none;
+  }
+
+  .news-ticker-track {
+    animation: none;
+    overflow-x: auto;
+  }
+}

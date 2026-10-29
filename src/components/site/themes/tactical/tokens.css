@@ -1,8 +1,7 @@
 /* ════════════════════════════════════════════════════════════════════════
  * TACTICAL CONSOLE — default theme preset.
  *
- * Cool blue-black surfaces, monospace data labels, square edges. Quiet,
- * info-dense — the out-of-the-box look that fits most games.
+ * Warm ink-black surfaces, gold accents, and restrained monospace data labels.
  *
  * Per-theme palette + typography + radius. The per-GAME accent comes from the
  * brand knob in ../../brand.css (--brand-primary); --site-primary derives from
@@ -12,20 +11,20 @@
 
 .site-theme {
   /* --- Surfaces (darkest → lightest) ----------------------------------- */
-  --site-surface-lowest: #070a0f; /* footer */
-  --site-surface: #0a0e14; /* page bg */
-  --site-surface-low: #0e1320; /* alternating section bg */
-  --site-surface-container: #131a24; /* card */
-  --site-surface-high: #1a2330; /* card hover */
-  --site-surface-highest: #1f2a38; /* unused tier */
+  --site-surface-lowest: rgba(5, 4, 4, 0.94); /* footer */
+  --site-surface: rgba(9, 7, 6, 0.82); /* page bg */
+  --site-surface-low: rgba(14, 11, 9, 0.78); /* section surface */
+  --site-surface-container: rgba(18, 14, 12, 0.74); /* card */
+  --site-surface-high: rgba(46, 35, 26, 0.88); /* card hover */
+  --site-surface-highest: rgba(34, 26, 20, 0.92); /* elevated surface */
 
   /* --- Foreground ------------------------------------------------------ */
-  --site-on-surface: #e8ecf1; /* text */
-  --site-on-surface-variant: #94a0ae; /* textDim */
-  --site-outline: #5b6776; /* textMute (mono labels) */
-  --site-outline-variant: #1f2a38; /* thin 1px rule */
-  --site-outline-strong: #2a3849; /* 1px rule for stronger separators */
-  --site-text-faint: #3a4452;
+  --site-on-surface: #f0e8dc; /* warm ivory */
+  --site-on-surface-variant: #c3b7a7; /* secondary copy */
+  --site-outline: #9d8c76; /* muted labels */
+  --site-outline-variant: rgba(210, 175, 111, 0.16); /* thin warm rule */
+  --site-outline-strong: rgba(210, 175, 111, 0.3); /* stronger warm rule */
+  --site-text-faint: #665746;
 
   /* --- Primary: derived from the brand knob (../../brand.css) ---------- */
   --site-primary: var(--brand-primary);
@@ -62,27 +61,40 @@
   /* Corner radius for this theme (square). Also overrides shadcn docs radius. */
   --radius: 0.5rem;
 
-  background-color: var(--site-surface);
+  background-color: #090706;
+  background-image:
+    linear-gradient(180deg, rgba(7, 6, 5, 0.8), rgba(7, 6, 5, 0.92)),
+    url('/media/phantom-blade-zero-world.webp');
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
   color: var(--site-on-surface);
   color-scheme: dark;
+}
+
+html[lang='zh'] .site-theme {
+  --font-site-display:
+    'Kaiti SC', 'STKaiti', 'Songti SC', 'Noto Serif SC', serif;
+  --font-site-body:
+    'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
 }
 
 /* Tailwind v4 theme tokens — generates bg-site-*, text-site-*, etc.
  * NOTE: --color-site-primary* are NOT here — they come from ../../brand.css
  * (@theme inline) so the accent honors the per-game brand knob. */
 @theme {
-  --color-site-surface: #0a0e14;
-  --color-site-surface-lowest: #070a0f;
-  --color-site-surface-low: #0e1320;
-  --color-site-surface-container: #131a24;
-  --color-site-surface-high: #1a2330;
-  --color-site-surface-highest: #1f2a38;
+  --color-site-surface: rgba(9, 7, 6, 0.82);
+  --color-site-surface-lowest: rgba(5, 4, 4, 0.94);
+  --color-site-surface-low: rgba(14, 11, 9, 0.78);
+  --color-site-surface-container: rgba(18, 14, 12, 0.74);
+  --color-site-surface-high: rgba(46, 35, 26, 0.88);
+  --color-site-surface-highest: rgba(34, 26, 20, 0.92);
 
-  --color-site-on-surface: #e8ecf1;
-  --color-site-on-surface-variant: #94a0ae;
-  --color-site-outline: #5b6776;
-  --color-site-outline-variant: #1f2a38;
-  --color-site-outline-strong: #2a3849;
+  --color-site-on-surface: #f0e8dc;
+  --color-site-on-surface-variant: #c3b7a7;
+  --color-site-outline: #9d8c76;
+  --color-site-outline-variant: rgba(210, 175, 111, 0.16);
+  --color-site-outline-strong: rgba(210, 175, 111, 0.3);
 
   --color-site-tertiary: #22c55e;
   --color-site-tertiary-container: #15803d;
@@ -98,7 +110,7 @@
   --color-site-on-error: #e8ecf1;
 
   --font-site-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-site-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-site-body: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-site-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
@@ -156,6 +168,13 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
+
+html[lang='zh'] .site-theme .site-display-lg,
+html[lang='zh'] .site-theme .site-headline-lg,
+html[lang='zh'] .site-theme .site-headline-md,
+html[lang='zh'] .site-theme .site-headline-sm {
+  letter-spacing: 0.025em;
+}
 /* Wide-tracked monospace label — used for "§ 01", "EARLY ACCESS", etc. */
 .site-theme .site-mono {
   font-family: var(--font-site-mono);
@@ -172,6 +191,9 @@
 }
 
 @media (max-width: 768px) {
+  .site-theme {
+    background-attachment: scroll;
+  }
   .site-theme .site-display-lg {
     font-size: 44px;
   }

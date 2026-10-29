@@ -37,6 +37,6 @@ export const config = {
   // Skip Next internals, generated image routes, and anything with a file
   // extension — notably /llms.txt, which must not get a locale prefix.
   matcher: [
-    '/((?!_next|_vercel|icon|apple-icon|favicon|opengraph-image|twitter-image|manifest|sitemap|robots|.*\\..*).*)',
+    '/((?!api(?:/|$)|_next|_vercel|icon|apple-icon|favicon|opengraph-image|twitter-image|manifest|sitemap|robots|.*\\..*).*)',
   ],
 };

@@ -17,6 +17,7 @@
     "src/components/site/active-fonts.ts",
     "src/components/site/brand.css",
     "src/config/locale/messages/en/common.json",
+    "src/config/locale/messages/zh/common.json",
     "src/config/style/active-theme.css",
     "src/generated/asset-manifest.json",
     "src/generated/game-config.ts",
@@ -29,5 +30,8 @@
   ],
   "theme": "tactical",
   "defaultLocale": "en",
-  "locales": ["en"]
+  "locales": [
+    "en",
+    "zh"
+  ]
 }

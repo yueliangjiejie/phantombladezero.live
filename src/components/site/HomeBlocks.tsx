@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { DragScrollRow } from '@/components/site/DragScrollRow';
 import { EntityFieldValue } from '@/components/site/entities/EntityFieldValue';
 import { HeroTrailer } from '@/components/site/HeroTrailer';
+import { HeroCarousel } from '@/components/site/HeroCarousel';
 import {
   Chip,
   CtaPrimary,
@@ -534,15 +535,7 @@ function HeroBlock({
             <div className="mt-6 flex flex-wrap gap-2.5">{chips}</div>
             <Ctas ctas={block.ctas} />
           </div>
-          <div className="ui-shaped border-site-outline-strong bg-site-surface-container overflow-hidden border">
-            <img
-              src={gameConfig.coverImage}
-              alt={`${gameConfig.gameFullName} key art`}
-              className="aspect-video w-full object-cover"
-              width={1200}
-              height={675}
-            />
-          </div>
+          <HeroCarousel />
         </div>
       </section>
     );

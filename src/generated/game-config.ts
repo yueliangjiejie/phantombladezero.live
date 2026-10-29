@@ -18,10 +18,10 @@ export const generatedGameConfig = {
   playUrl: '', // TODO: paste Steam store URL after purchase
   playLabel: 'Play now',
   social: {},
-  contactEmail: '1915587230@qq.com',
-  coverImage: '',
+  contactEmail: 'contact@phantombladezero.live',
+  coverImage: '/media/phantom-blade-zero-key-art.jpg',
   gameplayImage: '',
-  heroStyle: 'text-only',
+  heroStyle: 'cover-split',
   trailerUrl: '',
   game: {
     genre: ['Action RPG', 'Wuxia'],

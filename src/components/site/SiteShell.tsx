@@ -41,7 +41,20 @@ function SiteHeader({
   navItems: readonly NavItem[];
   locale: string;
 }) {
-  const localizedNavItems = navItems;
+  const localizedNavItems =
+    locale === 'zh'
+      ? navItems.map((item) => ({
+          ...item,
+          label:
+            item.href === '/guides'
+              ? '攻略'
+              : item.href === '/faq'
+                ? '常见问题'
+                : item.href === '/about'
+                  ? '关于'
+                  : item.label,
+        }))
+      : navItems;
   // Categories for the mobile drawer (the desktop sidebar's equivalent on phones,
   // so content pages also get category nav). MobileNav is a client component and
   // can't read the content index itself — we resolve it here on the server.
@@ -129,7 +142,27 @@ function SiteFooter({
   const footerGroups: FooterLinkGroup[] = [
     guidesGroup,
     ...(entityGroup ? [entityGroup] : []),
-    ...gameConfig.footerExtras,
+    ...(locale === 'zh'
+      ? [
+          {
+            heading: '参考信息',
+            links: [
+              { label: '常见问题', href: '/faq' },
+              { label: '系统需求', href: '/system-requirements' },
+              { label: '故障排查', href: '/troubleshooting' },
+            ],
+          },
+          {
+            heading: '本站',
+            links: [
+              { label: '关于', href: '/about' },
+              { label: '联系', href: '/contact' },
+              { label: '隐私政策', href: '/privacy-policy' },
+              { label: '服务条款', href: '/terms-of-service' },
+            ],
+          },
+        ]
+      : gameConfig.footerExtras),
   ];
 
   return (

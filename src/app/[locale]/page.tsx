@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { fontVars } from '@/components/site/active-fonts';
 import { HomeBlocks } from '@/components/site/HomeBlocks';
+import { NewsTicker } from '@/components/site/NewsTicker';
 import { SiteShell } from '@/components/site/SiteShell';
 import { WikiShell } from '@/components/site/WikiShell';
 import { WikiSidebar } from '@/components/site/WikiSidebar';
@@ -105,6 +106,7 @@ export default async function HomePage({
       <SiteShell activeHref="/" locale={locale}>
         <div className="mx-auto max-w-[1440px] px-6 pt-8 md:px-14 md:pt-12">
           <HomeBlocks blocks={heroBlocks} ctx={ctx} />
+          <NewsTicker locale={locale} />
         </div>
         <WikiShell sidebar={<WikiSidebar locale={locale} />}>
           <HomeBlocks blocks={contentBlocks} ctx={ctx} />

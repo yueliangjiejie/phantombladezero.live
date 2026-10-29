@@ -67,9 +67,12 @@ export default async function ContactPage({
 
         <div className="border-site-outline-variant bg-site-surface-container mt-8 rounded-lg border p-6">
           <p className="site-label-sm text-site-on-surface-variant">Email</p>
-          <p className="site-headline-md text-site-on-surface mt-2">
-            hello@{gameConfig.domain}
-          </p>
+          <a
+            className="site-headline-md text-site-on-surface hover:text-site-primary mt-2 inline-block"
+            href={`mailto:${gameConfig.contactEmail}`}
+          >
+            {gameConfig.contactEmail}
+          </a>
         </div>
 
         <h2 className="site-headline-md text-site-on-surface mt-12">
