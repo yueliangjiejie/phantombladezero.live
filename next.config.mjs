@@ -38,6 +38,66 @@ const nextConfig = {
         destination: '/zh/support',
         permanent: true,
       },
+      {
+        source: '/guides/bosses/example-boss',
+        destination: '/guides/bosses/seven-star-sword-formation',
+        permanent: true,
+      },
+      {
+        source: '/zh/guides/bosses/example-boss',
+        destination: '/zh/guides/bosses/seven-star-sword-formation',
+        permanent: true,
+      },
+      {
+        source: '/guides/tier-list',
+        destination: '/guides/combat/weapons-and-shadow-armaments',
+        permanent: true,
+      },
+      {
+        source: '/guides/tier-list/:path*',
+        destination: '/guides/combat/weapons-and-shadow-armaments',
+        permanent: true,
+      },
+      {
+        source: '/zh/guides/tier-list',
+        destination: '/zh/guides/combat/weapons-and-shadow-armaments',
+        permanent: true,
+      },
+      {
+        source: '/zh/guides/tier-list/:path*',
+        destination: '/zh/guides/combat/weapons-and-shadow-armaments',
+        permanent: true,
+      },
+      {
+        source: '/docs/example-doc',
+        destination: '/docs/official-sources',
+        permanent: true,
+      },
+      {
+        source: '/zh/docs/example-doc',
+        destination: '/zh/docs/official-sources',
+        permanent: true,
+      },
+      {
+        source: '/database',
+        destination: '/guides/guide/game-overview',
+        permanent: true,
+      },
+      {
+        source: '/database/:path*',
+        destination: '/guides/guide/game-overview',
+        permanent: true,
+      },
+      {
+        source: '/zh/database',
+        destination: '/zh/guides/guide/game-overview',
+        permanent: true,
+      },
+      {
+        source: '/zh/database/:path*',
+        destination: '/zh/guides/guide/game-overview',
+        permanent: true,
+      },
     ];
   },
   experimental: {
