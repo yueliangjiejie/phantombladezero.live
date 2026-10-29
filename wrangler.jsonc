@@ -21,4 +21,8 @@
     // see https://opennext.js.org/cloudflare/howtos/image
     "binding": "IMAGES",
   },
+  "routes": [
+    // Serve the wiki on the apex domain via a Workers custom domain
+    { "pattern": "phantombladezero.live", "custom_domain": true },
+  ],
 }
