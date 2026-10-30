@@ -68,7 +68,7 @@ export const generatedHomeBlocks = [
 
 export const generatedHomeBlocksI18n = {
   zh: [
-    { id: 'hero', type: 'hero', eyebrow: '独立玩家资料站 · 标注官方来源', title: 'Phantom Blade Zero｜影之刃零', description: '整理游戏版本、平台与 PC 配置等官方信息，并把公开演示资料按原始日期标注，避免与正式版内容混淆。', ctas: [{ label: '查看游戏资料', href: '/guides/guide/game-overview' }, { label: '关于本站', href: '/about' }] },
+    { id: 'hero', type: 'hero', eyebrow: '独立玩家资料站 · 标注官方来源', title: '影之刃零', description: '整理游戏版本、平台与 PC 配置等官方信息，并把公开演示资料按原始日期标注，避免与正式版内容混淆。', ctas: [{ label: '查看游戏资料', href: '/guides/guide/game-overview' }, { label: '关于本站', href: '/about' }] },
     { id: 'start', type: 'start-cards', title: '从这里开始', items: [{ type: 'featured', id: 'game-overview', href: '/guides/guide/game-overview', title: '游戏介绍与版本区别', description: '发售日期、平台、版本内容与官方商店入口。', readingTime: '约 4 分钟', tag: '官方来源', tagTone: 'amber' }] },
     { id: 'latest-guides', type: 'latest-guides', title: '近期资料', sub: '文章注明其所引用的官方信息发布日期。' },
     { id: 'categories', type: 'category-grid', title: '浏览资料', sub: '查看游戏信息及注明日期的公开演示资料。' },

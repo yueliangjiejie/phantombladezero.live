@@ -11,22 +11,11 @@ import { setRequestLocale } from 'next-intl/server';
 import { gameConfig } from '@/config/game';
 import { locales } from '@/config/locale';
 
-// force-static: SiteShell renders a footer column from getGuideCategories(),
-// which reads the filesystem at call time. On Cloudflare Workers there is no fs
-// at runtime, so this page must be pre-rendered — otherwise it is served as a
-// runtime render and the guides footer/nav silently comes back empty.
-// Pair with staticAssetsIncrementalCache in open-next.config.ts.
 export const dynamic = 'force-static';
 
 export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
-
-const SITE = gameConfig.origin;
-const TITLE = `Terms of Service | ${gameConfig.siteName}`;
-const DESCRIPTION = `Terms of service for ${gameConfig.domain}.`;
-const H1 = 'Terms of Service';
-const LAST_UPDATED = '2026-05-22';
 
 export async function generateMetadata({
   params,
@@ -34,22 +23,24 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const zh = locale === 'zh';
+  const title = zh
+    ? `服务条款 | 影之刃零资料站`
+    : `Terms of Service | ${gameConfig.siteName}`;
+  const description = zh
+    ? `${gameConfig.domain} 网站使用条款。`
+    : `Terms of service for ${gameConfig.domain}.`;
   const canonical =
     locale === 'en'
-      ? `${SITE}/terms-of-service`
-      : `${SITE}/${locale}/terms-of-service`;
+      ? `${gameConfig.origin}/terms-of-service`
+      : `${gameConfig.origin}/${locale}/terms-of-service`;
   return {
-    title: TITLE,
-    description: DESCRIPTION,
+    title,
+    description,
     alternates: { canonical },
     robots: { index: false, follow: true },
   };
 }
-
-const BREADCRUMB = [
-  { label: 'Home', href: '/' },
-  { label: 'Terms of Service', href: '/terms-of-service' },
-];
 
 export default async function TermsOfServicePage({
   params,
@@ -58,129 +49,171 @@ export default async function TermsOfServicePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const zh = locale === 'zh';
+  const gameName = zh ? '影之刃零' : gameConfig.gameFullName;
+  const breadcrumbs = [
+    { label: zh ? '首页' : 'Home', href: '/' },
+    { label: zh ? '服务条款' : 'Terms of Service', href: '/terms-of-service' },
+  ];
+  const sections = zh
+    ? [
+        {
+          title: '关于本站',
+          paragraphs: [
+            `${gameConfig.domain} 是《${gameName}》非官方玩家资料站，与 ${gameConfig.disclaimer.publisher} 无隶属关系。访问或使用本站即表示你同意以下条款。`,
+          ],
+        },
+        {
+          title: '内容使用',
+          paragraphs: ['本站资料仅供一般信息参考与交流。'],
+          lists: [
+            [
+              '可以阅读、分享并链接到本站页面。',
+              '引用少量内容时请注明来源并链接回本站。',
+            ],
+            [
+              '未经书面许可，请勿转载整篇文章或大段内容。',
+              '请勿以影响网站正常运行的方式自动抓取内容。',
+            ],
+          ],
+        },
+        {
+          title: '游戏资料与准确性',
+          paragraphs: [
+            '本站内容依据所引用的官方页面和注明日期的公开演示整理。历史演示可能与正式版不同，官方信息也可能发生变化；本站不声称演示资料是正式版攻略。',
+            '请将本站内容作为参考。我们不保证所有信息始终完整或最新。',
+          ],
+        },
+        {
+          title: '商标与知识产权',
+          paragraphs: [
+            '《影之刃零》及相关商标、标识和游戏素材的权利归属以官方页面声明为准。本站不主张拥有官方游戏内容。',
+          ],
+        },
+        {
+          title: '第三方链接',
+          paragraphs: [
+            '本站可能链接至 Steam、官方公告等第三方网站。第三方网站的内容和隐私做法由其各自负责。',
+          ],
+        },
+        {
+          title: '免责声明',
+          paragraphs: [
+            '本站按“现状”提供，不作任何形式的保证。在法律允许的范围内，我们不对因使用本站或依赖本站内容造成的损失承担责任。',
+          ],
+        },
+        {
+          title: '条款变更',
+          paragraphs: [
+            '本站可能根据需要更新条款。更新后继续使用本站即表示接受修订后的条款。',
+          ],
+        },
+        {
+          title: '联系本站',
+          paragraphs: [
+            `如需提出内容更正、删除请求或一般咨询，请发送邮件至 ${gameConfig.contactEmail}。`,
+          ],
+        },
+      ]
+    : [
+        {
+          title: 'About This Site',
+          paragraphs: [
+            `${gameConfig.domain} is an unofficial fan reference for ${gameConfig.gameFullName}. We are not affiliated with ${gameConfig.disclaimer.publisher}. By using this site, you agree to these terms.`,
+          ],
+        },
+        {
+          title: 'Use of Content',
+          paragraphs: [
+            'Site content is provided for general information and discussion.',
+          ],
+          lists: [
+            [
+              'You may read, share, and link to our pages.',
+              'You may quote short excerpts with credit and a link back.',
+            ],
+            [
+              'Do not republish full articles or substantial sections without written permission.',
+              'Do not use automated scrapers in a way that disrupts the site.',
+            ],
+          ],
+        },
+        {
+          title: 'Game Information & Accuracy',
+          paragraphs: [
+            'Our content is based on cited official pages and dated public previews. Historical previews may differ from the final release, and official information can change. We do not claim preview notes are final-release guides.',
+            'Use this information as a reference. We do not guarantee that it is always complete or current.',
+          ],
+        },
+        {
+          title: 'Trademarks and Intellectual Property',
+          paragraphs: [
+            'Rights to Phantom Blade Zero and related marks, logos, and game materials are as stated on the official site. We do not claim ownership of official game content.',
+          ],
+        },
+        {
+          title: 'Third-Party Links',
+          paragraphs: [
+            'Pages may link to third-party sites such as Steam and official announcements. Those sites are responsible for their own content and privacy practices.',
+          ],
+        },
+        {
+          title: 'Disclaimer',
+          paragraphs: [
+            'This site is provided “as is,” without warranties of any kind. To the extent permitted by law, we are not liable for losses arising from use of the site or reliance on its content.',
+          ],
+        },
+        {
+          title: 'Changes',
+          paragraphs: [
+            'We may update these terms. Continued use of the site after an update means you accept the revised terms.',
+          ],
+        },
+        {
+          title: 'Contact',
+          paragraphs: [
+            `For corrections, takedown requests, or general questions, email ${gameConfig.contactEmail}.`,
+          ],
+        },
+      ];
 
   return (
     <div className={fontVars}>
-      <BreadcrumbJsonLd items={BREADCRUMB} site={SITE} />
-      <SiteShell>
+      <BreadcrumbJsonLd items={breadcrumbs} site={gameConfig.origin} />
+      <SiteShell locale={locale}>
         <ArticleContainer>
-          <Breadcrumb items={BREADCRUMB} />
-          <ArticleHeader h1={H1} lastUpdated={LAST_UPDATED} />
-
+          <Breadcrumb items={breadcrumbs} locale={locale} />
+          <ArticleHeader
+            h1={zh ? '服务条款' : 'Terms of Service'}
+            lastUpdated="2026-10-30"
+            locale={locale}
+          />
           <div className="space-y-8">
-            <section>
-              <h2 className="site-headline-md text-site-on-surface mb-3">
-                About This Site
-              </h2>
-              <p className="site-body-md text-site-on-surface-variant mb-4">
-                {gameConfig.domain} is an unofficial fan-made guide site for{' '}
-                {gameConfig.gameFullName}. We are not affiliated with{' '}
-                {gameConfig.disclaimer.publisher} or the official{' '}
-                {gameConfig.gameShortName} franchise.
-              </p>
-              <p className="site-body-md text-site-on-surface-variant">
-                By accessing or using this site you agree to the terms below.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="site-headline-md text-site-on-surface mb-3">
-                Use of Content
-              </h2>
-              <p className="site-body-md text-site-on-surface-variant mb-3">
-                All guides on {gameConfig.domain} are provided for general
-                information and entertainment. You may:
-              </p>
-              <ul className="site-body-md text-site-on-surface-variant mb-4 list-disc space-y-2 pl-6">
-                <li>Read, share, and link to our pages.</li>
-                <li>Quote short excerpts with credit and a link back.</li>
-              </ul>
-              <p className="site-body-md text-site-on-surface-variant mb-3">
-                You may not:
-              </p>
-              <ul className="site-body-md text-site-on-surface-variant list-disc space-y-2 pl-6">
-                <li>
-                  Republish full articles or major sections without prior
-                  written permission.
-                </li>
-                <li>
-                  Use automated scrapers in a way that overloads the site.
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="site-headline-md text-site-on-surface mb-3">
-                Game Information &amp; Accuracy
-              </h2>
-              <p className="site-body-md text-site-on-surface-variant mb-4">
-                {gameConfig.gameFullName} information on this site is based on
-                cited official pages and dated public previews. A preview may
-                not match the final release, and official information can
-                change. We do not claim that preview notes are final-build
-                guides.
-              </p>
-              <p className="site-body-md text-site-on-surface-variant">
-                Use our guides as a starting point for your own play and
-                decisions. We do not guarantee accuracy or completeness.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="site-headline-md text-site-on-surface mb-3">
-                Trademarks
-              </h2>
-              <p className="site-body-md text-site-on-surface-variant">
-                {gameConfig.disclaimer.trademarkOwners} All game-related names,
-                logos, art, and references are used here for the purpose of
-                identification and commentary under nominative fair use. We do
-                not claim ownership of any official game content.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="site-headline-md text-site-on-surface mb-3">
-                Third-Party Links
-              </h2>
-              <p className="site-body-md text-site-on-surface-variant">
-                Pages may link to external sites (Steam, official patch notes,
-                community resources). We are not responsible for the content or
-                practices of those sites.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="site-headline-md text-site-on-surface mb-3">
-                Disclaimers
-              </h2>
-              <p className="site-body-md text-site-on-surface-variant">
-                The site is provided{' '}
-                <strong className="text-site-on-surface">as is</strong>, without
-                warranties of any kind. To the maximum extent permitted by law,
-                we are not liable for any damages, losses, or issues arising
-                from your use of the site or reliance on its content.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="site-headline-md text-site-on-surface mb-3">
-                Changes
-              </h2>
-              <p className="site-body-md text-site-on-surface-variant">
-                We may update these terms as the site evolves. Continued use of
-                the site after a change constitutes acceptance of the new terms.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="site-headline-md text-site-on-surface mb-3">
-                Contact
-              </h2>
-              <p className="site-body-md text-site-on-surface-variant">
-                For takedown requests, corrections, or general questions,
-                contact us at the address listed in the footer.
-              </p>
-            </section>
+            {sections.map((section) => (
+              <section key={section.title}>
+                <h2 className="site-headline-md text-site-on-surface mb-3">
+                  {section.title}
+                </h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="site-body-md text-site-on-surface-variant mb-3"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+                {section.lists?.map((list, index) => (
+                  <ul
+                    key={index}
+                    className="site-body-md text-site-on-surface-variant mb-4 list-disc space-y-2 pl-6"
+                  >
+                    {list.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                ))}
+              </section>
+            ))}
           </div>
         </ArticleContainer>
       </SiteShell>

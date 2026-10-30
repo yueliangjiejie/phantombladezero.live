@@ -24,8 +24,11 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   return buildPageMetadata({
-    titleTopic: 'FAQ',
-    description: DESCRIPTION,
+    titleTopic: locale === 'zh' ? '常见问题' : 'FAQ',
+    description:
+      locale === 'zh'
+        ? '影之刃零发售日期、游戏平台、版本内容与本站资料来源常见问题。'
+        : DESCRIPTION,
     path: '/faq',
     locale,
   });
@@ -43,6 +46,7 @@ export default async function FaqPage({
   return (
     <PageRoot>
       <PageFrame
+        locale={locale}
         activeHref="/faq"
         breadcrumbs={[
           { label: zh ? '首页' : 'Home', href: '/' },

@@ -25,8 +25,11 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   return buildPageMetadata({
-    titleTopic: 'Contact',
-    description: DESCRIPTION,
+    titleTopic: locale === 'zh' ? '联系本站' : 'Contact',
+    description:
+      locale === 'zh'
+        ? '联系本站，反馈官方来源链接错误、资料更正或网站故障。'
+        : DESCRIPTION,
     path: '/contact',
     locale,
   });
@@ -44,6 +47,7 @@ export default async function ContactPage({
   return (
     <PageRoot>
       <PageFrame
+        locale={locale}
         activeHref="/contact"
         breadcrumbs={[
           { label: zh ? '首页' : 'Home', href: '/' },
@@ -64,7 +68,9 @@ export default async function ContactPage({
         </p>
 
         <div className="border-site-outline-variant bg-site-surface-container mt-8 rounded-lg border p-6">
-          <p className="site-label-sm text-site-on-surface-variant">Email</p>
+          <p className="site-label-sm text-site-on-surface-variant">
+            {zh ? '电子邮箱' : 'Email'}
+          </p>
           <a
             className="site-headline-md text-site-on-surface hover:text-site-primary mt-2 inline-block"
             href={`mailto:${gameConfig.contactEmail}`}

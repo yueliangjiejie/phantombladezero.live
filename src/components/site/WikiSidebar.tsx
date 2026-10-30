@@ -28,12 +28,13 @@ export function WikiSidebar({
   locale?: string;
 }) {
   const categories = getGuideCategories(locale);
+  const zh = locale === 'zh';
 
   return (
     <div className="space-y-6">
       {categories.length > 0 && (
         <nav
-          aria-label="Wiki navigation"
+          aria-label={zh ? '资料导航' : 'Wiki navigation'}
           className="border-site-outline-strong bg-site-surface-container border"
         >
           <p
@@ -46,7 +47,7 @@ export function WikiSidebar({
               textTransform: 'uppercase',
             }}
           >
-            Wiki Navigation
+            {zh ? '资料导航' : 'Wiki Navigation'}
           </p>
           {/* Native <details> = expand/collapse with zero client JS, fully
               keyboard-accessible. The active category starts open. */}
@@ -96,7 +97,7 @@ export function WikiSidebar({
                             fontSize: 13,
                           }}
                         >
-                          Overview
+                          {zh ? '分类概览' : 'Overview'}
                         </Link>
                       </li>
                       {c.items.map((a) => (
@@ -122,7 +123,7 @@ export function WikiSidebar({
         </nav>
       )}
 
-      <PlayCard />
+      <PlayCard locale={locale} />
       <AdSlot />
     </div>
   );

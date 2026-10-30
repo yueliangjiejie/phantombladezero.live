@@ -501,12 +501,14 @@ export function QuickAnswer({ children }: { children: ReactNode }) {
 
 export function Breadcrumb({
   items,
+  locale = 'en',
 }: {
   items: { label: string; href?: string }[];
+  locale?: string;
 }) {
   return (
     <nav
-      aria-label="Breadcrumb"
+      aria-label={locale === 'zh' ? '面包屑导航' : 'Breadcrumb'}
       className="mb-6 flex flex-wrap items-center gap-2"
     >
       {items.map((item, i) => {
@@ -546,10 +548,12 @@ export function ArticleHeader({
   h1,
   lastUpdated,
   readingTime,
+  locale = 'en',
 }: {
   h1: string;
   lastUpdated: string;
   readingTime?: string;
+  locale?: string;
 }) {
   return (
     <header className="border-site-outline-variant mb-8 border-b pb-6">
@@ -563,8 +567,12 @@ export function ArticleHeader({
           textTransform: 'uppercase',
         }}
       >
-        Updated {lastUpdated}
-        {readingTime ? ` · ${readingTime} read` : ''}
+        {locale === 'zh' ? '更新日期' : 'Updated'} {lastUpdated}
+        {readingTime
+          ? locale === 'zh'
+            ? ` · 阅读约 ${readingTime}`
+            : ` · ${readingTime} read`
+          : ''}
       </p>
     </header>
   );
@@ -851,8 +859,10 @@ export function Checklist({ items }: { items: string[] }) {
 
 export function RelatedGuides({
   items,
+  locale = 'en',
 }: {
   items: { title: string; href: string; description: string }[];
+  locale?: string;
 }) {
   return (
     <div className="border-site-outline-strong mt-16 border-t pt-10">
@@ -866,7 +876,7 @@ export function RelatedGuides({
           textTransform: 'uppercase',
         }}
       >
-        Related Guides
+        {locale === 'zh' ? '相关资料' : 'Related Guides'}
       </p>
       <div className="grid gap-4 md:grid-cols-2">
         {items.map((it) => (
@@ -875,7 +885,7 @@ export function RelatedGuides({
             title={it.title}
             description={it.description}
             href={it.href}
-            cta={`Read →`}
+            cta={locale === 'zh' ? '阅读 →' : 'Read →'}
           />
         ))}
       </div>

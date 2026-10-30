@@ -37,12 +37,12 @@ export default async function DocsRootLayout({
       <>
         <Image
           src={envConfigs.app_logo}
-          alt={envConfigs.app_name}
+          alt={lang === 'zh' ? '影之刃零资料站' : envConfigs.app_name}
           width={28}
           height={28}
         />
         <span className="text-primary text-lg font-bold">
-          {envConfigs.app_name}
+          {lang === 'zh' ? '影之刃零资料站' : envConfigs.app_name}
         </span>
       </>
     ),
@@ -50,7 +50,25 @@ export default async function DocsRootLayout({
 
   return (
     <RootProvider
-      i18n={{ locale: lang, locales: docsLocales }}
+      i18n={{
+        locale: lang,
+        locales: docsLocales,
+        translations:
+          lang === 'zh'
+            ? {
+                search: '搜索',
+                searchNoResult: '没有找到结果',
+                toc: '本页目录',
+                tocNoHeadings: '没有目录项',
+                lastUpdate: '最后更新于',
+                chooseLanguage: '选择语言',
+                nextPage: '下一页',
+                previousPage: '上一页',
+                chooseTheme: '主题',
+                editOnGithub: '在 GitHub 上编辑',
+              }
+            : undefined,
+      }}
       // Fumadocs search needs a server route to query. This template ships no
       // API routes — every page is statically pre-rendered for Cloudflare
       // Workers — so the search UI would only ever return errors. To enable it,

@@ -148,6 +148,7 @@ export default async function SystemRequirementsPage({
   return (
     <PageRoot>
       <PageFrame
+        locale={locale}
         activeHref="/system-requirements"
         breadcrumbs={[
           { label: zh ? '首页' : 'Home', href: '/' },

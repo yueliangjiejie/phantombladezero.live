@@ -32,7 +32,7 @@ import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 
 import { gameConfig } from '@/config/game';
-import { getCategory, isGuideCategory } from '@/config/guides';
+import { isGuideCategory } from '@/config/guides';
 import {
   extractToc,
   getAllGuides,
@@ -94,23 +94,30 @@ export async function generateMetadata({
   params: Promise<Params>;
 }) {
   const { locale, slug } = await params;
+  const zh = locale === 'zh';
 
   if (!slug || slug.length === 0) {
     return buildPageMetadata({
-      titleTopic: 'Guides',
-      description: `Every ${gameConfig.gameFullName} guide on the site, organized by type.`,
+      titleTopic: zh ? '攻略资料' : 'Guides',
+      description: zh
+        ? '按主题浏览《影之刃零》的官方信息与历史实机演示资料。'
+        : `Official information and dated gameplay previews for ${gameConfig.gameFullName}, organized by topic.`,
       path: '/guides',
       locale,
     });
   }
 
   if (slug.length === 1 && isGuideCategory(slug[0])) {
-    const cat = getCategory(slug[0])!;
+    const cat = getGuideCategories(locale).find(
+      (item) => item.slug === slug[0]
+    )!;
     return buildPageMetadata({
       titleTopic: cat.overviewTitle ?? cat.title,
       description:
         cat.overviewDescription ??
-        `All ${cat.title} guides for ${gameConfig.gameFullName}.`,
+        (zh
+          ? `《影之刃零》${cat.title}资料。`
+          : `All ${cat.title} guides for ${gameConfig.gameFullName}.`),
       path: `/guides/${cat.slug}`,
       locale,
     });
@@ -119,7 +126,7 @@ export async function generateMetadata({
   const page = getGuidePage(slug, locale);
   if (!page)
     return buildPageMetadata({
-      titleTopic: 'Not found',
+      titleTopic: zh ? '未找到页面' : 'Not found',
       description: '',
       path: '/guides',
       locale,
@@ -149,13 +156,16 @@ export default async function GuidesPage({
 /* ── Hub: /guides ────────────────────────────────────────────────────────── */
 
 function Hub({ locale }: { locale: string }) {
+  const zh = locale === 'zh';
   const categories = getGuideCategories(locale);
   const total = categories.reduce((n, c) => n + c.count, 0);
 
   const itemList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: `${gameConfig.gameFullName} guides`,
+    name: zh
+      ? `${zh ? '影之刃零' : gameConfig.gameFullName} 攻略资料`
+      : `${gameConfig.gameFullName} guides`,
     itemListElement: categories.map((c, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -169,25 +179,30 @@ function Hub({ locale }: { locale: string }) {
       <JsonLd data={itemList} />
       <PageFrame
         activeHref="/guides"
+        locale={locale}
         mode="wide"
         breadcrumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Guides', href: '/guides' },
+          { label: zh ? '首页' : 'Home', href: '/' },
+          { label: zh ? '攻略资料' : 'Guides', href: '/guides' },
         ]}
       >
         <SectionTitle
           as="h1"
-          eyebrow="Guides"
-          title={`${gameConfig.gameFullName} guides`}
+          eyebrow={zh ? '攻略资料' : 'Guides'}
+          title={
+            zh
+              ? `${zh ? '影之刃零' : gameConfig.gameFullName} 攻略资料`
+              : `${gameConfig.gameFullName} guides`
+          }
         />
         <p className="site-body-lg text-site-on-surface-variant mb-10 max-w-[70ch]">
-          {total} guide{total === 1 ? '' : 's'} across {categories.length}{' '}
-          categor
-          {categories.length === 1 ? 'y' : 'ies'}. Pick a type to dive in.
+          {zh
+            ? `共 ${total} 篇资料，分为 ${categories.length} 个主题。选择主题查看。`
+            : `${total} guide${total === 1 ? '' : 's'} across ${categories.length} categor${categories.length === 1 ? 'y' : 'ies'}. Pick a type to dive in.`}
         </p>
         {categories.length === 0 ? (
           <p className="text-site-on-surface-variant">
-            No guides published yet.
+            {zh ? '暂无已发布资料。' : 'No guides published yet.'}
           </p>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -200,7 +215,11 @@ function Hub({ locale }: { locale: string }) {
                   `${c.count} guide${c.count === 1 ? '' : 's'}.`
                 }
                 href={`/guides/${c.slug}`}
-                cta={`${c.count} guide${c.count === 1 ? '' : 's'}`}
+                cta={
+                  zh
+                    ? `查看 ${c.count} 篇`
+                    : `${c.count} guide${c.count === 1 ? '' : 's'}`
+                }
               />
             ))}
           </div>
@@ -219,7 +238,10 @@ function CategoryListing({
   locale: string;
   category: string;
 }) {
-  const cat = getCategory(category)!;
+  const zh = locale === 'zh';
+  const cat = getGuideCategories(locale).find(
+    (item) => item.slug === category
+  )!;
   const items = getGuidesByCategory(category, locale);
 
   const itemList = {
@@ -239,16 +261,17 @@ function CategoryListing({
       <JsonLd data={itemList} />
       <PageFrame
         activeHref={`/guides/${cat.slug}`}
+        locale={locale}
         mode="wide"
         breadcrumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Guides', href: '/guides' },
+          { label: zh ? '首页' : 'Home', href: '/' },
+          { label: zh ? '攻略资料' : 'Guides', href: '/guides' },
           { label: cat.title, href: `/guides/${cat.slug}` },
         ]}
       >
         <SectionTitle
           as="h1"
-          eyebrow="Guides"
+          eyebrow={zh ? '攻略资料' : 'Guides'}
           title={cat.overviewTitle ?? cat.title}
         />
         {cat.overviewDescription && (
@@ -258,7 +281,7 @@ function CategoryListing({
         )}
         {items.length === 0 ? (
           <p className="text-site-on-surface-variant">
-            No guides in this category yet.
+            {zh ? '此分类暂时没有资料。' : 'No guides in this category yet.'}
           </p>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -268,7 +291,7 @@ function CategoryListing({
                 title={it.title}
                 description={it.description}
                 href={it.href}
-                cta="Read"
+                cta={zh ? '阅读' : 'Read'}
                 tag={it.badge}
               />
             ))}
@@ -292,7 +315,8 @@ async function ArticleDetail({
   if (!page) notFound();
 
   const category = slug[0];
-  const cat = getCategory(category);
+  const zh = locale === 'zh';
+  const cat = getGuideCategories(locale).find((item) => item.slug === category);
   const catTitle = cat?.title ?? category;
   const data = page.data;
   const lastUpdated = data.lastModified ?? data.date;
@@ -345,17 +369,23 @@ async function ArticleDetail({
       <JsonLd data={articleJsonLd} />
       <PageFrame
         activeHref={`/guides/${category}`}
+        locale={locale}
         breadcrumbs={[
-          { label: 'Home', href: '/' },
+          { label: zh ? '首页' : 'Home', href: '/' },
           { label: catTitle, href: `/guides/${category}` },
           { label: data.title, href: page.url },
         ]}
       >
-        <ArticleHeader h1={data.title} lastUpdated={lastUpdated} />
-        {toc.length > 0 && <OnThisPage items={toc} />}
+        <ArticleHeader
+          h1={data.title}
+          lastUpdated={lastUpdated}
+          locale={locale}
+        />
+        {toc.length > 0 && <OnThisPage items={toc} locale={locale} />}
         <div className="prose prose-lg mt-8">{MDXContent}</div>
         {related.length > 0 && (
           <RelatedGuides
+            locale={locale}
             items={related.map((r) => ({
               title: r.title,
               href: r.href,

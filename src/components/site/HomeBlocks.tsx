@@ -115,9 +115,22 @@ function BlockSwitch({
   const recipe = homeBlockRecipe(block.id ?? block.type, block.type);
   switch (block.type) {
     case 'hero':
-      return <HeroBlock block={block} totalGuides={ctx.totalGuides} />;
+      return (
+        <HeroBlock
+          block={block}
+          totalGuides={ctx.totalGuides}
+          locale={ctx.locale}
+        />
+      );
     case 'start-cards':
-      return <StartCardsBlock block={block} num={num!} recipe={recipe} />;
+      return (
+        <StartCardsBlock
+          block={block}
+          num={num!}
+          recipe={recipe}
+          locale={ctx.locale}
+        />
+      );
     case 'code-cards':
       return <CodeCardsBlock block={block} num={num!} />;
     case 'tier-grid':
@@ -139,7 +152,7 @@ function BlockSwitch({
     case 'entity-index':
       return <EntityIndexBlock block={block} num={num!} ctx={ctx} />;
     case 'faq':
-      return <FaqBlock block={block} num={num!} />;
+      return <FaqBlock block={block} num={num!} locale={ctx.locale} />;
     default:
       return assertNever(block);
   }
@@ -381,7 +394,7 @@ function Ctas({
   );
 }
 
-function hubLink(href?: string): ReactNode {
+function hubLink(href?: string, locale = 'en'): ReactNode {
   if (!href) return undefined;
   return (
     <Link
@@ -394,7 +407,7 @@ function hubLink(href?: string): ReactNode {
         textTransform: 'uppercase',
       }}
     >
-      View all →
+      {locale === 'zh' ? '查看全部 →' : 'View all →'}
     </Link>
   );
 }
@@ -404,9 +417,11 @@ function hubLink(href?: string): ReactNode {
 function HeroBlock({
   block,
   totalGuides,
+  locale,
 }: {
   block: Extract<HomeBlock, { type: 'hero' }>;
   totalGuides: number;
+  locale: string;
 }) {
   const style =
     gameConfig.heroStyle ??
@@ -455,10 +470,14 @@ function HeroBlock({
         </Chip>
       ) : null}
       {gameConfig.gameVersion ? (
-        <Chip tone="amber">VERSION {gameConfig.gameVersion}</Chip>
+        <Chip tone="amber">
+          {locale === 'zh' ? '版本' : 'VERSION'} {gameConfig.gameVersion}
+        </Chip>
       ) : null}
       <Chip tone="mute">
-        {totalGuides} {totalGuides === 1 ? 'guide' : 'guides'}
+        {locale === 'zh'
+          ? `${totalGuides} 篇资料`
+          : `${totalGuides} ${totalGuides === 1 ? 'guide' : 'guides'}`}
       </Chip>
       {gameConfig.heroFacts?.map((f) => (
         <Chip key={f.label} tone="mute">
@@ -510,7 +529,11 @@ function HeroBlock({
         <div className="bg-site-surface-container relative min-h-[320px] overflow-hidden lg:min-h-0">
           <img
             src={gameConfig.gameplayImage}
-            alt={`${gameConfig.gameFullName} gameplay`}
+            alt={
+              locale === 'zh'
+                ? '影之刃零实机画面'
+                : `${gameConfig.gameFullName} gameplay`
+            }
             className="absolute inset-0 h-full w-full object-cover"
             width={1920}
             height={1080}
@@ -539,7 +562,7 @@ function HeroBlock({
             <div className="mt-6 flex flex-wrap gap-2.5">{chips}</div>
             <Ctas ctas={block.ctas} />
           </div>
-          <HeroCarousel />
+          <HeroCarousel locale={locale} />
         </div>
       </section>
     );
@@ -562,10 +585,12 @@ function StartCardsBlock({
   block,
   num,
   recipe,
+  locale,
 }: {
   block: Extract<HomeBlock, { type: 'start-cards' }>;
   num: string;
   recipe: HomepageBlockRecipe;
+  locale: string;
 }) {
   const featured = recipe.featuredItem
     ? block.items.find((item) => item.id === recipe.featuredItem)
@@ -577,7 +602,11 @@ function StartCardsBlock({
         <SectionHead
           num={num}
           title={block.title}
-          sub="Your entry point: the core guides"
+          sub={
+            locale === 'zh'
+              ? '从核心游戏资料开始浏览。'
+              : 'Your entry point: the core guides'
+          }
         />
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.8fr)]">
           <StartCard
@@ -607,7 +636,11 @@ function StartCardsBlock({
         <SectionHead
           num={num}
           title={block.title}
-          sub="Your entry point: the core guides"
+          sub={
+            locale === 'zh'
+              ? '从核心游戏资料开始浏览。'
+              : 'Your entry point: the core guides'
+          }
         />
         <div className="divide-site-outline-variant border-site-outline-strong divide-y border-y">
           {block.items.map((item, i) => (
@@ -628,7 +661,11 @@ function StartCardsBlock({
       <SectionHead
         num={num}
         title={block.title}
-        sub="Your entry point: the core guides"
+        sub={
+          locale === 'zh'
+            ? '从核心游戏资料开始浏览。'
+            : 'Your entry point: the core guides'
+        }
       />
       {recipe.layout === 'horizontal-rail' ? (
         <DragScrollRow>
@@ -1092,7 +1129,7 @@ function LatestGuidesBlock({
           block.sub ??
           'Recently updated articles, with source dates shown on each page.'
         }
-        rightSlot={hubLink('/guides')}
+        rightSlot={hubLink('/guides', ctx.locale)}
       />
       <div className="border-site-outline-strong bg-site-surface-container border">
         {latestGuides.map((g, i) => (
@@ -1164,7 +1201,9 @@ function LatestGuidesBlock({
                 letterSpacing: '0.08em',
               }}
             >
-              View all {totalGuides} guides
+              {ctx.locale === 'zh'
+                ? `查看全部 ${totalGuides} 篇资料`
+                : `View all ${totalGuides} guides`}
             </span>
             <span style={{ fontFamily: 'var(--font-site-mono)' }}>→</span>
           </Link>
@@ -1192,7 +1231,7 @@ function CategoryGridBlock({
         num={num}
         title={block.title ?? 'Explore the wiki'}
         sub={block.sub ?? 'Every guide, organized by type.'}
-        rightSlot={hubLink('/guides')}
+        rightSlot={hubLink('/guides', ctx.locale)}
       />
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
         {ctx.guideCategories.map((c) => {
@@ -1206,7 +1245,11 @@ function CategoryGridBlock({
                 c.overviewDescription ??
                 `${c.count} guide${c.count === 1 ? '' : 's'} for ${gameConfig.gameShortName}.`
               }
-              cta={`${c.count} guide${c.count === 1 ? '' : 's'}`}
+              cta={
+                ctx.locale === 'zh'
+                  ? `查看 ${c.count} 篇`
+                  : `${c.count} guide${c.count === 1 ? '' : 's'}`
+              }
               icon={<Icon />}
               countBadge={c.count}
             />
@@ -1222,9 +1265,11 @@ function CategoryGridBlock({
 function FaqBlock({
   block,
   num,
+  locale,
 }: {
   block: Extract<HomeBlock, { type: 'faq' }>;
   num: string;
+  locale: string;
 }) {
   return (
     <section>
@@ -1232,7 +1277,7 @@ function FaqBlock({
         num={num}
         title={block.title ?? 'Frequently asked'}
         sub={block.sub ?? 'A few common questions. Full list on the FAQ page.'}
-        rightSlot={hubLink('/faq')}
+        rightSlot={hubLink('/faq', locale)}
       />
       <FaqAccordion items={block.items} />
     </section>

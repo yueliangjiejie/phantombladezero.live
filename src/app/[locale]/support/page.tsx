@@ -44,6 +44,7 @@ export default async function SupportPage({
   return (
     <PageRoot>
       <PageFrame
+        locale={locale}
         activeHref="/support"
         breadcrumbs={[
           { label: zh ? '首页' : 'Home', href: '/' },

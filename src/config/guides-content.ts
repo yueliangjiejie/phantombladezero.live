@@ -208,7 +208,7 @@ export function getGuideCategories(locale = 'en'): GuideCategoryGroup[] {
             overviewDescription: '发售、版本、平台和官方资料时间线。',
           },
           bosses: {
-            title: '官方 Boss 演示',
+            title: '官方首领演示',
             overviewDescription:
               '注明发布日期的公开演示资料，不代表正式版打法。',
           },

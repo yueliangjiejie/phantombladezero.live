@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import { Link } from '@/core/i18n/navigation';
+import { Link, usePathname } from '@/core/i18n/navigation';
 import type { NavItem } from '@/config/game';
+import { localeNames, locales } from '@/config/locale';
 
 import { activeNavHref } from './navActive';
 
@@ -11,13 +12,16 @@ export function MobileNav({
   activeHref,
   navItems,
   categories = [],
+  locale = 'en',
 }: {
   activeHref?: string;
   navItems: readonly NavItem[];
+  locale?: string;
   /** Guide categories shown below the primary nav (the sidebar's mobile form). */
   categories?: { label: string; href: string; count?: number }[];
 }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
@@ -83,7 +87,15 @@ export function MobileNav({
       <button
         ref={triggerRef}
         type="button"
-        aria-label={open ? 'Close menu' : 'Open menu'}
+        aria-label={
+          open
+            ? locale === 'zh'
+              ? '关闭菜单'
+              : 'Close menu'
+            : locale === 'zh'
+              ? '打开菜单'
+              : 'Open menu'
+        }
         aria-expanded={open}
         aria-controls="mobile-site-navigation"
         onClick={() => setOpen((v) => !v)}
@@ -126,7 +138,7 @@ export function MobileNav({
             id="mobile-site-navigation"
             role="dialog"
             aria-modal="true"
-            aria-label="Site navigation"
+            aria-label={locale === 'zh' ? '网站导航' : 'Site navigation'}
             className="border-site-outline-variant bg-site-surface fixed inset-x-0 top-[73px] z-50 max-h-[calc(100dvh-73px)] overflow-y-auto border-b shadow-lg"
           >
             <ul className="mx-auto flex max-w-[1440px] flex-col px-6 py-2">
@@ -156,7 +168,7 @@ export function MobileNav({
             </ul>
             {categories.length > 0 && (
               <nav
-                aria-label="Wiki navigation"
+                aria-label={locale === 'zh' ? '资料导航' : 'Wiki navigation'}
                 className="border-site-outline-variant mx-auto max-w-[1440px] border-t px-6 py-3"
               >
                 <p
@@ -169,7 +181,7 @@ export function MobileNav({
                     textTransform: 'uppercase',
                   }}
                 >
-                  Guides
+                  {locale === 'zh' ? '攻略资料' : 'Guides'}
                 </p>
                 <ul className="flex flex-col">
                   {categories.map((c) => (
@@ -179,7 +191,9 @@ export function MobileNav({
                         onClick={() => setOpen(false)}
                         aria-label={
                           c.count !== undefined
-                            ? `${c.label}, ${c.count} guide${c.count === 1 ? '' : 's'}`
+                            ? locale === 'zh'
+                              ? `${c.label}，${c.count} 篇资料`
+                              : `${c.label}, ${c.count} guide${c.count === 1 ? '' : 's'}`
                             : c.label
                         }
                         className="text-site-on-surface-variant hover:text-site-primary flex items-center justify-between py-2.5"
@@ -207,6 +221,28 @@ export function MobileNav({
                 </ul>
               </nav>
             )}
+            <nav
+              aria-label={locale === 'zh' ? '语言' : 'Language'}
+              className="border-site-outline-variant mx-auto max-w-[1440px] border-t px-6 py-4"
+            >
+              <p className="text-site-outline mb-2 text-xs">
+                {locale === 'zh' ? '语言' : 'Language'}
+              </p>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                {locales.map((itemLocale) => (
+                  <li key={itemLocale}>
+                    <Link
+                      href={pathname}
+                      locale={itemLocale}
+                      onClick={() => setOpen(false)}
+                      className="text-site-on-surface-variant hover:text-site-primary text-sm"
+                    >
+                      {localeNames[itemLocale] ?? itemLocale.toUpperCase()}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </>
       )}

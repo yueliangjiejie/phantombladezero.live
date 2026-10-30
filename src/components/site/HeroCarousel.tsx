@@ -1,7 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 const slides = [
   {
@@ -22,9 +22,10 @@ const slides = [
   },
 ];
 
-export function HeroCarousel() {
+export function HeroCarousel({ locale = 'en' }: { locale?: string }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const zh = locale === 'zh';
 
   useEffect(() => {
     if (
@@ -50,7 +51,9 @@ export function HeroCarousel() {
       className="ui-shaped border-site-outline-strong bg-site-surface-container overflow-hidden border"
       role="region"
       aria-roledescription="carousel"
-      aria-label="Phantom Blade Zero official artwork"
+      aria-label={
+        zh ? '《影之刃零》官方宣传画' : 'Phantom Blade Zero official artwork'
+      }
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -63,7 +66,16 @@ export function HeroCarousel() {
       <div className="relative aspect-video">
         <Image
           src={slides[active].src}
-          alt={slides[active].alt}
+          alt={
+            zh
+              ? [
+                  '雨幕中的魂与影之刃零主视觉',
+                  '戴面具的人在《影之刃零》中抱着婴儿',
+                  '魂俯瞰水岸聚落',
+                  '魂与敌人交战',
+                ][active]
+              : slides[active].alt
+          }
           fill
           sizes="(min-width: 1024px) 43vw, 100vw"
           priority={active === 0}
@@ -76,7 +88,7 @@ export function HeroCarousel() {
         />
         <button
           type="button"
-          aria-label="Previous artwork"
+          aria-label={zh ? '上一张宣传画' : 'Previous artwork'}
           onClick={() => move(-1)}
           className="absolute top-1/2 left-3 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-white/35 bg-black/50 text-2xl text-white transition hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
@@ -84,7 +96,7 @@ export function HeroCarousel() {
         </button>
         <button
           type="button"
-          aria-label="Next artwork"
+          aria-label={zh ? '下一张宣传画' : 'Next artwork'}
           onClick={() => move(1)}
           className="absolute top-1/2 right-3 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-white/35 bg-black/50 text-2xl text-white transition hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
@@ -97,14 +109,21 @@ export function HeroCarousel() {
             rel="noopener noreferrer"
             className="text-xs font-medium text-white/90 underline decoration-white/50 underline-offset-4 hover:text-white"
           >
-            Official artwork · S-GAME
+            {zh ? '官方宣传画 · S-GAME' : 'Official artwork · S-GAME'}
           </a>
-          <div className="flex items-center gap-2" aria-label="Choose artwork">
+          <div
+            className="flex items-center gap-2"
+            aria-label={zh ? '选择宣传画' : 'Choose artwork'}
+          >
             {slides.map((slide, index) => (
               <button
                 key={slide.src}
                 type="button"
-                aria-label={`Show artwork ${index + 1} of ${slides.length}`}
+                aria-label={
+                  zh
+                    ? `显示第 ${index + 1} 张，共 ${slides.length} 张`
+                    : `Show artwork ${index + 1} of ${slides.length}`
+                }
                 aria-current={active === index ? 'true' : undefined}
                 onClick={() => setActive(index)}
                 className={`h-1.5 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${active === index ? 'w-7 bg-white' : 'w-2 bg-white/55 hover:bg-white/85'}`}

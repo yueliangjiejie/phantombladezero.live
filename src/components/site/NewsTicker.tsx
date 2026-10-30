@@ -65,7 +65,9 @@ export function NewsTicker({ locale }: { locale: string }) {
                   tabIndex={index >= formatted.length ? -1 : undefined}
                 >
                   <span className="text-site-outline text-[10px] uppercase">
-                    {item.source}
+                    {chinese && item.source === 'International media'
+                      ? '国际媒体'
+                      : item.source}
                   </span>
                   <span className="max-w-[62vw] truncate sm:max-w-[34rem]">
                     {item.title}

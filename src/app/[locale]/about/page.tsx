@@ -24,7 +24,7 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   return buildPageMetadata({
-    titleTopic: 'About',
+    titleTopic: locale === 'zh' ? '关于本站' : 'About',
     description: DESCRIPTION,
     path: '/about',
     locale,
@@ -43,6 +43,7 @@ export default async function AboutPage({
   return (
     <PageRoot>
       <PageFrame
+        locale={locale}
         activeHref="/about"
         breadcrumbs={[
           { label: zh ? '首页' : 'Home', href: '/' },
@@ -52,7 +53,9 @@ export default async function AboutPage({
         <SectionTitle
           as="h1"
           eyebrow={zh ? '关于本站' : 'About'}
-          title={`About ${gameConfig.domain}`}
+          title={
+            zh ? `关于 ${gameConfig.domain}` : `About ${gameConfig.domain}`
+          }
         />
         <p className="site-body-lg text-site-on-surface-variant max-w-[70ch]">
           {zh

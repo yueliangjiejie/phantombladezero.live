@@ -1,5 +1,7 @@
 'use client';
 
+import { useLocale } from 'next-intl';
+
 import { Link, usePathname } from '@/core/i18n/navigation';
 import { localeNames, locales } from '@/config/locale';
 
@@ -11,6 +13,7 @@ import { localeNames, locales } from '@/config/locale';
  */
 export function LocaleSwitcher() {
   const pathname = usePathname();
+  const locale = useLocale();
   return (
     <div className="relative hidden md:block">
       <details className="group">
@@ -24,7 +27,7 @@ export function LocaleSwitcher() {
           }}
         >
           <span>🌐</span>
-          <span className="uppercase">LANG</span>
+          <span>{locale === 'zh' ? '语言' : 'Language'}</span>
         </summary>
         <div className="border-site-outline bg-site-surface absolute top-full right-0 z-50 mt-1 min-w-[120px] border py-1 shadow-lg">
           {locales.map((l) => (

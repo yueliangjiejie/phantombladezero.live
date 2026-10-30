@@ -20,10 +20,12 @@ export type TocItem = { id: string; label: string };
 export function OnThisPage({
   items,
   scrollThreshold = 0,
+  locale = 'en',
 }: {
   items: TocItem[];
   /** Hide the fixed desktop rail until scroll exceeds this px value. */
   scrollThreshold?: number;
+  locale?: string;
 }) {
   const [active, setActive] = useState<string>(items[0]?.id ?? '');
   const [visible, setVisible] = useState(scrollThreshold === 0);
@@ -113,7 +115,7 @@ export function OnThisPage({
         textTransform: 'uppercase',
       }}
     >
-      On this page
+      {locale === 'zh' ? '本页目录' : 'On this page'}
     </p>
   );
 
@@ -127,7 +129,7 @@ export function OnThisPage({
 
       {/* Desktop: fixed rail in the left gutter of the reading column. */}
       <nav
-        aria-label="On this page"
+        aria-label={locale === 'zh' ? '本页目录' : 'On this page'}
         className="fixed top-28 z-10 hidden max-h-[70vh] w-52 overflow-y-auto xl:block"
         style={{
           left: 'max(1rem, calc((100vw - 820px) / 2 - 14rem))',

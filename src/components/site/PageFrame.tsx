@@ -10,6 +10,7 @@ import { Breadcrumb, BreadcrumbJsonLd } from '@/components/site/ui';
 
 import { envConfigs } from '@/config';
 import { gameConfig } from '@/config/game';
+import { defaultLocale } from '@/config/locale';
 import { hreflangAlternates, localizedUrl } from '@/shared/lib/seo';
 
 /**
@@ -46,7 +47,8 @@ export function buildPageMetadata({
   /** Set true for placeholder / coming-soon pages with no real content yet. */
   noIndex?: boolean;
 }): Metadata {
-  const title = titleAbsolute ?? `${titleTopic} - ${gameConfig.gameFullName}`;
+  const gameName = locale === 'zh' ? '影之刃零' : gameConfig.gameFullName;
+  const title = titleAbsolute ?? `${titleTopic} - ${gameName}`;
   const canonical = localizedUrl(path, locale);
   const languages = hreflangAlternates(path);
   return {
@@ -58,7 +60,7 @@ export function buildPageMetadata({
       title,
       description,
       url: canonical,
-      siteName: gameConfig.siteName,
+      siteName: locale === 'zh' ? '影之刃零' : gameConfig.siteName,
       type: 'article',
       images: [envConfigs.app_preview_image],
     },
@@ -83,9 +85,11 @@ export function PageFrame({
   mode = 'article',
   hero,
   children,
+  locale = defaultLocale,
 }: {
   breadcrumbs: { label: string; href: string }[];
   activeHref?: string;
+  locale?: string;
   mode?: 'article' | 'wide';
   /** Full-width slot rendered before the content container (e.g. ArticleHero). */
   hero?: ReactNode;
@@ -96,17 +100,17 @@ export function PageFrame({
     i === breadcrumbs.length - 1 ? { label: b.label } : b
   );
   return (
-    <SiteShell activeHref={activeHref}>
+    <SiteShell activeHref={activeHref} locale={locale}>
       <BreadcrumbJsonLd items={breadcrumbs} site={gameConfig.origin} />
       {hero}
       {mode === 'article' ? (
         <ArticleContainer>
-          {!hero && <Breadcrumb items={crumbs} />}
+          {!hero && <Breadcrumb items={crumbs} locale={locale} />}
           {children}
         </ArticleContainer>
       ) : (
         <Section>
-          {!hero && <Breadcrumb items={crumbs} />}
+          {!hero && <Breadcrumb items={crumbs} locale={locale} />}
           {children}
         </Section>
       )}

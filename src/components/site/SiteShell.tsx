@@ -67,7 +67,7 @@ function SiteHeader({
     <header className="border-site-outline-variant bg-site-surface border-b">
       <nav
         className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-4 md:px-14"
-        aria-label="Primary"
+        aria-label={locale === 'zh' ? '主导航' : 'Primary navigation'}
       >
         <Link
           href="/"
@@ -103,8 +103,9 @@ function SiteHeader({
         {locales.length > 1 && <LocaleSwitcher />}
         <MobileNav
           activeHref={activeHref}
-          navItems={navItems}
+          navItems={localizedNavItems}
           categories={categories}
+          locale={locale}
         />
       </nav>
     </header>
@@ -185,7 +186,7 @@ function SiteFooter({
               }}
             >
               {isChinese
-                ? `${gameConfig.gameFullName} 非官方玩家攻略站，与 ${gameConfig.disclaimer.publisher} 没有隶属关系。官方网站：pbz.s-game.com。${gameConfig.disclaimer.trademarkOwners}`
+                ? `${locale === 'zh' ? '影之刃零' : gameConfig.gameFullName} 非官方玩家资料站，与 ${gameConfig.disclaimer.publisher} 没有隶属、背书或赞助关系。官方信息请以 pbz.s-game.com 为准。相关商标权利归属以官方页面声明为准。`
                 : `Independent fan guide for ${gameConfig.gameFullName}. Not affiliated with ${gameConfig.disclaimer.publisher}. Official site: pbz.s-game.com. ${gameConfig.disclaimer.trademarkOwners}`}
             </p>
             <SocialLinks className="mt-5" />
