@@ -2,20 +2,30 @@
   "schemaVersion": 1,
   "archetype": "tactical",
   "theme": "tactical",
-  "hero": "text-only",
+  "hero": "cover-split",
   "navigation": "wiki-sidebar",
   "guideCard": "data-panel",
   "categoryCard": "outlined",
   "articleLayout": "technical-document",
   "density": "comfortable",
   "shape": "square",
-  "motion": "minimal",
+  "motion": "subtle",
   "customBlocks": [],
   "rationale": "Template safe default. Replace when you change the visual contract.",
   "homepage": {
     "defaultSection": "plain",
     "defaultCollectionLayout": "equal-grid",
-    "rhythm": "uniform",
-    "blocks": {}
+    "rhythm": "editorial",
+    "blocks": {
+      "start": {
+        "section": "plain",
+        "layout": "horizontal-flow",
+        "card": "image-led",
+        "width": "full",
+        "header": "left",
+        "density": "comfortable",
+        "emphasis": "primary"
+      }
+    }
   }
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import { DragScrollRow } from '@/components/site/DragScrollRow';
 import { EntityFieldValue } from '@/components/site/entities/EntityFieldValue';
 import { HeroCarousel } from '@/components/site/HeroCarousel';
@@ -191,7 +192,7 @@ function DatabaseStatsBlock({
       />
       <dl className="border-site-outline-strong bg-site-surface grid border sm:grid-cols-2 lg:grid-cols-[1.35fr_repeat(3,minmax(0,0.75fr))]">
         <div className="border-site-outline-variant flex min-h-40 flex-col justify-between border-b p-6 sm:col-span-2 md:p-8 lg:col-span-1 lg:border-r lg:border-b-0">
-          <dt className="font-site-mono text-site-on-surface-variant text-[10px] font-semibold tracking-[0.16em] uppercase">
+          <dt className="font-site-mono text-site-on-surface-variant text-[11px] font-semibold tracking-[0.16em] uppercase">
             Published records
           </dt>
           <dd className="site-display-lg text-site-primary mt-8 tabular-nums">
@@ -209,7 +210,7 @@ function DatabaseStatsBlock({
           detail={`${guideCount === 1 ? 'Guide' : 'Guides'} referenced by records`}
         />
         <div className="border-site-outline-variant flex min-h-32 flex-col justify-between border-t p-6 sm:col-span-2 md:p-8 lg:col-span-1 lg:border-t-0 lg:border-l">
-          <dt className="font-site-mono text-site-on-surface-variant text-[10px] font-semibold tracking-[0.16em] uppercase">
+          <dt className="font-site-mono text-site-on-surface-variant text-[11px] font-semibold tracking-[0.16em] uppercase">
             Latest record update
           </dt>
           <dd className="text-site-on-surface mt-6 text-lg font-semibold tabular-nums">
@@ -236,7 +237,7 @@ function DatabaseStat({
 }) {
   return (
     <div className="border-site-outline-variant flex min-h-32 flex-col justify-between border-b p-6 sm:border-r sm:border-b-0 md:p-8">
-      <dt className="font-site-mono text-site-on-surface-variant text-[10px] font-semibold tracking-[0.16em] uppercase">
+      <dt className="font-site-mono text-site-on-surface-variant text-[11px] font-semibold tracking-[0.16em] uppercase">
         {label}
       </dt>
       <dd className="mt-6">
@@ -279,7 +280,7 @@ function EntityIndexBlock({
             className="border-site-outline-strong bg-site-outline-strong grid gap-px border-b last:border-b-0 lg:grid-cols-[minmax(240px,0.72fr)_minmax(0,1.28fr)]"
           >
             <div className="bg-site-surface-container flex flex-col p-6 md:p-8">
-              <p className="font-site-mono text-site-primary text-[10px] font-semibold tracking-[0.16em] uppercase">
+              <p className="font-site-mono text-site-primary text-[11px] font-semibold tracking-[0.16em] uppercase">
                 {entities.length} record{entities.length === 1 ? '' : 's'}
               </p>
               <h3 className="site-headline-lg text-site-on-surface mt-3">
@@ -290,7 +291,7 @@ function EntityIndexBlock({
               </p>
               <Link
                 href={kind.route}
-                className="font-site-mono text-site-primary focus-visible:outline-site-primary mt-6 w-fit text-[10px] font-semibold tracking-[0.14em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4 lg:mt-auto lg:pt-8"
+                className="font-site-mono text-site-primary focus-visible:outline-site-primary mt-6 w-fit text-[11px] font-semibold tracking-[0.14em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4 lg:mt-auto lg:pt-8"
               >
                 Browse all {kind.label.toLowerCase()} →
               </Link>
@@ -399,7 +400,7 @@ function hubLink(href?: string, locale = 'en'): ReactNode {
   return (
     <Link
       href={href}
-      className="text-site-primary hover:underline"
+      className="text-site-primary -my-1 inline-block py-1 hover:underline"
       style={{
         fontFamily: 'var(--font-site-mono)',
         fontSize: 12,
@@ -550,8 +551,8 @@ function HeroBlock({
   if (style === 'cover-split' && gameConfig.coverImage) {
     return (
       <section>
-        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-          <div>
+        <HeroCarousel locale={locale} immersive>
+          <div className="max-w-[700px] pb-24 md:pb-0">
             {eyebrow}
             <h1 className="site-display-lg text-site-on-surface">
               {block.title}
@@ -562,8 +563,7 @@ function HeroBlock({
             <div className="mt-6 flex flex-wrap gap-2.5">{chips}</div>
             <Ctas ctas={block.ctas} />
           </div>
-          <HeroCarousel locale={locale} />
-        </div>
+        </HeroCarousel>
       </section>
     );
   }
@@ -596,6 +596,67 @@ function StartCardsBlock({
     ? block.items.find((item) => item.id === recipe.featuredItem)
     : block.items[0];
   const others = block.items.filter((item) => item !== featured);
+  if (recipe.layout === 'horizontal-flow') {
+    return (
+      <SectionFrame recipe={recipe}>
+        <SectionHead
+          num={num}
+          title={block.title}
+          sub={
+            locale === 'zh'
+              ? '从入门到深入，选择你现在最需要的内容。'
+              : 'Move from first steps to deeper systems at your own pace.'
+          }
+        />
+        <ol className="border-site-outline-strong grid overflow-hidden border lg:grid-cols-4">
+          {block.items.map((item, index) => (
+            <li
+              key={item.id}
+              className="border-site-outline-strong border-b last:border-b-0 lg:border-r lg:border-b-0 lg:last:border-r-0"
+            >
+              <Link
+                href={item.href}
+                className="group relative flex min-h-[280px] flex-col justify-end overflow-hidden p-6 no-underline lg:min-h-[360px]"
+              >
+                {item.image ? (
+                  <Image
+                    src={item.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 25vw, 100vw"
+                    unoptimized
+                    className="absolute inset-0 size-full object-cover opacity-45 transition duration-500 group-hover:scale-105 group-hover:opacity-60"
+                  />
+                ) : null}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-black/10"
+                />
+                <span className="relative z-10">
+                  <span className="font-site-display block text-6xl font-semibold text-white/25 tabular-nums">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-site-primary mt-5 block font-mono text-[11px] font-semibold tracking-[0.16em] uppercase">
+                    {item.tag}
+                  </span>
+                  <span className="text-site-on-surface mt-2 block text-2xl font-semibold">
+                    {item.title}
+                  </span>
+                  <span className="text-site-on-surface-variant mt-3 block text-sm leading-6">
+                    {item.description}
+                  </span>
+                  <span className="border-site-outline-variant text-site-primary mt-5 flex items-center justify-between border-t pt-4 font-mono text-xs">
+                    {item.readingTime}
+                    <span aria-hidden="true">→</span>
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </SectionFrame>
+    );
+  }
   if (recipe.layout === 'featured-split' && featured) {
     return (
       <SectionFrame recipe={recipe}>
@@ -719,7 +780,7 @@ function StartCard({
       <div className={compact ? 'min-w-0 flex-1' : 'w-full'}>
         <div className="mb-4 flex items-center justify-between gap-3">
           <Chip tone={c.tagTone}>{c.badge || c.tag}</Chip>
-          <span className="text-site-outline font-mono text-[10px] tracking-widest">
+          <span className="text-site-outline font-mono text-[11px] tracking-widest">
             {String(index + 1).padStart(2, '0')} /{' '}
             {String(total).padStart(2, '0')}
           </span>
@@ -1035,7 +1096,7 @@ function AboutBlock({
             className="text-site-primary mb-4"
             style={{
               fontFamily: 'var(--font-site-mono)',
-              fontSize: 10,
+              fontSize: 11,
               letterSpacing: '0.2em',
               fontWeight: 600,
               textTransform: 'uppercase',
@@ -1170,16 +1231,15 @@ function LatestGuidesBlock({
                 {g.description}
               </p>
             </div>
-            <span
-              className="text-site-on-surface-variant hidden sm:inline"
-              style={{
-                fontFamily: 'var(--font-site-mono)',
-                fontSize: 10,
-                letterSpacing: '0.14em',
-              }}
+            {/* Mobile: the date moves under the title (grid placement, same
+                element) instead of disappearing — it used to sit in a third
+                column that does not exist below 640px. */}
+            <time
+              dateTime={g.lastModified ?? g.date}
+              className="site-data text-site-outline col-start-2 row-start-2 mt-1 block sm:col-start-3 sm:row-start-1 sm:mt-0 sm:text-right"
             >
               {g.lastModified ?? g.date}
-            </span>
+            </time>
             <span
               className="text-site-primary text-right"
               style={{ fontFamily: 'var(--font-site-mono)' }}

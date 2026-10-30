@@ -12,6 +12,7 @@
  * which run at build time under force-static — safe on Cloudflare Workers.
  */
 import { notFound } from 'next/navigation';
+import { ArticleFeedback } from '@/components/site/ArticleFeedback';
 import { EntityLink } from '@/components/site/entities/EntityLink';
 import { OnThisPage } from '@/components/site/OnThisPage';
 import {
@@ -417,6 +418,7 @@ async function ArticleDetail({
         />
         {toc.length > 0 && <OnThisPage items={toc} locale={locale} />}
         <div className="prose prose-lg mt-8">{MDXContent}</div>
+        <ArticleFeedback articleSlug={item.slug} locale={locale} />
         {related.length > 0 && (
           <RelatedGuides
             locale={locale}

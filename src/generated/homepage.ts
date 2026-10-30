@@ -8,27 +8,70 @@ export const generatedHomeBlocks = [
     eyebrow: 'Independent fan reference · Official sources cited',
     title: 'Phantom Blade Zero',
     description:
-      'A source-linked reference to the game, its editions and PC requirements, with public gameplay previews identified by their original dates.',
+      'Explore official game information, launch guidance, combat systems, boss strategies, and PC requirements through a source-linked fan reference.',
     ctas: [
-      { label: 'Explore game information', href: '/guides/guide/game-overview' },
-      { label: 'About this site', href: '/about' },
+      {
+        label: 'Watch the official trailer',
+        href: 'https://www.youtube.com/watch?v=pueXBkFMK7Q',
+      },
+      {
+        label: 'View on Steam',
+        href: 'https://store.steampowered.com/app/4115450/Phantom_Blade_Zero/',
+      },
     ],
   },
   {
     id: 'start',
     type: 'start-cards',
-    title: 'Start here',
+    title: 'Choose your path',
     items: [
       {
         type: 'featured',
-        id: 'game-overview',
-        href: '/guides/guide/game-overview',
-        title: 'Game overview and editions',
+        id: 'getting-started',
+        href: '/guides/guide/getting-started',
+        title: 'Getting started',
         description:
-          'Release date, platforms, editions, and official store links in one place.',
-        readingTime: '4 min',
-        tag: 'OFFICIAL SOURCES',
+          'Buying, installing, graphics options, and the first systems to learn.',
+        readingTime: 'Start here',
+        image: '/media/phantom-blade-zero-world.webp',
+        tag: 'FOUNDATIONS',
         tagTone: 'amber',
+      },
+      {
+        type: 'featured',
+        id: 'combat-mechanics',
+        href: '/guides/combat/first-week-combat-guide',
+        title: 'Combat mechanics',
+        description:
+          'Red and blue prompts, Sha-Chi pressure, weapon upgrades, and safe retries.',
+        readingTime: 'Learn the system',
+        image: '/media/phantom-blade-zero-combat.webp',
+        tag: 'COMBAT',
+        tagTone: 'red',
+      },
+      {
+        type: 'featured',
+        id: 'boss-guides',
+        href: '/guides/bosses',
+        title: 'Boss guides',
+        description:
+          'Find encounter mechanics, preparation notes, and practical openings.',
+        readingTime: 'Browse encounters',
+        image: '/media/phantom-blade-zero-soul.webp',
+        tag: 'BOSSES',
+        tagTone: 'solid',
+      },
+      {
+        type: 'featured',
+        id: 'pc-requirements',
+        href: '/system-requirements',
+        title: 'PC requirements',
+        description:
+          'Official minimum and recommended specifications in one quick reference.',
+        readingTime: 'Check your PC',
+        image: '/media/phantom-blade-zero-key-art.jpg',
+        tag: 'PC',
+        tagTone: 'mute',
       },
     ],
   },
@@ -68,8 +111,13 @@ export const generatedHomeBlocks = [
 
 export const generatedHomeBlocksI18n = {
   zh: [
-    { id: 'hero', type: 'hero', eyebrow: '独立玩家资料站 · 标注官方来源', title: '影之刃零', description: '整理游戏版本、平台与 PC 配置等官方信息，并把公开演示资料按原始日期标注，避免与正式版内容混淆。', ctas: [{ label: '查看游戏资料', href: '/guides/guide/game-overview' }, { label: '关于本站', href: '/about' }] },
-    { id: 'start', type: 'start-cards', title: '从这里开始', items: [{ type: 'featured', id: 'game-overview', href: '/guides/guide/game-overview', title: '游戏介绍与版本区别', description: '发售日期、平台、版本内容与官方商店入口。', readingTime: '约 4 分钟', tag: '官方来源', tagTone: 'amber' }] },
+    { id: 'hero', type: 'hero', eyebrow: '独立玩家资料站 · 标注官方来源', title: '影之刃零', description: '从官方游戏资料、开局指引、战斗机制、首领攻略到 PC 配置，用一条可核实的阅读路径快速找到下一步。', ctas: [{ label: '观看官方预告片', href: 'https://www.youtube.com/watch?v=pueXBkFMK7Q' }, { label: '前往 Steam 商店', href: 'https://store.steampowered.com/app/4115450/Phantom_Blade_Zero/' }] },
+    { id: 'start', type: 'start-cards', title: '探索路径', items: [
+      { type: 'featured', id: 'getting-started', href: '/guides/guide/getting-started', title: '新手入门', description: '购买、安装、画面选项，以及开局最先要熟悉的系统。', readingTime: '从这里开始', image: '/media/phantom-blade-zero-world.webp', tag: '基础', tagTone: 'amber' },
+      { type: 'featured', id: 'combat-mechanics', href: '/guides/combat/first-week-combat-guide', title: '战斗机制', description: '红蓝招式、噬气压制、武器强化与安全重试。', readingTime: '掌握系统', image: '/media/phantom-blade-zero-combat.webp', tag: '战斗', tagTone: 'red' },
+      { type: 'featured', id: 'boss-guides', href: '/guides/bosses', title: '首领攻略', description: '查看首领机制、战前准备与可把握的输出窗口。', readingTime: '浏览首领', image: '/media/phantom-blade-zero-soul.webp', tag: '首领', tagTone: 'solid' },
+      { type: 'featured', id: 'pc-requirements', href: '/system-requirements', title: 'PC 配置', description: '在一页内核对官方最低配置与推荐配置。', readingTime: '检查电脑', image: '/media/phantom-blade-zero-key-art.jpg', tag: 'PC', tagTone: 'mute' },
+    ] },
     { id: 'latest-guides', type: 'latest-guides', title: '近期资料', sub: '文章注明其所引用的官方信息发布日期。' },
     { id: 'categories', type: 'category-grid', title: '浏览资料', sub: '查看游戏信息及注明日期的公开演示资料。' },
     { id: 'faq', type: 'faq', title: '常见问题', sub: '可核实的答案附有官方信息来源。', items: [

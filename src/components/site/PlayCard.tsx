@@ -1,3 +1,8 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+
 import { gameConfig } from '@/config/game';
 
 /**
@@ -10,6 +15,7 @@ import { gameConfig } from '@/config/game';
  * is set the card simply omits the image.
  */
 export function PlayCard({ locale = 'en' }: { locale?: string }) {
+  const [showWidget, setShowWidget] = useState(false);
   const { playUrl, playLabel, gameFullName, tagline, siteName, coverImage } =
     gameConfig;
   if (!playUrl) return null;
@@ -23,58 +29,81 @@ export function PlayCard({ locale = 'en' }: { locale?: string }) {
       }
       className="ui-shaped border-site-outline-strong bg-site-surface-container overflow-hidden border"
     >
-      {coverImage && (
-        <img
-          src={coverImage}
-          alt={zh ? `${displayName} 游戏封面` : `${gameFullName} cover art`}
-          className="aspect-[16/9] w-full object-cover"
-          width={320}
-          height={180}
+      {showWidget ? (
+        <iframe
+          src={`https://store.steampowered.com/widget/${gameConfig.steamAppId}/?l=${zh ? 'schinese' : 'english'}`}
+          title={zh ? 'Steam 上的《影之刃零》' : `${gameFullName} on Steam`}
+          className="h-[190px] w-full border-0"
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
         />
+      ) : (
+        <>
+          {coverImage && (
+            <Image
+              src={coverImage}
+              alt={zh ? `${displayName} 游戏封面` : `${gameFullName} cover art`}
+              className="aspect-[16/9] w-full object-cover"
+              width={320}
+              height={180}
+              unoptimized
+            />
+          )}
+          <div className="p-4">
+            <p
+              className="text-site-on-surface"
+              style={{
+                fontFamily: 'var(--font-site-display)',
+                fontSize: 16,
+                fontWeight: 600,
+              }}
+            >
+              {displayName}
+            </p>
+            <p
+              className="text-site-on-surface-variant mt-1 line-clamp-2"
+              style={{
+                fontFamily: 'var(--font-site-body)',
+                fontSize: 12,
+                lineHeight: 1.5,
+              }}
+            >
+              {zh
+                ? '武侠动作冒险 RPG。查看官方商店页面了解购买信息。'
+                : tagline}
+            </p>
+            <a
+              href={playUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-site-primary text-site-on-primary mt-3 inline-flex items-center gap-2 px-4 py-2.5 transition-[filter] hover:brightness-110"
+              style={{
+                fontFamily: 'var(--font-site-display)',
+                fontSize: 13,
+                fontWeight: 600,
+              }}
+              title={
+                zh
+                  ? `在 ${new URL(playUrl).hostname} 查看 ${displayName}`
+                  : `Play ${gameFullName} (opens ${new URL(playUrl).hostname})`
+              }
+            >
+              {zh ? '前往 Steam 商店' : playLabel || 'Play now'}
+              <span aria-hidden style={{ fontFamily: 'var(--font-site-mono)' }}>
+                ↗
+              </span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setShowWidget(true)}
+              className="border-site-outline-strong text-site-on-surface-variant hover:border-site-primary hover:text-site-primary mt-3 inline-flex min-h-10 items-center border px-3 text-xs transition-colors"
+            >
+              {zh ? '加载 Steam 官方组件' : 'Load official Steam widget'}
+            </button>
+          </div>
+        </>
       )}
-      <div className="p-4">
-        <p
-          className="text-site-on-surface"
-          style={{
-            fontFamily: 'var(--font-site-display)',
-            fontSize: 16,
-            fontWeight: 600,
-          }}
-        >
-          {displayName}
-        </p>
-        <p
-          className="text-site-on-surface-variant mt-1 line-clamp-2"
-          style={{
-            fontFamily: 'var(--font-site-body)',
-            fontSize: 12,
-            lineHeight: 1.5,
-          }}
-        >
-          {zh ? '武侠动作冒险 RPG。查看官方商店页面了解购买信息。' : tagline}
-        </p>
-        <a
-          href={playUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-site-primary text-site-on-primary mt-3 inline-flex items-center gap-2 px-4 py-2.5 transition-[filter] hover:brightness-110"
-          style={{
-            fontFamily: 'var(--font-site-display)',
-            fontSize: 13,
-            fontWeight: 600,
-          }}
-          title={
-            zh
-              ? `在 ${new URL(playUrl).hostname} 查看 ${displayName}`
-              : `Play ${gameFullName} (opens ${new URL(playUrl).hostname})`
-          }
-        >
-          {zh ? '前往 Steam 商店' : playLabel || 'Play now'}
-          <span aria-hidden style={{ fontFamily: 'var(--font-site-mono)' }}>
-            ↗
-          </span>
-        </a>
-      </div>
       <span className="sr-only">
         {zh
           ? `打开《影之刃零》官方商店页面。`

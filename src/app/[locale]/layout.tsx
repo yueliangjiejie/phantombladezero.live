@@ -43,6 +43,9 @@ export default async function LocaleLayout({
         {/* Site-wide @graph: WebSite + Organization + VideoGame, cross-linked
          * by @id. Per-page Article JSON-LD references #website / #game. */}
         <SiteJsonLd />
+        <Script id="plausible-queue" strategy="beforeInteractive">
+          {`window.plausible = window.plausible || function(){(window.plausible.q = window.plausible.q || []).push(arguments);};`}
+        </Script>
         <Script
           src="https://plausible.shipsolo.io/js/script.js"
           data-domain="phantombladezero.live"

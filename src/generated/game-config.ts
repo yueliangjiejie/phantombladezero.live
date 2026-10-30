@@ -16,7 +16,7 @@ export const generatedGameConfig = {
   coverImage: '/media/phantom-blade-zero-key-art.jpg',
   gameplayImage: '',
   heroStyle: 'cover-split',
-  trailerUrl: '',
+  trailerUrl: 'https://www.youtube.com/watch?v=pueXBkFMK7Q',
   game: {
     genre: ['Action-adventure RPG', 'Wuxia'],
     platforms: ['PS5', 'PC (Steam)', 'PC (Epic Games Store)'],

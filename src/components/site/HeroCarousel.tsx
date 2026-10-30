@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 
 const slides = [
@@ -22,7 +22,15 @@ const slides = [
   },
 ];
 
-export function HeroCarousel({ locale = 'en' }: { locale?: string }) {
+export function HeroCarousel({
+  locale = 'en',
+  immersive = false,
+  children,
+}: {
+  locale?: string;
+  immersive?: boolean;
+  children?: ReactNode;
+}) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const zh = locale === 'zh';
@@ -46,6 +54,116 @@ export function HeroCarousel({ locale = 'en' }: { locale?: string }) {
     setActive((index) => (index + direction + slides.length) % slides.length);
   };
 
+  const localizedAlt = zh
+    ? [
+        '雨幕中的魂与影之刃零主视觉',
+        '戴面具的人在《影之刃零》中抱着婴儿',
+        '魂俯瞰水岸聚落',
+        '魂与敌人交战',
+      ][active]
+    : slides[active].alt;
+
+  if (immersive) {
+    return (
+      <div
+        className="border-site-outline-strong bg-site-surface-container relative min-h-[610px] overflow-hidden border sm:min-h-[660px]"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={
+          zh ? '《影之刃零》官方宣传画' : 'Phantom Blade Zero official artwork'
+        }
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={(event) => {
+          if (
+            !event.currentTarget.contains(event.relatedTarget as Node | null)
+          ) {
+            setPaused(false);
+          }
+        }}
+      >
+        <Image
+          src={slides[active].src}
+          alt={localizedAlt}
+          fill
+          sizes="100vw"
+          priority
+          unoptimized
+          className="object-cover transition-opacity duration-500"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,4,4,0.94)_0%,rgba(5,4,4,0.72)_43%,rgba(5,4,4,0.12)_72%,rgba(5,4,4,0.48)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(0deg,rgba(5,4,4,0.9)_0%,transparent_45%,rgba(5,4,4,0.28)_100%)]"
+        />
+
+        <div className="relative z-10 flex min-h-[610px] items-center px-6 py-12 sm:min-h-[660px] sm:px-10 md:pr-60 lg:px-16 lg:pr-72">
+          {children}
+        </div>
+
+        <div
+          className="absolute right-6 bottom-6 left-6 z-20 grid grid-cols-4 gap-2 md:top-8 md:right-8 md:bottom-auto md:left-auto md:w-44 md:grid-cols-1"
+          role="group"
+          aria-label={zh ? '选择宣传画' : 'Choose artwork'}
+        >
+          {slides.map((slide, index) => (
+            <button
+              key={slide.src}
+              type="button"
+              aria-label={
+                zh
+                  ? `显示第 ${index + 1} 张，共 ${slides.length} 张`
+                  : `Show artwork ${index + 1} of ${slides.length}`
+              }
+              aria-current={active === index ? 'true' : undefined}
+              onClick={() => setActive(index)}
+              className={`relative aspect-[16/7] min-h-11 overflow-hidden border bg-black/50 transition md:aspect-video ${
+                active === index
+                  ? 'border-site-primary shadow-[0_0_0_1px_var(--site-primary)]'
+                  : 'border-white/25 opacity-70 hover:border-white/70 hover:opacity-100'
+              }`}
+            >
+              <Image
+                src={slide.src}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 176px, 25vw"
+                unoptimized
+                className="object-cover"
+              />
+              <span className="absolute right-1 bottom-1 bg-black/75 px-1.5 py-0.5 font-mono text-[10px] text-white">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div className="absolute right-8 bottom-[172px] z-20 hidden gap-2 md:flex">
+          <button
+            type="button"
+            aria-label={zh ? '上一张宣传画' : 'Previous artwork'}
+            onClick={() => move(-1)}
+            className="grid size-11 place-items-center border border-white/35 bg-black/55 text-xl text-white transition hover:border-white hover:bg-black/80"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            aria-label={zh ? '下一张宣传画' : 'Next artwork'}
+            onClick={() => move(1)}
+            className="grid size-11 place-items-center border border-white/35 bg-black/55 text-xl text-white transition hover:border-white hover:bg-black/80"
+          >
+            ›
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       className="ui-shaped border-site-outline-strong bg-site-surface-container overflow-hidden border"
@@ -66,16 +184,7 @@ export function HeroCarousel({ locale = 'en' }: { locale?: string }) {
       <div className="relative aspect-video">
         <Image
           src={slides[active].src}
-          alt={
-            zh
-              ? [
-                  '雨幕中的魂与影之刃零主视觉',
-                  '戴面具的人在《影之刃零》中抱着婴儿',
-                  '魂俯瞰水岸聚落',
-                  '魂与敌人交战',
-                ][active]
-              : slides[active].alt
-          }
+          alt={localizedAlt}
           fill
           sizes="(min-width: 1024px) 43vw, 100vw"
           priority={active === 0}

@@ -54,6 +54,7 @@ const startCardsSchema = z
             title: nonEmptyText,
             description: nonEmptyText,
             readingTime: nonEmptyText,
+            image: href.optional(),
             badge: z.enum(['NEW', 'UPDATED']).optional(),
             tag: nonEmptyText.optional(),
             tagTone: homeToneSchema,
