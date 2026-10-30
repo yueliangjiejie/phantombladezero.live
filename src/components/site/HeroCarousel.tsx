@@ -36,18 +36,37 @@ export function HeroCarousel({
   const zh = locale === 'zh';
 
   useEffect(() => {
-    if (
-      paused ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return;
-    }
+    const desktop = window.matchMedia('(min-width: 768px)');
+    let timer: number | undefined;
 
-    const timer = window.setInterval(() => {
-      setActive((index) => (index + 1) % slides.length);
-    }, 6000);
+    const sync = () => {
+      if (timer) window.clearInterval(timer);
+      timer = undefined;
 
-    return () => window.clearInterval(timer);
+      // The mobile first screen is intentionally static: it keeps the LCP
+      // image stable and removes carousel controls from the most constrained
+      // viewport. The desktop artwork gallery still rotates as before.
+      if (!desktop.matches) {
+        setActive(0);
+        return;
+      }
+      if (
+        paused ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        return;
+      }
+      timer = window.setInterval(() => {
+        setActive((index) => (index + 1) % slides.length);
+      }, 6000);
+    };
+
+    sync();
+    desktop.addEventListener('change', sync);
+    return () => {
+      if (timer) window.clearInterval(timer);
+      desktop.removeEventListener('change', sync);
+    };
   }, [paused]);
 
   const move = (direction: number) => {
@@ -106,7 +125,7 @@ export function HeroCarousel({
         </div>
 
         <div
-          className="absolute right-6 bottom-6 left-6 z-20 grid grid-cols-4 gap-2 md:top-8 md:right-8 md:bottom-auto md:left-auto md:w-44 md:grid-cols-1"
+          className="absolute right-6 bottom-6 left-6 z-20 hidden grid-cols-4 gap-2 md:top-8 md:right-8 md:bottom-auto md:left-auto md:grid md:w-44 md:grid-cols-1"
           role="group"
           aria-label={zh ? '选择宣传画' : 'Choose artwork'}
         >

@@ -21,9 +21,13 @@ const SITE =
 function languageAlternates(pagePath: string) {
   const others = locales.filter((l) => l !== defaultLocale);
   if (others.length === 0) return undefined;
-  const normalized = !pagePath || pagePath === '/' ? '' : `/${pagePath.replace(/^\/+|\/+$/g, '')}`;
+  const normalized =
+    !pagePath || pagePath === '/'
+      ? ''
+      : `/${pagePath.replace(/^\/+|\/+$/g, '')}`;
   const languages: Record<string, string> = {};
-  for (const locale of others) languages[locale] = `${SITE}/${locale}${normalized}`;
+  for (const locale of others)
+    languages[locale] = `${SITE}/${locale}${normalized}`;
   return { languages };
 }
 

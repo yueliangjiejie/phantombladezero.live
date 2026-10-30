@@ -16,9 +16,8 @@ import { gameConfig } from '@/config/game';
  * about → #game (see the guides [[...slug]] route), so Google ties pages to the
  * site and the game.
  *
- * NOTE: no SearchAction (Sitelinks Search Box) — the site has no on-site search
- * yet, and pointing Google at a search URL that 404s is a negative signal. Add
- * it only once a real /search exists.
+ * The WebSite node also exposes the site's real search route. SearchAction is
+ * descriptive structured data; it does not guarantee a search-result feature.
  */
 export function SiteJsonLd() {
   const origin = gameConfig.origin;
@@ -40,6 +39,11 @@ export function SiteJsonLd() {
     inLanguage: 'en',
     publisher: { '@id': `${origin}/#org` },
     about: { '@id': `${origin}/#game` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${origin}/search?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
   };
 
   const organization = {

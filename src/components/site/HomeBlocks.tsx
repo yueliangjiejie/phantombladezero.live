@@ -552,7 +552,7 @@ function HeroBlock({
     return (
       <section>
         <HeroCarousel locale={locale} immersive>
-          <div className="max-w-[700px] pb-24 md:pb-0">
+          <div className="max-w-[700px]">
             {eyebrow}
             <h1 className="site-display-lg text-site-on-surface">
               {block.title}

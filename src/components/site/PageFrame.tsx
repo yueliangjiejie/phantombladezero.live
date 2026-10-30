@@ -101,7 +101,11 @@ export function PageFrame({
   );
   return (
     <SiteShell activeHref={activeHref} locale={locale}>
-      <BreadcrumbJsonLd items={breadcrumbs} site={gameConfig.origin} />
+      <BreadcrumbJsonLd
+        items={breadcrumbs}
+        site={gameConfig.origin}
+        locale={locale}
+      />
       {hero}
       {mode === 'article' ? (
         <ArticleContainer>

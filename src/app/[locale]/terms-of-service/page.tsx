@@ -179,7 +179,11 @@ export default async function TermsOfServicePage({
 
   return (
     <div className={fontVars}>
-      <BreadcrumbJsonLd items={breadcrumbs} site={gameConfig.origin} />
+      <BreadcrumbJsonLd
+        items={breadcrumbs}
+        site={gameConfig.origin}
+        locale={locale}
+      />
       <SiteShell locale={locale}>
         <ArticleContainer>
           <Breadcrumb items={breadcrumbs} locale={locale} />

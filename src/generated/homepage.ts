@@ -11,12 +11,12 @@ export const generatedHomeBlocks = [
       'Explore official game information, launch guidance, combat systems, boss strategies, and PC requirements through a source-linked fan reference.',
     ctas: [
       {
-        label: 'Watch the official trailer',
-        href: 'https://www.youtube.com/watch?v=pueXBkFMK7Q',
+        label: 'Read the complete guide',
+        href: '/guides/guide/complete-guide',
       },
       {
-        label: 'View on Steam',
-        href: 'https://store.steampowered.com/app/4115450/Phantom_Blade_Zero/',
+        label: 'Watch the official trailer',
+        href: 'https://www.youtube.com/watch?v=pueXBkFMK7Q',
       },
     ],
   },
@@ -111,7 +111,7 @@ export const generatedHomeBlocks = [
 
 export const generatedHomeBlocksI18n = {
   zh: [
-    { id: 'hero', type: 'hero', eyebrow: '独立玩家资料站 · 标注官方来源', title: '影之刃零', description: '从官方游戏资料、开局指引、战斗机制、首领攻略到 PC 配置，用一条可核实的阅读路径快速找到下一步。', ctas: [{ label: '观看官方预告片', href: 'https://www.youtube.com/watch?v=pueXBkFMK7Q' }, { label: '前往 Steam 商店', href: 'https://store.steampowered.com/app/4115450/Phantom_Blade_Zero/' }] },
+    { id: 'hero', type: 'hero', eyebrow: '独立玩家资料站 · 标注官方来源', title: '影之刃零', description: '从官方游戏资料、开局指引、战斗机制、首领攻略到 PC 配置，用一条可核实的阅读路径快速找到下一步。', ctas: [{ label: '阅读完整指南', href: '/guides/guide/complete-guide' }, { label: '观看官方预告片', href: 'https://www.youtube.com/watch?v=pueXBkFMK7Q' }] },
     { id: 'start', type: 'start-cards', title: '探索路径', items: [
       { type: 'featured', id: 'getting-started', href: '/guides/guide/getting-started', title: '新手入门', description: '购买、安装、画面选项，以及开局最先要熟悉的系统。', readingTime: '从这里开始', image: '/media/phantom-blade-zero-world.webp', tag: '基础', tagTone: 'amber' },
       { type: 'featured', id: 'combat-mechanics', href: '/guides/combat/first-week-combat-guide', title: '战斗机制', description: '红蓝招式、噬气压制、武器强化与安全重试。', readingTime: '掌握系统', image: '/media/phantom-blade-zero-combat.webp', tag: '战斗', tagTone: 'red' },

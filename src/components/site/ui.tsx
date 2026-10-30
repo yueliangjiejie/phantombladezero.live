@@ -984,10 +984,13 @@ export function Sources({
 export function BreadcrumbJsonLd({
   items,
   site,
+  locale = 'en',
 }: {
   items: { label: string; href: string }[];
   site: string;
+  locale?: string;
 }) {
+  const localePrefix = locale === 'en' ? '' : `/${locale}`;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -995,7 +998,7 @@ export function BreadcrumbJsonLd({
       '@type': 'ListItem',
       position: i + 1,
       name: it.label,
-      item: `${site}${it.href}`,
+      item: `${site}${localePrefix}${it.href === '/' ? '' : it.href}`,
     })),
   };
   return (
