@@ -29,6 +29,7 @@ export type GuideFrontmatter = {
   badge?: string;
   summary?: string;
   image?: string;
+  relatedGuides?: string[];
   [key: string]: unknown;
 };
 
@@ -182,15 +183,29 @@ export function getGuidePage(
   return null;
 }
 
-/** Same-category siblings, excluding the current article. */
+/**
+ * Editorially selected next reads, followed by same-category siblings as a
+ * fallback. Paths are locale-independent slugs such as
+ * `combat/first-week-combat-guide`.
+ */
 export function getRelatedGuides(
   item: GuideItem,
   locale = 'en',
-  limit = 4
+  limit = 3,
+  preferredSlugs: string[] = []
 ): GuideItem[] {
-  return getGuidesByCategory(item.category, locale)
-    .filter((g) => g.slug !== item.slug)
-    .slice(0, limit);
+  const all = getAllGuides(locale).filter((guide) => guide.slug !== item.slug);
+  const bySlug = new Map(all.map((guide) => [guide.slug, guide]));
+  const preferred = preferredSlugs
+    .map((slug) => bySlug.get(slug))
+    .filter((guide): guide is GuideItem => Boolean(guide));
+  const fallback = all.filter(
+    (guide) =>
+      guide.category === item.category &&
+      !preferred.some((selected) => selected.slug === guide.slug)
+  );
+
+  return [...preferred, ...fallback].slice(0, limit);
 }
 
 /**

@@ -366,7 +366,7 @@ async function ArticleDetail({
     lastModified: data.lastModified,
     badge: data.badge,
   };
-  const related = getRelatedGuides(item, locale);
+  const related = getRelatedGuides(item, locale, 3, data.relatedGuides);
 
   const articleJsonLd = {
     '@context': 'https://schema.org',

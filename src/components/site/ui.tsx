@@ -865,9 +865,13 @@ export function RelatedGuides({
   locale?: string;
 }) {
   return (
-    <div className="border-site-outline-strong mt-16 border-t pt-10">
-      <p
-        className="text-site-primary mb-6"
+    <section
+      className="border-site-outline-strong mt-16 border-t pt-10"
+      aria-labelledby="next-reading-heading"
+    >
+      <h2
+        id="next-reading-heading"
+        className="text-site-primary"
         style={{
           fontFamily: 'var(--font-site-mono)',
           fontSize: 11,
@@ -876,20 +880,33 @@ export function RelatedGuides({
           textTransform: 'uppercase',
         }}
       >
-        {locale === 'zh' ? '相关资料' : 'Related Guides'}
+        {locale === 'zh' ? '下一步阅读' : 'Read Next'}
+      </h2>
+      <p className="text-site-on-surface-variant mt-3 mb-6 max-w-[64ch] text-sm leading-6">
+        {locale === 'zh'
+          ? '继续查看相关首领、战斗机制和入门资料。'
+          : 'Continue with related bosses, combat mechanics, and starter guides.'}
       </p>
       <div className="grid gap-4 md:grid-cols-2">
-        {items.map((it) => (
+        {items.map((it, index) => (
           <GuideCard
             key={it.href}
             title={it.title}
             description={it.description}
             href={it.href}
-            cta={locale === 'zh' ? '阅读 →' : 'Read →'}
+            cta={
+              locale === 'zh'
+                ? index === 0
+                  ? '继续阅读 →'
+                  : '查看攻略 →'
+                : index === 0
+                  ? 'Continue →'
+                  : 'View guide →'
+            }
           />
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
