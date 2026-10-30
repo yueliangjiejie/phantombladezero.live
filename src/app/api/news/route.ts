@@ -261,7 +261,16 @@ function createRegionalFeeds() {
 }
 
 function dedupeKey(item: FeedItem) {
-  return item.title
+  const suffixes = [
+    ` - ${item.source}`,
+    ` – ${item.source}`,
+    ` — ${item.source}`,
+  ];
+  const suffix = suffixes.find((value) =>
+    item.title.toLocaleLowerCase().endsWith(value.toLocaleLowerCase())
+  );
+  const title = suffix ? item.title.slice(0, -suffix.length) : item.title;
+  return title
     .normalize('NFKC')
     .toLocaleLowerCase()
     .replace(/[^\p{L}\p{N}]/gu, '');
@@ -296,7 +305,7 @@ export async function GET(request: Request) {
   const cutoff = now - MAX_AGE_MS;
   const seenUrls = new Set<string>();
   const seenTitles = new Set<string>();
-  const items = results
+  const recent = results
     .flatMap((result) => (result.status === 'fulfilled' ? result.value : []))
     .filter((item) => {
       const time = Date.parse(item.publishedAt);
@@ -313,18 +322,43 @@ export async function GET(request: Request) {
       seenUrls.add(item.url);
       seenTitles.add(titleKey);
       return true;
-    })
-    .reduce<FeedItem[]>((selected, item) => {
-      const group = item.market || item.source;
-      const count = selected.filter(
-        (candidate) => (candidate.market || candidate.source) === group
-      ).length;
-      if (count < 3 && selected.length < 18) selected.push(item);
-      return selected;
-    }, []);
+    });
+  const selected = [
+    recent.find((item) => item.source.includes('S-GAME')),
+    recent.find((item) => item.source === 'Steam'),
+  ].filter((item): item is FeedItem => Boolean(item));
+  const marketCounts = new Map<string, number>();
+  for (const item of recent) {
+    if (item.source === 'Steam' || item.source.includes('S-GAME')) continue;
+    if (selected.length >= 18) break;
+    const market = item.market || item.source;
+    const count = marketCounts.get(market) ?? 0;
+    if (count >= 2) continue;
+    marketCounts.set(market, count + 1);
+    selected.push(item);
+  }
+  const items = selected.sort(
+    (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
+  );
+  const countItems = (index: number) =>
+    results[index].status === 'fulfilled' ? results[index].value.length : 0;
+  const sourceCounts = {
+    official: countItems(0),
+    steam: countItems(1),
+    google: feeds.reduce(
+      (count, feed, index) =>
+        count + (feed.source === 'Google News' ? countItems(index + 2) : 0),
+      0
+    ),
+    bing: feeds.reduce(
+      (count, feed, index) =>
+        count + (feed.source === 'Bing News' ? countItems(index + 2) : 0),
+      0
+    ),
+  };
 
   return NextResponse.json(
-    { items, updatedAt: new Date(now).toISOString() },
+    { items, updatedAt: new Date(now).toISOString(), sourceCounts },
     {
       headers: {
         'Cache-Control':
