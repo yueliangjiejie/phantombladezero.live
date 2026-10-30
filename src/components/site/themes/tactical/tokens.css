@@ -74,9 +74,15 @@
 
 html[lang='zh'] .site-theme {
   --font-site-display:
-    'Kaiti SC', 'STKaiti', 'Songti SC', 'Noto Serif SC', serif;
+    'Space Grotesk', 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai',
+    'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun',
+    serif;
   --font-site-body:
-    'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    'DM Sans', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
+    'Noto Serif SC', 'Source Han Serif SC', 'KaiTi', serif;
+  --font-site-mono:
+    'JetBrains Mono', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
+    'Source Han Serif SC', monospace;
 }
 
 /* Tailwind v4 theme tokens — generates bg-site-*, text-site-*, etc.

@@ -20,6 +20,18 @@
 @plugin '@tailwindcss/typography';
 
 @layer base {
+  html[lang='zh'] {
+    --font-sans:
+      'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', 'Noto Serif SC',
+      'Source Han Serif SC', serif;
+    --font-serif:
+      'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', 'Noto Serif SC',
+      'Source Han Serif SC', serif;
+    --font-mono:
+      'JetBrains Mono', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
+      'Source Han Serif SC', monospace;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
