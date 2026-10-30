@@ -27,7 +27,6 @@ import {
 } from '@/components/site/ui';
 import { getMDXComponents } from '@/mdx-components';
 import { compileMDX } from 'next-mdx-remote/rsc';
-import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 
@@ -53,24 +52,14 @@ export const dynamicParams = false;
 
 const SITE = gameConfig.origin;
 
+// rehypeSlug only: heading IDs are needed (fumadocs' Heading anchors + TOC),
+// but do NOT add rehypeAutolinkHeadings — fumadocs' default h1-h6 components
+// already render their own <a> anchor per heading, so the autolink plugin
+// nests <a> inside <a>, which is invalid HTML and fails hydration (#418).
 const MDX_OPTIONS = {
   mdxOptions: {
     remarkPlugins: [remarkGfm],
-    rehypePlugins: [
-      rehypeSlug,
-      [
-        rehypeAutolinkHeadings,
-        {
-          behavior: 'prepend' as const,
-          content: {
-            type: 'element',
-            tagName: 'span',
-            properties: { 'aria-hidden': 'true', className: ['anchor-icon'] },
-            children: [{ type: 'text', value: '#' }],
-          },
-        },
-      ],
-    ],
+    rehypePlugins: [rehypeSlug],
   },
 } as const;
 
