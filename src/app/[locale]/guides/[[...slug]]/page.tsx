@@ -56,9 +56,54 @@ const SITE = gameConfig.origin;
 // but do NOT add rehypeAutolinkHeadings — fumadocs' default h1-h6 components
 // already render their own <a> anchor per heading, so the autolink plugin
 // nests <a> inside <a>, which is invalid HTML and fails hydration (#418).
+type MarkdownNode = {
+  type: string;
+  value?: string;
+  children?: MarkdownNode[];
+};
+
+function remarkCjkStrong() {
+  return (tree: MarkdownNode) => {
+    const visit = (parent: MarkdownNode) => {
+      if (!parent.children) return;
+      parent.children = parent.children.flatMap((child) => {
+        if (child.type !== 'text' || !child.value?.includes('**')) {
+          visit(child);
+          return [child];
+        }
+
+        const parts: MarkdownNode[] = [];
+        const pattern = /\*\*([^*]+)\*\*/g;
+        let cursor = 0;
+        for (const match of child.value.matchAll(pattern)) {
+          const index = match.index ?? 0;
+          if (index > cursor) {
+            parts.push({
+              type: 'text',
+              value: child.value.slice(cursor, index),
+            });
+          }
+          parts.push({
+            type: 'strong',
+            children: [{ type: 'text', value: match[1] }],
+          });
+          cursor = index + match[0].length;
+        }
+        if (cursor === 0) return [child];
+        if (cursor < child.value.length) {
+          parts.push({ type: 'text', value: child.value.slice(cursor) });
+        }
+        return parts;
+      });
+    };
+
+    visit(tree);
+  };
+}
+
 const MDX_OPTIONS = {
   mdxOptions: {
-    remarkPlugins: [remarkGfm],
+    remarkPlugins: [remarkGfm, remarkCjkStrong],
     rehypePlugins: [rehypeSlug],
   },
 } as const;
