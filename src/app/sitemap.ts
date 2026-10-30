@@ -7,9 +7,25 @@ import {
 } from '@/config/entities-content';
 import { gameConfig } from '@/config/game';
 import { getAllGuides, getGuideCategories } from '@/config/guides-content';
+import { defaultLocale, locales } from '@/config/locale';
 
 const SITE =
   process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || gameConfig.origin;
+
+/**
+ * Alternate-language URLs for one entry, mirroring localizedUrl()'s prefix
+ * convention (default locale unprefixed, others /<locale>) but built on the
+ * sitemap's own SITE base, so <loc> and its alternates can never claim
+ * different origins. Returns undefined on single-locale sites.
+ */
+function languageAlternates(pagePath: string) {
+  const others = locales.filter((l) => l !== defaultLocale);
+  if (others.length === 0) return undefined;
+  const normalized = !pagePath || pagePath === '/' ? '' : `/${pagePath.replace(/^\/+|\/+$/g, '')}`;
+  const languages: Record<string, string> = {};
+  for (const locale of others) languages[locale] = `${SITE}/${locale}${normalized}`;
+  return { languages };
+}
 
 // Bump manually when the home hub gains aggregated content or layout changes.
 // Detail + category pages keep their own dates so they stay honest.
@@ -40,12 +56,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: hubLastModified,
       changeFrequency: 'weekly',
       priority: 1,
+      alternates: languageAlternates('/'),
     },
     {
       url: `${SITE}/guides`,
       lastModified: hubLastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
+      alternates: languageAlternates('/guides'),
     },
   ];
 
@@ -54,6 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: hubLastModified,
     changeFrequency: 'weekly',
     priority: 0.7,
+    alternates: languageAlternates(`/guides/${c.slug}`),
   }));
 
   const guidePages: MetadataRoute.Sitemap = articles.map((g) => ({
@@ -61,6 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: g.lastModified ?? g.date,
     changeFrequency: 'monthly',
     priority: 0.8,
+    alternates: languageAlternates(g.href),
   }));
 
   const entityHubPages: MetadataRoute.Sitemap =
@@ -75,6 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
                 .at(-1) ?? SITE_LAST_UPDATED,
             changeFrequency: 'weekly',
             priority: 0.9,
+            alternates: languageAlternates('/database'),
           },
         ]
       : [];
@@ -88,6 +109,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         .at(-1) ?? SITE_LAST_UPDATED,
     changeFrequency: 'weekly',
     priority: 0.8,
+    alternates: languageAlternates(kind.route),
   }));
 
   const entityDetailPages: MetadataRoute.Sitemap = entities.map((entity) => ({
@@ -95,6 +117,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: entity.updatedAt,
     changeFrequency: 'monthly',
     priority: 0.7,
+    alternates: languageAlternates(entity.href),
   }));
 
   return [
