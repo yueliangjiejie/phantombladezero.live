@@ -227,6 +227,45 @@ const knownRoutes = new Set([
   ...GUIDE_CATEGORIES.map((category) => `/guides/${category.slug}`),
   ...defaultGuides.map((guide) => guide.href),
 ]);
+const guideInboundLinks = new Map(
+  locales.map((locale) => [
+    locale,
+    new Map(defaultGuides.map((guide) => [guide.href, 0])),
+  ])
+);
+for (const file of scanGuideFiles(contentRoot)) {
+  const relative = path.relative(contentRoot, file).replace(/\\/g, '/');
+  const isChinese = /\.zh\.(?:md|mdx)$/.test(relative);
+  const locale = isChinese ? 'zh' : defaultLocale;
+  const sourceRoute = `/guides/${relative.replace(/(?:\.zh)?\.(?:md|mdx)$/, '')}`;
+  const source = fs.readFileSync(file, 'utf8');
+  for (const match of source.matchAll(/\]\((\/[^)\s]+)(?:\s+[^)]*)?\)/g)) {
+    const href = match[1].split(/[?#]/, 1)[0];
+    const targetIsChinese = href === '/zh' || href.startsWith('/zh/');
+    const route = targetIsChinese ? href.slice(3) || '/' : href;
+    check(
+      targetIsChinese === isChinese,
+      `${relative} links to the wrong locale: ${href}`
+    );
+    check(
+      knownRoutes.has(route),
+      `${relative} links to an unknown route: ${href}`
+    );
+    if (route !== sourceRoute) {
+      const inbound = guideInboundLinks.get(locale);
+      if (inbound?.has(route))
+        inbound.set(route, (inbound.get(route) ?? 0) + 1);
+    }
+  }
+}
+for (const [locale, inbound] of guideInboundLinks) {
+  for (const [route, count] of inbound) {
+    check(
+      count > 0,
+      `${locale} guide has no contextual inbound link: ${route}`
+    );
+  }
+}
 function blockHrefs(block: (typeof HOME_BLOCKS)[number]): string[] {
   switch (block.type) {
     case 'hero':

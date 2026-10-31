@@ -18,4 +18,10 @@ export const generatedGuideCategories = [
     iconKey: 'Flame',
     overviewDescription: 'Weapons and combat elements shown in official pre-release gameplay.',
   },
+  {
+    slug: 'news',
+    title: 'Official updates',
+    iconKey: 'BookOpen',
+    overviewDescription: 'Dated announcements with source links and the practical details players need.',
+  },
 ] as const;

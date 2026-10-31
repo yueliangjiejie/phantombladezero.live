@@ -43,6 +43,7 @@ import {
   type GuideItem,
 } from '@/config/guides-content';
 import { locales } from '@/config/locale';
+import { localizedUrl } from '@/shared/lib/seo';
 
 // No `revalidate`: it puts the route in ISR mode. Cloudflare Workers has no
 // cache backend, so every request MISSes, falls back to a runtime render, and
@@ -204,7 +205,7 @@ function Hub({ locale }: { locale: string }) {
     itemListElement: categories.map((c, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      url: `${SITE}/guides/${c.slug}`,
+      url: localizedUrl(`/guides/${c.slug}`, locale),
       name: c.title,
     })),
   };
@@ -286,7 +287,7 @@ function CategoryListing({
     itemListElement: items.map((it, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      url: `${SITE}${it.href}`,
+      url: localizedUrl(it.href, locale),
       name: it.title,
     })),
   };
@@ -371,12 +372,13 @@ async function ArticleDetail({
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': category === 'news' ? 'NewsArticle' : 'Article',
     headline: data.title,
     description: data.description,
     datePublished: data.date,
     dateModified: lastUpdated,
-    mainEntityOfPage: `${SITE}${page.url}`,
+    mainEntityOfPage: localizedUrl(page.url, locale),
+    inLanguage: zh ? 'zh-CN' : 'en',
     ...(data.image
       ? {
           image: data.image.startsWith('http')

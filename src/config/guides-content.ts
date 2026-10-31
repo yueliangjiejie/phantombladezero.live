@@ -231,6 +231,10 @@ export function getGuideCategories(locale = 'en'): GuideCategoryGroup[] {
             title: '战斗演示资料',
             overviewDescription: '整理官方预发布实机画面并注明其历史性质。',
           },
+          news: {
+            title: '官方动态',
+            overviewDescription: '按公告日期整理官方消息及玩家需要核对的要点。',
+          },
         }[cat.slug] ?? {})
       : {}),
     items: all.filter((it) => it.category === cat.slug),
