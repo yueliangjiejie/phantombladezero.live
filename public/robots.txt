@@ -10,12 +10,14 @@
 # `search=yes` at the top and locked out every Chinese search engine below it.
 #
 # Fixing it needs two things, and they must stay in this order:
-#   1. Cloudflare dashboard → Security → Settings → Bot traffic →
-#      turn OFF "Bot Preference Sync" / managed robots.txt. While it is on,
-#      nothing in this file can win: the injected block is prepended and most
-#      crawlers obey the first matching User-agent group.
-#   2. Keep the policy below, which preserves the one useful thing that
-#      Cloudflare feature provided: ai-train=no.
+#   1. Cloudflare dashboard → Security → Settings → Automatic traffic →
+#      "Configure AI bot policies" → turn OFF "bot preference sync".
+#      While it is on, nothing in this file can win: the injected block is
+#      prepended and most crawlers obey the first matching User-agent group.
+#      Do NOT reach for "Block" on the Training category instead — since
+#      September 15, 2026 that also blocks Googlebot, Applebot and Bingbot.
+#   2. Keep the policy below, which now carries every crawler the Cloudflare
+#      block used to cover, minus the Chinese search engines.
 #
 # Why static and not app/robots.ts: Next's MetadataRoute.Robots cannot emit
 # comments or the Content-Signal line, and those comments are the only thing
@@ -32,7 +34,7 @@ Allow: /
 # rest, so parameter URLs are excluded.
 Disallow: /*?
 
-# --- Search engines: always allowed -------------------------------------------
+# --- Search and answer engines: allowed ---------------------------------------
 # Chinese engines are the point of this file: about 62% of Phantom Blade Zero's
 # launch sales were in China, so a site Chinese players cannot find is useless.
 User-agent: Baiduspider
@@ -44,15 +46,25 @@ Allow: /
 User-agent: Sogou web spider
 Allow: /
 
-# Bytespider is a judgement call: Cloudflare classifies it as a training crawler,
-# but it also feeds 头条搜索, which has real Chinese reach. Allowed on purpose.
+# Bytespider is a judgement call: Cloudflare files it as a training crawler, but
+# it also feeds 头条搜索. Allowed on purpose.
 User-agent: Bytespider
 Allow: /
 
-# --- Training-only crawlers: blocked ------------------------------------------
-# Kept short on purpose: only crawlers with no search surface that can send a
-# reader here. AI *search* crawlers (OAI-SearchBot, PerplexityBot, KimiBot) are
-# deliberately absent — they cite sources and bring people back.
+# KimiBot feeds Kimi's search/answer surface. Same reasoning as Bytespider: it
+# cites and links back, so `use=reference` is satisfied. Allowed on purpose.
+User-agent: KimiBot
+Allow: /
+
+# --- Training-only crawlers and bulk scrapers: blocked ------------------------
+# This list is the union of (a) the crawlers this repo blocked before, and
+# (b) the ones Cloudflare's managed robots.txt used to block, taken from the
+# live file on 2026-10-31 minus the allowed engines above. Keeping (b) matters:
+# turning bot preference sync off would otherwise have quietly dropped ~20 bots
+# from the policy and loosened it rather than targeting it.
+#
+# AI *search* fetchers that cite sources (OAI-SearchBot, PerplexityBot) are
+# deliberately absent.
 User-agent: GPTBot
 Disallow: /
 
@@ -68,6 +80,12 @@ Disallow: /
 User-agent: Google-Extended
 Disallow: /
 
+User-agent: GoogleOther
+Disallow: /
+
+User-agent: Google-CloudVertexBot
+Disallow: /
+
 User-agent: Applebot-Extended
 Disallow: /
 
@@ -75,6 +93,9 @@ User-agent: CCBot
 Disallow: /
 
 User-agent: meta-externalagent
+Disallow: /
+
+User-agent: Amazonbot
 Disallow: /
 
 User-agent: cohere-ai
@@ -87,6 +108,45 @@ User-agent: MistralAI-Training
 Disallow: /
 
 User-agent: omgili
+Disallow: /
+
+User-agent: magpie-crawler
+Disallow: /
+
+User-agent: ICC-Crawler
+Disallow: /
+
+User-agent: Cotoyogi
+Disallow: /
+
+User-agent: WARDBot
+Disallow: /
+
+User-agent: NavuBot
+Disallow: /
+
+User-agent: QualifiedBot
+Disallow: /
+
+User-agent: BorderxBot
+Disallow: /
+
+User-agent: FishBot
+Disallow: /
+
+User-agent: atlassian-bot
+Disallow: /
+
+User-agent: CitibotSiteCrawler
+Disallow: /
+
+User-agent: AwarioSmartBot
+Disallow: /
+
+User-agent: AwarioRssBot
+Disallow: /
+
+User-agent: SemrushBot-SWA
 Disallow: /
 
 Sitemap: https://phantombladezero.live/sitemap.xml
