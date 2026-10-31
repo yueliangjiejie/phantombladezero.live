@@ -208,6 +208,14 @@ const guidesByLocale = new Map(
   locales.map((locale) => [locale, getAllGuides(locale)] as const)
 );
 const defaultGuides = guidesByLocale.get(defaultLocale) ?? [];
+for (const locale of locales.filter((code) => code !== defaultLocale)) {
+  for (const guide of defaultGuides) {
+    check(
+      fs.existsSync(path.join(contentRoot, `${guide.slug}.${locale}.mdx`)),
+      `${locale} guide falls back to English: ${guide.href}`
+    );
+  }
+}
 for (const item of gameConfig.nav) {
   const match = item.href.match(/^\/guides\/([^/]+)$/);
   if (match) {
