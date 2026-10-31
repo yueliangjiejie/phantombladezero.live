@@ -50,7 +50,7 @@ export const siteProfile: SiteProfile = {
   shellPreset: 'wiki',
   features: {
     search: false,
-    patchStatus: true,
+    patchStatus: false,
     entities: false,
     tools: false,
     saveImport: false,

@@ -110,7 +110,7 @@ export function LegendsBoard({
     <div className="mx-auto max-w-[1200px] space-y-10 px-4 py-8 sm:px-6 md:py-12">
       <header className="space-y-3">
         <p className="text-site-primary text-xs tracking-[.22em] uppercase">
-          Community · Legends
+          {zh ? '玩家社区 · 传奇' : 'Community · Legends'}
         </p>
         <h1 className="text-site-on-surface text-4xl md:text-6xl">
           {zh ? '传奇' : 'Legends'}
@@ -132,7 +132,7 @@ export function LegendsBoard({
         <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className="text-site-primary text-xs tracking-[.2em] uppercase">
-              Message wall
+              {zh ? '玩家留言' : 'Message wall'}
             </p>
             <h2
               id="wall-title"
@@ -141,11 +141,6 @@ export function LegendsBoard({
               {zh ? '玩家留言墙' : 'Player message wall'}
             </h2>
           </div>
-          <span className="text-site-on-surface-variant text-sm">
-            {zh
-              ? '高分池 / 普通池约 7:3 轮换'
-              : 'High-score / regular rotation ~7:3'}
-          </span>
         </div>
         {wall.length === 0 ? (
           <div className={card}>

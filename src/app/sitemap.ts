@@ -18,16 +18,20 @@ const SITE =
  * sitemap's own SITE base, so <loc> and its alternates can never claim
  * different origins. Returns undefined on single-locale sites.
  */
-function languageAlternates(pagePath: string) {
-  const others = locales.filter((l) => l !== defaultLocale);
-  if (others.length === 0) return undefined;
+function localeUrl(pagePath: string, locale: string) {
   const normalized =
     !pagePath || pagePath === '/'
       ? ''
       : `/${pagePath.replace(/^\/+|\/+$/g, '')}`;
+  const prefix = locale === defaultLocale ? '' : `/${locale}`;
+  return `${SITE}${prefix}${normalized || (prefix ? '' : '/')}`;
+}
+
+function languageAlternates(pagePath: string) {
+  if (locales.length < 2) return undefined;
   const languages: Record<string, string> = {};
-  for (const locale of others)
-    languages[locale] = `${SITE}/${locale}${normalized}`;
+  for (const locale of locales) languages[locale] = localeUrl(pagePath, locale);
+  languages['x-default'] = languages[defaultLocale];
   return { languages };
 }
 
@@ -124,7 +128,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: languageAlternates(entity.href),
   }));
 
-  return [
+  const pages = [
     ...staticPages,
     ...categoryPages,
     ...guidePages,
@@ -132,4 +136,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entityCatalogPages,
     ...entityDetailPages,
   ];
+  return pages.flatMap((page) => {
+    const pagePath = page.url.slice(SITE.length) || '/';
+    return locales.map((locale) => ({
+      ...page,
+      url: localeUrl(pagePath, locale),
+    }));
+  });
 }
