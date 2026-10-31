@@ -4,6 +4,12 @@ import { getTranslations } from 'next-intl/server';
 import { envConfigs } from '@/config';
 import { gameConfig } from '@/config/game';
 import { defaultLocale, locales } from '@/config/locale';
+import {
+  isPublishedNewsPath,
+  NEWS_COPY,
+  NEWS_LOCALES,
+  newsLocalePath,
+} from '@/config/news-locales';
 
 /** Route root is '', everything else keeps a single leading slash. */
 function normalizePath(path: string): string {
@@ -42,6 +48,12 @@ export function hreflangAlternates(
   };
   for (const locale of locales) {
     alternates[locale] = localizedUrl(path, locale);
+  }
+  if (isPublishedNewsPath(path)) {
+    for (const locale of NEWS_LOCALES) {
+      alternates[NEWS_COPY[locale].langTag] =
+        `${gameConfig.origin}${newsLocalePath(locale, path)}`;
+    }
   }
   return alternates;
 }

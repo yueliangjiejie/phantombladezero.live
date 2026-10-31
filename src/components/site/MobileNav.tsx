@@ -5,6 +5,12 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, usePathname } from '@/core/i18n/navigation';
 import type { NavItem } from '@/config/game';
 import { localeNames, locales } from '@/config/locale';
+import {
+  isPublishedNewsPath,
+  NEWS_COPY,
+  NEWS_LOCALES,
+  newsLocalePath,
+} from '@/config/news-locales';
 
 import { activeNavHref } from './navActive';
 
@@ -237,6 +243,18 @@ export function MobileNav({
                     </Link>
                   </li>
                 ))}
+                {isPublishedNewsPath(pathname) &&
+                  NEWS_LOCALES.map((newsLocale) => (
+                    <li key={newsLocale}>
+                      <a
+                        href={newsLocalePath(newsLocale, pathname)}
+                        onClick={() => setOpen(false)}
+                        className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm"
+                      >
+                        {NEWS_COPY[newsLocale].language}
+                      </a>
+                    </li>
+                  ))}
               </ul>
             </nav>
           </div>

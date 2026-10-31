@@ -8,6 +8,13 @@ import {
 import { gameConfig } from '@/config/game';
 import { getAllGuides, getGuideCategories } from '@/config/guides-content';
 import { defaultLocale, locales } from '@/config/locale';
+import {
+  isPublishedNewsPath,
+  NEWS_COPY,
+  NEWS_LOCALES,
+  NEWS_SLUGS,
+  newsLocalePath,
+} from '@/config/news-locales';
 
 const SITE =
   process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || gameConfig.origin;
@@ -31,6 +38,12 @@ function languageAlternates(pagePath: string) {
   if (locales.length < 2) return undefined;
   const languages: Record<string, string> = {};
   for (const locale of locales) languages[locale] = localeUrl(pagePath, locale);
+  if (isPublishedNewsPath(pagePath)) {
+    for (const locale of NEWS_LOCALES) {
+      languages[NEWS_COPY[locale].langTag] =
+        `${SITE}${newsLocalePath(locale, pagePath)}`;
+    }
+  }
   languages['x-default'] = languages[defaultLocale];
   return { languages };
 }
@@ -136,11 +149,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entityCatalogPages,
     ...entityDetailPages,
   ];
-  return pages.flatMap((page) => {
+  const published = pages.flatMap((page) => {
     const pagePath = page.url.slice(SITE.length) || '/';
     return locales.map((locale) => ({
       ...page,
       url: localeUrl(pagePath, locale),
     }));
   });
+  const newsPaths = [
+    '/guides/news',
+    ...NEWS_SLUGS.map((slug) => `/guides/news/${slug}`),
+  ];
+  const localizedNews = newsPaths.flatMap((pagePath) =>
+    NEWS_LOCALES.map((locale) => ({
+      url: `${SITE}${newsLocalePath(locale, pagePath)}`,
+      lastModified: '2026-11-01',
+      changeFrequency: 'monthly' as const,
+      priority: pagePath === '/guides/news' ? 0.7 : 0.6,
+      alternates: languageAlternates(pagePath),
+    }))
+  );
+  return [...published, ...localizedNews];
 }

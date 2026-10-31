@@ -20,6 +20,7 @@ import {
   localeOfFile,
   stripLocaleSuffix,
 } from '../src/config/locale/wiring';
+import { NEWS_LOCALES, NEWS_SLUGS } from '../src/config/news-locales';
 import { uiRecipe, validateUIRecipe } from '../src/config/ui';
 import siteManifest from '../src/generated/site-manifest.json';
 import contract from '../template-contract.json';
@@ -336,6 +337,54 @@ for (const file of scanGuideFiles(draftRoot)) {
         knownRoutes.has(route),
         `translation draft links to unknown route: ${relative} → ${href}`
       );
+  }
+}
+for (const locale of NEWS_LOCALES) {
+  for (const slug of NEWS_SLUGS) {
+    const relative = `content/localized-news/${locale}/${slug}.mdx`;
+    const file = path.join(root, relative);
+    check(
+      fs.existsSync(file),
+      `published news translation missing: ${relative}`
+    );
+    if (!fs.existsSync(file)) continue;
+    const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+    for (const key of ['title', 'description', 'badge']) {
+      check(
+        typeof data[key] === 'string' && data[key].trim().length > 0,
+        `published news translation missing ${key}: ${relative}`
+      );
+    }
+    check(
+      data.date === '2026-11-01' && data.lastModified === '2026-11-01',
+      `published news translation has wrong publication date: ${relative}`
+    );
+    check(
+      content.trim().length > 500,
+      `published news translation has too little content: ${relative}`
+    );
+    check(
+      /https:\/\/(?:pbz\.s-game\.com|store\.steampowered\.com\/news\/app\/4115450)/.test(
+        content
+      ),
+      `published news translation lacks an original source: ${relative}`
+    );
+    for (const match of content.matchAll(/\[([^\]]+)\]\((\/[^)\s]+)\)/g)) {
+      const [, label, href] = match;
+      const localPrefix = `/${locale}/guides/news/`;
+      if (href.startsWith(localPrefix)) {
+        check(
+          NEWS_SLUGS.some((newsSlug) => href === `${localPrefix}${newsSlug}`),
+          `published news translation links to an unavailable page: ${relative} → ${href}`
+        );
+      } else {
+        check(
+          knownRoutes.has(href) &&
+            /Englisch|inglés|inglês|английском/.test(label),
+          `published news translation links to an unlabelled or unavailable English page: ${relative} → ${href}`
+        );
+      }
+    }
   }
 }
 for (const [locale, inbound] of guideInboundLinks) {

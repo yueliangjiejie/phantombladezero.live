@@ -35,9 +35,9 @@ export const viewport: Viewport = {
 };
 
 // Pass-through root layout. <html>/<body> are rendered in app/[locale]/layout.tsx
-// so the lang attribute can use the route locale (params.locale) during static
-// generation. Every page route is nested under [locale], so that layout always
-// runs. Root-level route handlers (sitemap, robots, llms.txt) need no <html>.
+// so the lang attribute can use the route locale during static generation.
+// The four news-only locales provide their own layout; root-level handlers
+// (sitemap, robots, llms.txt) need no <html>.
 export default function RootLayout({
   children,
 }: Readonly<{

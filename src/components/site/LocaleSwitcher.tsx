@@ -4,6 +4,12 @@ import { useLocale } from 'next-intl';
 
 import { Link, usePathname } from '@/core/i18n/navigation';
 import { localeNames, locales } from '@/config/locale';
+import {
+  isPublishedNewsPath,
+  NEWS_COPY,
+  NEWS_LOCALES,
+  newsLocalePath,
+} from '@/config/news-locales';
 
 /**
  * Desktop language switcher. Uses next-intl's locale-aware navigation so that
@@ -41,6 +47,17 @@ export function LocaleSwitcher() {
               {localeNames[l] ?? l.toUpperCase()}
             </Link>
           ))}
+          {isPublishedNewsPath(pathname) &&
+            NEWS_LOCALES.map((newsLocale) => (
+              <a
+                key={newsLocale}
+                href={newsLocalePath(newsLocale, pathname)}
+                className="text-site-on-surface-variant hover:bg-site-surface-container hover:text-site-primary block px-4 py-2 transition-colors"
+                style={{ fontFamily: 'var(--font-site-body)', fontSize: 13 }}
+              >
+                {NEWS_COPY[newsLocale].language}
+              </a>
+            ))}
         </div>
       </details>
     </div>
