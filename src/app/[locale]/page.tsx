@@ -7,6 +7,7 @@ import { WikiShell } from '@/components/site/WikiShell';
 import { WikiSidebar } from '@/components/site/WikiSidebar';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
 import {
   getEntities,
@@ -107,6 +108,17 @@ export default async function HomePage({
         <div className="mx-auto max-w-[1440px] px-6 pt-8 md:px-14 md:pt-12">
           <HomeBlocks blocks={heroBlocks} ctx={ctx} />
           <NewsTicker locale={locale} />
+          <Link
+            href="/legends"
+            className="border-site-outline-variant text-site-on-surface hover:border-site-primary my-4 flex min-h-11 items-center justify-between gap-3 border px-4 py-2 text-sm"
+          >
+            <span>
+              {locale === 'zh'
+                ? '玩家留言墙与传奇榜：分享你的游玩故事或自报成绩'
+                : 'Player wall and Legends: share your story or self-reported score'}
+            </span>
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
         <WikiShell sidebar={<WikiSidebar locale={locale} />}>
           <HomeBlocks blocks={contentBlocks} ctx={ctx} />

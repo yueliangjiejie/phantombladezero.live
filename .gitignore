@@ -61,4 +61,5 @@ __pycache__/
 *.pyc
 *.db
 *.sql
+!migrations/*.sql
 .source

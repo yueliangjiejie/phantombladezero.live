@@ -31,6 +31,9 @@ This is the editorial source of truth for published guide pages. Search demand a
 | Boss | one page per additional real boss | Official name plus reliable current-version encounter source |
 | Version | post-launch update history beyond the day-one notice | Dated official patch notes with version identifiers |
 | News | each new important announcement or interview | Original source, publication date, and a distinct reader question |
+| Characters | one profile per officially named character | Official name, role, and cited current-version source; mark speculation clearly |
+| Story | chronology and setting reference | Official story material with a dated source; avoid invented endings or hidden conditions |
+| Color study | visual analysis of officially released images | Source URL, usage rights check, and clearly identified editorial interpretation |
 
 ## Maintenance rules
 

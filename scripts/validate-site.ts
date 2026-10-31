@@ -1,6 +1,7 @@
 import { createHash } from 'crypto';
 import fs from 'fs';
 import path from 'path';
+import matter from 'gray-matter';
 
 import { envConfigs } from '../src/config';
 import { siteAssets } from '../src/config/assets';
@@ -14,7 +15,11 @@ import {
   supportedLocaleCodes,
 } from '../src/config/locale';
 import { readCommonMessages } from '../src/config/locale/message-schema';
-import { assertI18nWiring } from '../src/config/locale/wiring';
+import {
+  assertI18nWiring,
+  localeOfFile,
+  stripLocaleSuffix,
+} from '../src/config/locale/wiring';
 import { uiRecipe, validateUIRecipe } from '../src/config/ui';
 import siteManifest from '../src/generated/site-manifest.json';
 import contract from '../template-contract.json';
@@ -235,16 +240,25 @@ const guideInboundLinks = new Map(
 );
 for (const file of scanGuideFiles(contentRoot)) {
   const relative = path.relative(contentRoot, file).replace(/\\/g, '/');
-  const isChinese = /\.zh\.(?:md|mdx)$/.test(relative);
-  const locale = isChinese ? 'zh' : defaultLocale;
-  const sourceRoute = `/guides/${relative.replace(/(?:\.zh)?\.(?:md|mdx)$/, '')}`;
+  const locale = localeOfFile(file);
+  const extension = path.extname(relative);
+  const sourceRoute = `/guides/${path.posix.join(path.posix.dirname(relative), stripLocaleSuffix(path.posix.basename(relative, extension)))}`;
   const source = fs.readFileSync(file, 'utf8');
   for (const match of source.matchAll(/\]\((\/[^)\s]+)(?:\s+[^)]*)?\)/g)) {
     const href = match[1].split(/[?#]/, 1)[0];
-    const targetIsChinese = href === '/zh' || href.startsWith('/zh/');
-    const route = targetIsChinese ? href.slice(3) || '/' : href;
+    const prefix = `/${locale}`;
+    const hasLocalePrefix =
+      locale !== defaultLocale &&
+      (href === prefix || href.startsWith(`${prefix}/`));
+    const route = hasLocalePrefix ? href.slice(prefix.length) || '/' : href;
     check(
-      targetIsChinese === isChinese,
+      locale === defaultLocale
+        ? !supportedLocaleCodes.some(
+            (code) =>
+              code !== defaultLocale &&
+              (href === `/${code}` || href.startsWith(`/${code}/`))
+          )
+        : hasLocalePrefix,
       `${relative} links to the wrong locale: ${href}`
     );
     check(
@@ -256,6 +270,64 @@ for (const file of scanGuideFiles(contentRoot)) {
       if (inbound?.has(route))
         inbound.set(route, (inbound.get(route) ?? 0) + 1);
     }
+  }
+}
+const draftRoot = path.join(root, 'content/translation-drafts');
+for (const file of scanGuideFiles(draftRoot)) {
+  const relative = path.relative(draftRoot, file).replace(/\\/g, '/');
+  const [locale, ...slugParts] = relative
+    .replace(/\.(?:md|mdx)$/, '')
+    .split('/');
+  const slug = slugParts.join('/');
+  const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+  check(
+    supportedLocaleCodes.includes(
+      locale as (typeof supportedLocaleCodes)[number]
+    ) && locale !== defaultLocale,
+    `translation draft has unsupported locale: ${relative}`
+  );
+  check(
+    fs.existsSync(path.join(contentRoot, `${slug}.mdx`)),
+    `translation draft has no English article: ${relative}`
+  );
+  for (const key of ['title', 'description', 'date', 'lastModified', 'badge']) {
+    check(
+      typeof data[key] === 'string' && data[key].trim().length > 0,
+      `translation draft is missing ${key}: ${relative}`
+    );
+  }
+  check(
+    Array.isArray(data.relatedGuides) &&
+      data.relatedGuides.length > 0 &&
+      data.relatedGuides.every(
+        (related: unknown) =>
+          typeof related === 'string' &&
+          fs.existsSync(path.join(contentRoot, `${related}.mdx`))
+      ),
+    `translation draft has invalid relatedGuides: ${relative}`
+  );
+  check(
+    content.trim().length > 200,
+    `translation draft has no article body: ${relative}`
+  );
+  for (const match of content.matchAll(/\]\((\/[^)\s]+)(?:\s+[^)]*)?\)/g)) {
+    const href = match[1].split(/[?#]/, 1)[0];
+    const prefix = `/${locale}`;
+    const route =
+      href === prefix
+        ? '/'
+        : href.startsWith(`${prefix}/`)
+          ? href.slice(prefix.length)
+          : '';
+    check(
+      Boolean(route),
+      `translation draft links to another locale: ${relative} → ${href}`
+    );
+    if (route)
+      check(
+        knownRoutes.has(route),
+        `translation draft links to unknown route: ${relative} → ${href}`
+      );
   }
 }
 for (const [locale, inbound] of guideInboundLinks) {
