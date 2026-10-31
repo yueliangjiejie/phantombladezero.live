@@ -42,6 +42,11 @@ export default async function LocaleLayout({
       <head>
         <meta name="msvalidate.01" content="DDD86DE1BE2345E8598AD795CD2A12EC" />
         <meta name="yandex-verification" content="0f6223ae56012a1b" />
+        {/* Baidu Search Resource Platform. Without this the site cannot claim its
+         * own sitemap there, and a foreign-hosted site with no ICP filing has to
+         * wait 1-2 months for organic discovery instead. Baidu requires the tag
+         * to stay in place or the verification lapses. */}
+        <meta name="baidu-site-verification" content="codeva-ZyDc4ys09S" />
         {/* Site-wide @graph: WebSite + Organization + VideoGame, cross-linked
          * by @id. Per-page Article JSON-LD references #website / #game. */}
         <SiteJsonLd />
