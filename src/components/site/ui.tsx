@@ -1,6 +1,13 @@
 'use client';
 
-import type { CSSProperties, ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import * as Accordion from '@radix-ui/react-accordion';
 import { ChevronRight, Plus, Square, XCircle } from 'lucide-react';
 
@@ -48,13 +55,18 @@ export function Chip({
   const t = TONE_STYLES[tone];
   return (
     <span
+      // Size and tracking live in `.site-chip` (tokens.css) rather than inline:
+      // inline styles beat the `html[lang='zh']` override, so a hard-coded
+      // fontSize here kept Chinese chips at 11px where Songti needs 12px.
+      className="site-chip"
       style={{
         display: 'inline-flex',
         alignItems: 'center',
         gap: 6,
         fontFamily: 'var(--font-site-mono)',
-        fontSize: 10,
-        letterSpacing: '0.14em',
+        // Long eyebrows (e.g. "LAUNCH-WEEK COMBAT GUIDE: …") wrap to two lines;
+        // the mono default line-height packed them too tightly.
+        lineHeight: 1.5,
         textTransform: 'uppercase',
         padding: '4px 9px',
         border: `1px solid ${t.bd}`,
@@ -85,7 +97,7 @@ export function Stat({
       <div
         style={{
           fontFamily: 'var(--font-site-mono)',
-          fontSize: 10,
+          fontSize: 11,
           color: 'var(--site-outline)',
           letterSpacing: '0.16em',
           textTransform: 'uppercase',
@@ -109,7 +121,7 @@ export function Stat({
         <div
           style={{
             fontFamily: 'var(--font-site-mono)',
-            fontSize: 10,
+            fontSize: 11,
             color: 'var(--site-outline)',
             marginTop: 4,
             letterSpacing: '0.1em',
@@ -336,7 +348,11 @@ export function GuideCard({
   return (
     <Link
       href={href}
-      className="group border-site-outline-strong bg-site-surface-container text-site-on-surface hover:border-site-primary flex h-full min-h-[260px] flex-col border p-6 no-underline transition-colors"
+      // A fixed 260px floor gives equal-height cards in the desktop grid, but on
+      // a phone the cards are one per row: the content only fills ~180px, so the
+      // floor left ~78px of blank space inside every card and looked like content
+      // had failed to load. Keep the floor only where the grid needs alignment.
+      className="group border-site-outline-strong bg-site-surface-container text-site-on-surface hover:border-site-primary flex h-full min-h-0 flex-col border p-6 no-underline transition-colors sm:min-h-[260px]"
     >
       <div className="mb-7 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -356,7 +372,7 @@ export function GuideCard({
               className="text-site-outline"
               style={{
                 fontFamily: 'var(--font-site-mono)',
-                fontSize: 10,
+                fontSize: 11,
                 letterSpacing: '0.12em',
               }}
             >
@@ -427,7 +443,7 @@ export function QuickStartCard({
         className="text-site-primary"
         style={{
           fontFamily: 'var(--font-site-mono)',
-          fontSize: 10,
+          fontSize: 11,
           letterSpacing: '0.18em',
           fontWeight: 600,
           textTransform: 'uppercase',
@@ -477,7 +493,7 @@ export function QuickAnswer({ children }: { children: ReactNode }) {
         className="text-site-primary"
         style={{
           fontFamily: 'var(--font-site-mono)',
-          fontSize: 10,
+          fontSize: 11,
           letterSpacing: '0.22em',
           fontWeight: 600,
           textTransform: 'uppercase',
@@ -527,7 +543,7 @@ export function Breadcrumb({
             {item.href && !last ? (
               <Link
                 href={item.href}
-                className="text-site-on-surface-variant hover:text-site-primary"
+                className="text-site-on-surface-variant hover:text-site-primary -my-1 inline-block py-1"
               >
                 {item.label}
               </Link>
@@ -562,8 +578,11 @@ export function ArticleHeader({
         className="text-site-outline mt-3"
         style={{
           fontFamily: 'var(--font-site-mono)',
-          fontSize: 11,
-          letterSpacing: '0.14em',
+          // 11px read as a footnote next to the 30px+ headline. The date is real
+          // metadata, not decoration, so it gets the 12px data tier.
+          fontSize: 12,
+          letterSpacing: '0.12em',
+          fontVariantNumeric: 'tabular-nums',
           textTransform: 'uppercase',
         }}
       >
@@ -632,7 +651,7 @@ export function ArticleHero({
                 {crumb.href ? (
                   <Link
                     href={crumb.href}
-                    className="hover:text-site-primary text-site-outline no-underline transition-colors"
+                    className="hover:text-site-primary text-site-outline -my-1 inline-block py-1 no-underline transition-colors"
                   >
                     {crumb.label}
                   </Link>
@@ -672,8 +691,11 @@ export function ArticleHero({
           className="text-site-outline mt-5"
           style={{
             fontFamily: 'var(--font-site-mono)',
-            fontSize: 11,
-            letterSpacing: '0.14em',
+            // Same 12px data tier as ArticleHeader — the date is metadata, not a
+            // footnote, and 11px sat below the prose it labels.
+            fontSize: 12,
+            letterSpacing: '0.12em',
+            fontVariantNumeric: 'tabular-nums',
             textTransform: 'uppercase',
           }}
         >
@@ -688,52 +710,123 @@ export function DataTable<T extends Record<string, ReactNode>>({
   caption,
   columns,
   rows,
+  locale = 'en',
 }: {
   caption: string;
   columns: { key: keyof T; label: string }[];
   rows: T[];
+  locale?: string;
 }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [overflowing, setOverflowing] = useState(false);
+  const [atEnd, setAtEnd] = useState(false);
+
+  // A wide table on a phone is a scroll region: the reader has to be able to
+  // scroll it with the keyboard (WCAG 2.1.1) and has to be told that more
+  // columns exist. tabIndex + role="region" + aria-label do the first part,
+  // the fade and the caption do the second.
+  const sync = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const over = el.scrollWidth > el.clientWidth + 1;
+    setOverflowing(over);
+    setAtEnd(over && el.scrollLeft >= el.scrollWidth - el.clientWidth - 1);
+  }, []);
+
+  useEffect(() => {
+    sync();
+    const el = scrollRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(sync);
+    observer.observe(el);
+    window.addEventListener('resize', sync);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', sync);
+    };
+  }, [sync]);
+
+  const zh = locale === 'zh';
+
   return (
-    <div className="border-site-outline-strong bg-site-surface-container overflow-x-auto border">
-      <table className="w-full border-collapse">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr className="bg-site-surface-low">
-            {columns.map((col) => (
-              <th
-                key={String(col.key)}
-                scope="col"
-                className="text-site-outline px-4 py-3 text-left"
-                style={{
-                  fontFamily: 'var(--font-site-mono)',
-                  fontSize: 10,
-                  letterSpacing: '0.18em',
-                  fontWeight: 600,
-                  textTransform: 'uppercase',
-                }}
-              >
-                {col.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={i} className="border-site-outline-variant border-t">
-              {columns.map((col) => (
-                <td
-                  key={String(col.key)}
-                  className="text-site-on-surface px-4 py-3 align-top"
-                  style={{ fontFamily: 'var(--font-site-body)', fontSize: 14 }}
-                >
-                  {row[col.key]}
-                </td>
+    <figure className="m-0">
+      <div className="relative">
+        <div
+          ref={scrollRef}
+          onScroll={sync}
+          tabIndex={0}
+          role="region"
+          aria-label={caption}
+          className="border-site-outline-strong bg-site-surface-container focus-visible:outline-site-primary overflow-x-auto border focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          <table className="w-full border-collapse">
+            <caption className="sr-only">{caption}</caption>
+            <thead>
+              <tr className="bg-site-surface-low">
+                {columns.map((col) => (
+                  <th
+                    key={String(col.key)}
+                    scope="col"
+                    className="text-site-outline px-4 py-3 text-left"
+                    style={{
+                      fontFamily: 'var(--font-site-mono)',
+                      fontSize: 12,
+                      letterSpacing: '0.18em',
+                      fontWeight: 600,
+                      textTransform: 'uppercase',
+                    }}
+                  >
+                    {col.label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, i) => (
+                <tr key={i} className="border-site-outline-variant border-t">
+                  {columns.map((col) => (
+                    <td
+                      key={String(col.key)}
+                      className="text-site-on-surface px-4 py-3 align-top"
+                      style={{
+                        fontFamily: 'var(--font-site-body)',
+                        fontSize: 14,
+                      }}
+                    >
+                      {row[col.key]}
+                    </td>
+                  ))}
+                </tr>
               ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+            </tbody>
+          </table>
+        </div>
+
+        {/* Right-edge fade: only while there is more table to the right. */}
+        <div
+          aria-hidden
+          className={`pointer-events-none absolute inset-y-0 right-0 w-12 transition-opacity ${
+            overflowing && !atEnd ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={{
+            background:
+              'linear-gradient(to left, var(--site-surface-container-solid, var(--site-surface-container)), transparent)',
+          }}
+        />
+      </div>
+
+      {/* Text hint for readers (and screen readers) who don't notice the fade. */}
+      <p
+        className="text-site-outline font-site-mono mt-2 text-[11px] tracking-[0.14em] uppercase lg:hidden"
+        aria-hidden={!overflowing}
+      >
+        {overflowing
+          ? zh
+            ? '← 左右滑动查看更多列 →'
+            : '← Swipe for more columns →'
+          : ''}
+      </p>
+    </figure>
   );
 }
 
@@ -792,10 +885,12 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
         {items.map((item, i) => (
           <Accordion.Item value={`item-${i}`} key={i}>
             <Accordion.Header>
-              <Accordion.Trigger className="group text-site-on-surface hover:text-site-primary site-label-md flex w-full items-center justify-between px-5 py-4 text-left transition-colors">
+              <Accordion.Trigger className="group text-site-on-surface hover:text-site-primary site-label-md flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors">
                 <span>{item.q}</span>
+                {/* A 16px plus at the same weight as the question read as part
+                    of the sentence — users couldn't spot what was clickable. */}
                 <Plus
-                  className="h-4 w-4 shrink-0 transition-transform group-data-[state=open]:rotate-45"
+                  className="text-site-on-surface-variant group-hover:text-site-primary h-5 w-5 shrink-0 transition-transform group-data-[state=open]:rotate-45"
                   aria-hidden
                 />
               </Accordion.Trigger>

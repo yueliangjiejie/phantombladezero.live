@@ -6,27 +6,193 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
-/* Fumadocs paints its own page background; use the active theme's instead. */
+/* Fumadocs paints its own page background; use the active theme's instead.
+ * This rule is unlayered, so it wins over preset.css's @layer base body rule. */
 body {
   background-color: var(--background);
+  color: var(--foreground);
 }
 
-/* Fumadocs' bold is heavier than the site's body font carries well. */
-.docs strong {
-  font-weight: 500;
+/* ══════════════════════════════════════════════════════════════════════
+ * DOCS SCOPE BRIDGE — 把 fumadocs 的 --color-fd-* 指向站点的 --site-*
+ * 特异度说明：
+ *   - fumadocs neutral.css 的 .dark{--color-fd-*} 特异度 (0,1,0)，
+ *     声明在 <html> 上；.site-theme[data-docs-scope] (0,2,0) 声明在更近的
+ *     祖先上 → 继承时近者胜，无需 !important。
+ *   - neutral.css 的 .dark #nd-sidebar{...} 特异度 (1,1,0)，必须单独覆盖。
+ * ══════════════════════════════════════════════════════════════════════ */
+.site-theme[data-docs-scope] {
+  /* --- 表面：暖墨黑三阶 ------------------------------------------------ */
+  --color-fd-background: #0b0908; /* 页面底 */
+  --color-fd-card: #121010; /* 侧栏 / 卡片 */
+  --color-fd-popover: #151210; /* 弹层 / 搜索面板 */
+  --color-fd-muted: #171412; /* 表头 / 次级填充 */
+  --color-fd-secondary: #1c1815;
+
+  /* --- 前景 ----------------------------------------------------------- */
+  --color-fd-foreground: #f0e8dc; /* = --site-on-surface */
+  --color-fd-card-foreground: #f0e8dc;
+  --color-fd-popover-foreground: #f0e8dc;
+  --color-fd-secondary-foreground: #f0e8dc;
+  --color-fd-muted-foreground: #a89b8a; /* 7.31:1 on #0b0908 */
+  --color-fd-accent-foreground: #f0e8dc;
+
+  /* --- 品牌金 --------------------------------------------------------- */
+  --color-fd-primary: #e3bf73; /* 11.32:1 on #0b0908 */
+  --color-fd-primary-foreground: #231c14; /* 金底上的深墨 */
+  --color-fd-ring: #e3bf73; /* 焦点环 ≥3:1 */
+
+  /* --- 描边 / 悬停 --------------------------------------------------- */
+  --color-fd-border: rgba(210, 175, 111, 0.18); /* 分隔线 */
+  --color-fd-accent: rgba(210, 175, 111, 0.14); /* hover 填充 */
+
+  /* --- 文档区背景：纯色战术底，不铺主视觉图（阅读对比度可预测） --------- */
+  background-image: none;
+  background-color: #0b0908;
+  background-attachment: scroll;
 }
 
-.docs ul li {
+/* 桌面侧栏：抵消 neutral.css 的 .dark #nd-sidebar 覆盖 */
+.site-theme[data-docs-scope] #nd-sidebar {
+  --color-fd-muted: #171412;
+  --color-fd-secondary: #1c1815;
+  --color-fd-muted-foreground: #a89b8a;
+}
+
+/* 移动抽屉：内容区与桌面端一致 */
+.site-theme[data-docs-scope] #nd-sidebar-mobile {
+  --color-fd-background: #0b0908;
+  --color-fd-border: rgba(210, 175, 111, 0.18);
+}
+
+/* 顶栏：标题组独占剩余宽度，按钮组按内容宽（修移动端标题折行撑破导航条） */
+.site-theme[data-docs-scope] #nd-subnav > div > div:first-child {
+  min-width: 0;
+}
+.site-theme[data-docs-scope] #nd-subnav > div > div:last-child {
+  flex: 0 0 auto;
+}
+
+/* 顶栏底边：与站点 header 的暖金细线一致 */
+.site-theme[data-docs-scope] #nd-subnav {
+  border-bottom-color: rgba(210, 175, 111, 0.18);
+  background-color: rgba(11, 9, 8, 0.88);
+}
+
+/* 正文排版：站点 prose.css 的 .site-theme .prose 规则自动接管（特异度更高），
+ * 这里只保留站点独有的强调，不重复定义 --tw-prose-*。 */
+.site-theme[data-docs-scope] .prose strong {
+  font-weight: 600;
+}
+.site-theme[data-docs-scope] .prose ul li {
   list-style-type: square;
-  margin-left: 1em;
-  line-height: 2em;
+  margin-left: 1.1em;
+  line-height: 1.85;
 }
 
-.docs h2 {
-  font-size: 1.5em;
+/* ─── 命中区 ≥24px（WCAG 2.5.8）─────────────────────────────────────────
+ * 行内链接默认只有 22px 高（行高 1.4 的 16px 正文）。行内盒的 vertical
+ * padding 不生效，所以必须先变 inline-block，再用 -margin 抵消，视觉位置
+ * 完全不变。                                                          */
+.site-theme[data-docs-scope] .prose p a {
+  display: inline-block;
+  max-width: 100%;
+  padding-block: 2px;
+  margin-block: -2px;
+  overflow-wrap: break-word;
 }
 
-/* Accent inline links, but leave heading anchors ('#') muted. */
-.docs a:not([href^='#']) {
-  color: var(--primary);
+/* 标题后的装饰性 "#" 锚点：aria-hidden + tabindex="-1"（不在无障碍树、
+ * 不可 Tab 到），但仍然可以点，所以同样补一个 24×24 的命中盒。
+ * inline-block + padding + 负 margin → 命中盒变大，标题排版不动。 */
+.site-theme[data-docs-scope] a[aria-hidden='true'][tabindex='-1'] {
+  display: inline-block;
+  padding: 2px 4px;
+  margin: -2px -4px;
+}
+
+/* 焦点环：/docs 现在也套了 .site-theme，tactical/tokens.css 的
+ * `:is(a,button,summary,input,[tabindex]):focus-visible` 已经生效；
+ * 这里再兜一层，保证即使去掉 .site-theme 也不会退回 fumadocs 默认样式。 */
+.site-theme[data-docs-scope]
+  :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-fd-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (forced-colors: active) {
+  .site-theme[data-docs-scope]
+    :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+ * /docs 移动端修正（<768px）
+ * ══════════════════════════════════════════════════════════════════════ */
+
+/* ─── navbar 标题组与右侧按钮组都被 fumadocs 设成 flex-1 ───────────────
+ * 375px 宽被均分 → 标题组只剩 ~162px → 站点名折成两行（162×84）
+ * → 子 div 高 85px 撑破 56px 的 fixed 导航条 → 压住下方 #nd-tocnav。
+ * 改成「标题按内容宽、按钮组吃掉剩余空间」，标题永不折行。
+ * （选择器按 fumadocs 15.7 的真实 DOM：#nd-subnav > div(行) > div(标题组)）
+ */
+@media (max-width: 767px) {
+  .site-theme[data-docs-scope] #nd-subnav > div:first-child > div:first-child {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .site-theme[data-docs-scope] #nd-subnav > div:first-child > div:last-child {
+    flex: 1 1 0%;
+    min-width: 0;
+    gap: 0.5rem;
+  }
+  /* 标题链接与其中的文字：单行 + 省略号，不允许折行 */
+  .site-theme[data-docs-scope]
+    #nd-subnav
+    > div:first-child
+    > div:first-child
+    > a {
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .site-theme[data-docs-scope]
+    #nd-subnav
+    > div:first-child
+    > div:first-child
+    > a
+    > img {
+    flex-shrink: 0;
+  }
+}
+
+/* ─── 抽屉与文档级溢出的防御 ──────────────────────────────────────────
+ * 百分比宽度（w-[85%]）基于初始包含块；一旦文档级横向溢出把 ICB 撑宽，
+ * 抽屉的 right:0 会锚到被撑宽的右边缘 → 抽屉整块移出视口。
+ * 改用视口单位 + 硬上限，并把文档级溢出掐死在 #nd-page 内。
+ * 特异度靠 .site-theme[data-docs-scope] 前缀抬高，不使用 !important。
+ */
+@media (max-width: 767px) {
+  .site-theme[data-docs-scope] #nd-sidebar-mobile {
+    width: min(85dvw, 340px);
+    max-width: 340px;
+  }
+  .site-theme[data-docs-scope] #nd-page {
+    max-width: 100dvw;
+    overflow-x: clip;
+  }
+}
+
+/* ─── 「返回资料站」去重 ───────────────────────────────────────────────
+ * fumadocs 把 nav.children 同时渲染进顶栏和侧栏头部，桌面端因此出现两个
+ * 一模一样的「Back to site」（右上角一个、侧栏顶部一个）。
+ * 侧栏那个的父容器里只有它一个子元素 → 只藏链接会留下 p-4 的空盒，
+ * 所以用 :has() 连容器一起藏。顶栏那个在所有断点都可见、且侧栏折叠后
+ * 仍然在，留它。
+ */
+.site-theme[data-docs-scope]
+  #nd-sidebar
+  > div:first-child:has(> [data-back-to-site]) {
+  display: none;
 }

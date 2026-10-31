@@ -71,11 +71,27 @@ export default async function ContactPage({
           <p className="site-label-sm text-site-on-surface-variant">
             {zh ? '电子邮箱' : 'Email'}
           </p>
+          {/* `overflow-wrap: anywhere` is the load-bearing part: the address is
+              one unbreakable token, so an inline-block's min-content width
+              (343px) exceeded the 327px the card had left and pushed the whole
+              document 17px sideways. `break-words` does NOT fix that — it does
+              not lower the intrinsic min-content width. The <wbr> gives the
+              browser a preferred break point right after the "@". */}
           <a
-            className="site-headline-md text-site-on-surface hover:text-site-primary mt-2 inline-block"
+            className="site-headline-md text-site-on-surface hover:text-site-primary mt-2 inline-block max-w-full [overflow-wrap:anywhere]"
             href={`mailto:${gameConfig.contactEmail}`}
           >
-            {gameConfig.contactEmail}
+            {(() => {
+              const [local, domain] = (gameConfig.contactEmail ?? '').split(
+                '@'
+              );
+              return (
+                <>
+                  {local}
+                  <wbr />@{domain}
+                </>
+              );
+            })()}
           </a>
         </div>
 
@@ -103,7 +119,7 @@ export default async function ContactPage({
           {zh ? '游戏问题请前往' : 'For game issues, visit'}{' '}
           <Link
             href="/support"
-            className="text-site-primary underline underline-offset-4"
+            className="text-site-primary -my-1 inline-block py-1 underline underline-offset-4"
           >
             {zh ? '官方客服说明' : 'official support information'}
           </Link>

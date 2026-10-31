@@ -99,7 +99,7 @@ export default async function SupportPage({
             href="https://pbz.s-game.com/support/zh-CN/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-site-primary underline underline-offset-4"
+            className="text-site-primary -my-1 inline-block py-1 underline underline-offset-4"
           >
             {zh
               ? '官方客服页面及隐私说明'

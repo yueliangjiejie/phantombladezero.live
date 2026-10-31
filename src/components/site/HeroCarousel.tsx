@@ -154,7 +154,10 @@ export function HeroCarousel({
                 unoptimized
                 className="object-cover"
               />
-              <span className="absolute right-1 bottom-1 bg-black/75 px-1.5 py-0.5 font-mono text-[10px] text-white">
+              <span
+                aria-hidden
+                className="absolute right-1 bottom-1 bg-black/75 px-1.5 py-0.5 font-mono text-[11px] text-white"
+              >
                 {String(index + 1).padStart(2, '0')}
               </span>
             </button>
@@ -235,29 +238,10 @@ export function HeroCarousel({
             href="https://pbz.s-game.com/zh-CN/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-medium text-white/90 underline decoration-white/50 underline-offset-4 hover:text-white"
+            className="-my-1.5 inline-block py-1.5 text-xs font-medium text-white/90 underline decoration-white/50 underline-offset-4 hover:text-white"
           >
             {zh ? '官方宣传画 · S-GAME' : 'Official artwork · S-GAME'}
           </a>
-          <div
-            className="flex items-center gap-2"
-            aria-label={zh ? '选择宣传画' : 'Choose artwork'}
-          >
-            {slides.map((slide, index) => (
-              <button
-                key={slide.src}
-                type="button"
-                aria-label={
-                  zh
-                    ? `显示第 ${index + 1} 张，共 ${slides.length} 张`
-                    : `Show artwork ${index + 1} of ${slides.length}`
-                }
-                aria-current={active === index ? 'true' : undefined}
-                onClick={() => setActive(index)}
-                className={`h-1.5 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${active === index ? 'w-7 bg-white' : 'w-2 bg-white/55 hover:bg-white/85'}`}
-              />
-            ))}
-          </div>
         </div>
       </div>
     </div>

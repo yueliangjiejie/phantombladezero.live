@@ -41,7 +41,7 @@ export function WikiSidebar({
             className="border-site-outline-variant text-site-outline border-b px-4 py-3"
             style={{
               fontFamily: 'var(--font-site-mono)',
-              fontSize: 10,
+              fontSize: 11,
               letterSpacing: '0.2em',
               fontWeight: 600,
               textTransform: 'uppercase',

@@ -33,7 +33,7 @@ export function EntityDetail({
     <article className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
       <div className="min-w-0">
         <header className="border-site-outline-strong bg-site-surface-container border p-6 md:p-10">
-          <p className="font-site-mono text-site-primary text-[10px] font-semibold tracking-[0.18em] uppercase">
+          <p className="font-site-mono text-site-primary text-[11px] font-semibold tracking-[0.18em] uppercase">
             {kind.singularLabel} record
           </p>
           <h1 className="site-display-lg text-site-on-surface mt-4 text-balance">
@@ -75,7 +75,7 @@ export function EntityDetail({
                       key={fieldId}
                       className="bg-site-surface-container px-5 py-4"
                     >
-                      <dt className="font-site-mono text-site-outline text-[10px] tracking-[0.14em] uppercase">
+                      <dt className="font-site-mono text-site-outline text-[11px] tracking-[0.14em] uppercase">
                         {getEntityField(kind, fieldId)?.label ?? fieldId}
                       </dt>
                       <dd className="text-site-on-surface mt-2 text-base tabular-nums">
@@ -96,7 +96,7 @@ export function EntityDetail({
 
       <aside className="space-y-6 self-start lg:sticky lg:top-24">
         <section className="border-site-outline-strong bg-site-surface-container border p-5">
-          <h2 className="font-site-mono text-site-primary text-[10px] font-semibold tracking-[0.16em] uppercase">
+          <h2 className="font-site-mono text-site-primary text-[11px] font-semibold tracking-[0.16em] uppercase">
             Version information
           </h2>
           <dl className="mt-4 space-y-3 text-sm">
@@ -122,7 +122,7 @@ export function EntityDetail({
           >
             <h2
               id="related-entities-heading"
-              className="font-site-mono text-site-primary text-[10px] font-semibold tracking-[0.16em] uppercase"
+              className="font-site-mono text-site-primary text-[11px] font-semibold tracking-[0.16em] uppercase"
             >
               Related records
             </h2>
@@ -134,7 +134,7 @@ export function EntityDetail({
                     className="text-site-on-surface hover:text-site-primary focus-visible:outline-site-primary flex items-center justify-between gap-3 py-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
                     <span>{related.name}</span>
-                    <span className="font-site-mono text-site-outline text-[9px] tracking-[0.1em] uppercase">
+                    <span className="font-site-mono text-site-outline text-[11px] tracking-[0.1em] uppercase">
                       {related.kindLabel}
                     </span>
                   </Link>
@@ -151,7 +151,7 @@ export function EntityDetail({
           >
             <h2
               id="related-guides-heading"
-              className="font-site-mono text-site-primary text-[10px] font-semibold tracking-[0.16em] uppercase"
+              className="font-site-mono text-site-primary text-[11px] font-semibold tracking-[0.16em] uppercase"
             >
               Related guides
             </h2>
@@ -172,7 +172,7 @@ export function EntityDetail({
 
         <Link
           href={kind.route}
-          className="font-site-mono text-site-primary focus-visible:outline-site-primary inline-block text-[10px] font-semibold tracking-[0.14em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="font-site-mono text-site-primary focus-visible:outline-site-primary inline-block text-[11px] font-semibold tracking-[0.14em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           ← Back to {kind.label}
         </Link>

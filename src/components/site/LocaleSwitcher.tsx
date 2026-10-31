@@ -18,7 +18,7 @@ export function LocaleSwitcher() {
     <div className="relative hidden md:block">
       <details className="group">
         <summary
-          className="text-site-on-surface-variant hover:text-site-primary flex cursor-pointer list-none items-center gap-1 rounded px-2 py-1 transition-colors [&::-webkit-details-marker]:hidden"
+          className="text-site-on-surface-variant hover:text-site-primary flex min-h-6 cursor-pointer list-none items-center gap-1 rounded px-2 py-1 transition-colors [&::-webkit-details-marker]:hidden"
           style={{
             fontFamily: 'var(--font-site-mono)',
             fontSize: 11,

@@ -86,7 +86,7 @@ function SiteHeader({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="site-label-md transition-colors"
+                  className="site-label-md -my-1 inline-block py-1 transition-colors"
                   style={{
                     color: active
                       ? 'var(--site-primary)'
@@ -199,7 +199,7 @@ function SiteFooter({
                 className="text-site-primary mb-3"
                 style={{
                   fontFamily: 'var(--font-site-mono)',
-                  fontSize: 10,
+                  fontSize: 11,
                   letterSpacing: '0.2em',
                   fontWeight: 600,
                   textTransform: 'uppercase',
@@ -224,7 +224,7 @@ function SiteFooter({
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-site-on-surface hover:text-site-primary"
+                        className="text-site-on-surface hover:text-site-primary -my-1 inline-block py-1"
                         style={{
                           fontFamily: 'var(--font-site-body)',
                           fontSize: 13,
@@ -243,7 +243,7 @@ function SiteFooter({
           className="border-site-outline-variant text-site-outline mt-9 flex flex-wrap justify-between gap-3 border-t pt-5"
           style={{
             fontFamily: 'var(--font-site-mono)',
-            fontSize: 11,
+            fontSize: 12,
             letterSpacing: '0.08em',
           }}
         >
@@ -253,7 +253,7 @@ function SiteFooter({
           {gameConfig.contactEmail && (
             <a
               href={`mailto:${gameConfig.contactEmail}`}
-              className="hover:text-site-primary"
+              className="hover:text-site-primary -my-1 inline-block py-1"
             >
               {gameConfig.contactEmail}
             </a>
@@ -294,9 +294,19 @@ export function SiteShell({
       className="site-theme bg-site-surface min-h-screen"
       {...uiDataAttributes}
     >
+      {/* First tab stop for keyboard users — jumps straight to the article. */}
+      <a
+        href="#main-content"
+        className="focus:text-site-on-surface fixed top-2 left-2 z-[100] inline-flex h-10 -translate-y-[200%] items-center gap-2 rounded px-4 text-sm font-medium shadow-lg transition-transform focus:translate-y-0"
+        style={{ background: '#221a14' }}
+      >
+        {locale === 'zh' ? '跳到主内容' : 'Skip to content'}
+      </a>
       <SiteHeader activeHref={activeHref} navItems={navItems} locale={locale} />
       <PatchBar locale={locale} />
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
       <SiteFooter entityKinds={entityKinds} locale={locale} />
     </div>
   );
@@ -352,7 +362,7 @@ export function EarlyAccessNote({ children }: { children?: ReactNode }) {
         className="text-site-primary"
         style={{
           fontFamily: 'var(--font-site-mono)',
-          fontSize: 10,
+          fontSize: 11,
           letterSpacing: '0.2em',
           fontWeight: 600,
         }}

@@ -73,3 +73,32 @@
 .site-theme .prose :not(pre) > code::after {
   content: none; /* kill Typography's backtick quotes */
 }
+
+/* CJK table first column. Chinese/Japanese can break between ANY two glyphs, so
+ * `table-layout: auto` resolves the first column's min-content width to a single
+ * character and squeezes the label into a vertical one-glyph-per-line strip.
+ * Locking the first column to one line makes the browser size it to the label.
+ *
+ * Scoped to zh on purpose: Latin words already can't break mid-word, so English
+ * tables never collapsed — applying nowrap there only widened them for no gain.
+ * Do NOT use `word-break: keep-all`: it stops long CJK cells wrapping at all and
+ * pushes the table into horizontal overflow instead of the scroll wrapper. */
+html[lang='zh'] .site-theme .prose table th:first-child,
+html[lang='zh'] .site-theme .prose table td:first-child {
+  white-space: nowrap;
+}
+
+/* Wide tables scroll inside their own box instead of stretching the page.
+ * The wrapper comes from the `table` MDX component (src/mdx-components.tsx). */
+.site-theme .prose .prose-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+/* CJK headings: tokens.css only re-tracks the .site-display-* / .site-headline-*
+ * helpers, so on a zh page the hero H1 got +1.1px while the prose H2 got -0.6px
+ * from `-0.02em`. Same direction for both. */
+html[lang='zh'] .site-theme .prose :is(h1, h2, h3, h4) {
+  letter-spacing: 0.025em;
+}

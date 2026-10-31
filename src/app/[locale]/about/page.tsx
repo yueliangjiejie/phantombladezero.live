@@ -100,7 +100,7 @@ export default async function AboutPage({
             href="https://pbz.s-game.com/zh-CN/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-site-primary underline underline-offset-4"
+            className="text-site-primary -my-1 inline-block py-1 underline underline-offset-4"
           >
             S-GAME 官方中文网站
           </a>

@@ -22,7 +22,7 @@ export function PatchBar({ locale }: { locale: string }) {
         />
 
         <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <span className="font-site-mono text-site-on-surface-variant text-[10px] font-bold tracking-[0.16em] uppercase">
+          <span className="font-site-mono text-site-on-surface-variant text-[11px] font-bold tracking-[0.16em] uppercase">
             {isChinese ? '来源核对' : status.label}
           </span>
           <strong className="font-site-mono text-site-on-surface text-xs font-bold tabular-nums">
@@ -50,7 +50,7 @@ export function PatchBar({ locale }: { locale: string }) {
         {status.changelogHref && (
           <Link
             href={status.changelogHref}
-            className="font-site-mono text-site-primary hover:text-site-primary-fixed text-[10px] font-bold tracking-[0.12em] uppercase underline-offset-4 hover:underline sm:ml-auto"
+            className="font-site-mono text-site-primary hover:text-site-primary-fixed -my-1.5 inline-block py-1.5 text-[11px] font-bold tracking-[0.12em] uppercase underline-offset-4 hover:underline sm:ml-auto"
           >
             {isChinese
               ? '资料说明'

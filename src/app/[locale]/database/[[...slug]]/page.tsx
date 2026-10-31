@@ -162,7 +162,7 @@ function DatabaseHub() {
                 key={kind.id}
                 className="bg-site-surface-container flex min-h-56 flex-col p-6"
               >
-                <p className="font-site-mono text-site-primary text-[10px] font-semibold tracking-[0.16em] uppercase">
+                <p className="font-site-mono text-site-primary text-[11px] font-semibold tracking-[0.16em] uppercase">
                   {count} record{count === 1 ? '' : 's'}
                 </p>
                 <h2 className="site-headline-lg text-site-on-surface mt-3">
@@ -173,7 +173,7 @@ function DatabaseHub() {
                 </p>
                 <Link
                   href={kind.route}
-                  className="font-site-mono text-site-primary focus-visible:outline-site-primary mt-auto pt-6 text-[10px] font-semibold tracking-[0.14em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4"
+                  className="font-site-mono text-site-primary focus-visible:outline-site-primary mt-auto pt-6 text-[11px] font-semibold tracking-[0.14em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   Browse {kind.label.toLowerCase()} →
                 </Link>

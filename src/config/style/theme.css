@@ -1,36 +1,46 @@
+/* ── Tactical dark contract ───────────────────────────────────────────────
+ * The site is a single dark theme (see ../../components/site/themes/tactical).
+ * `:root` therefore carries the DARK values directly — no light mode exists,
+ * and next-themes writing class="light" or class="dark" must not change a
+ * single pixel. `.dark` below is kept as a same-value alias so the token
+ * contract is idempotent regardless of which class lands on <html>.
+ * Brand gold stays the single accent knob (--brand-primary in brand.css).
+ */
 :root {
-  --background: oklch(0.985 0.002 50);
-  --foreground: oklch(0.22 0.02 30);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.02 30);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.02 30);
+  --background: #0b0908;
+  --foreground: #f0e8dc;
+  --card: #121010;
+  --card-foreground: #f0e8dc;
+  --popover: #151210;
+  --popover-foreground: #f0e8dc;
   --primary: var(--brand-primary); /* ← single brand knob (tokens.css :root) */
   --primary-foreground: var(--brand-on-primary);
-  --secondary: oklch(0.94 0.01 50);
-  --secondary-foreground: oklch(0.32 0.02 30);
-  --muted: oklch(0.96 0.005 50);
-  --muted-foreground: oklch(0.5 0.02 40);
-  --accent: oklch(0.92 0.06 70);
-  --accent-foreground: oklch(0.32 0.04 40);
-  --destructive: oklch(0.6 0.23 25);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.88 0.01 50);
-  --input: oklch(0.88 0.01 50);
+  --secondary: #1c1815;
+  --secondary-foreground: #f0e8dc;
+  --muted: #171412;
+  --muted-foreground: #a89b8a; /* 7.31:1 on --background */
+  --accent: rgba(210, 175, 111, 0.14);
+  --accent-foreground: #f0e8dc;
+  --destructive: #ef4444;
+  --destructive-foreground: #1a0d0d;
+  --border: rgba(210, 175, 111, 0.18);
+  --input: #2a231b;
   --ring: var(--brand-primary);
-  --chart-1: oklch(0.62 0.21 27);
-  --chart-2: oklch(0.7 0.18 55);
-  --chart-3: oklch(0.78 0.16 85);
-  --chart-4: oklch(0.55 0.18 15);
-  --chart-5: oklch(0.45 0.14 8);
-  --sidebar: oklch(0.96 0.005 50);
-  --sidebar-foreground: oklch(0.22 0.02 30);
+  --chart-1: #b4503f;
+  --chart-2: #c08a3e;
+  --chart-3: #d8b45c;
+  --chart-4: #a03a2a;
+  --chart-5: #7d2b1c;
+  --sidebar: #121010;
+  --sidebar-foreground: #f0e8dc;
   --sidebar-primary: var(--brand-primary);
   --sidebar-primary-foreground: var(--brand-on-primary);
-  --sidebar-accent: oklch(0.92 0.06 70);
-  --sidebar-accent-foreground: oklch(0.32 0.04 40);
-  --sidebar-border: oklch(0.88 0.01 50);
-  --sidebar-ring: oklch(0.62 0.21 27);
+  --sidebar-accent: rgba(210, 175, 111, 0.14);
+  --sidebar-accent-foreground: #f0e8dc;
+  --sidebar-border: rgba(210, 175, 111, 0.18);
+  --sidebar-ring: var(--brand-primary);
+  /* Native scrollbars / form controls follow the dark theme. */
+  color-scheme: dark;
   --font-sans: Noto Sans Mono, ui-sans-serif, sans-serif, system-ui;
   --font-serif: Merriweather, serif;
   --font-mono: JetBrains Mono, monospace;
@@ -58,39 +68,43 @@
   --spacing: 0.25rem;
 }
 
+/* Same-value alias of the dark contract above. next-themes may put class="dark"
+ * OR class="light" on <html> depending on the OS preference — both must render
+ * identically, so this block repeats the :root values verbatim. */
 .dark {
-  --background: oklch(0.16 0.012 30);
-  --foreground: oklch(0.94 0.01 60);
-  --card: oklch(0.21 0.015 30);
-  --card-foreground: oklch(0.94 0.01 60);
-  --popover: oklch(0.21 0.015 30);
-  --popover-foreground: oklch(0.94 0.01 60);
+  --background: #0b0908;
+  --foreground: #f0e8dc;
+  --card: #121010;
+  --card-foreground: #f0e8dc;
+  --popover: #151210;
+  --popover-foreground: #f0e8dc;
   --primary: var(--brand-primary); /* ← single brand knob (tokens.css :root) */
   --primary-foreground: var(--brand-on-primary);
-  --secondary: oklch(0.28 0.02 30);
-  --secondary-foreground: oklch(0.88 0.01 60);
-  --muted: oklch(0.22 0.015 30);
-  --muted-foreground: oklch(0.7 0.015 50);
-  --accent: oklch(0.32 0.05 50);
-  --accent-foreground: oklch(0.92 0.04 70);
-  --destructive: oklch(0.65 0.22 25);
-  --destructive-foreground: oklch(0.16 0.012 30);
-  --border: oklch(0.32 0.015 30);
-  --input: oklch(0.32 0.015 30);
+  --secondary: #1c1815;
+  --secondary-foreground: #f0e8dc;
+  --muted: #171412;
+  --muted-foreground: #a89b8a;
+  --accent: rgba(210, 175, 111, 0.14);
+  --accent-foreground: #f0e8dc;
+  --destructive: #ef4444;
+  --destructive-foreground: #1a0d0d;
+  --border: rgba(210, 175, 111, 0.18);
+  --input: #2a231b;
   --ring: var(--brand-primary);
-  --chart-1: oklch(0.7 0.2 27);
-  --chart-2: oklch(0.76 0.17 55);
-  --chart-3: oklch(0.82 0.15 85);
-  --chart-4: oklch(0.6 0.2 15);
-  --chart-5: oklch(0.5 0.16 8);
-  --sidebar: oklch(0.18 0.012 30);
-  --sidebar-foreground: oklch(0.94 0.01 60);
+  --chart-1: #b4503f;
+  --chart-2: #c08a3e;
+  --chart-3: #d8b45c;
+  --chart-4: #a03a2a;
+  --chart-5: #7d2b1c;
+  --sidebar: #121010;
+  --sidebar-foreground: #f0e8dc;
   --sidebar-primary: var(--brand-primary);
   --sidebar-primary-foreground: var(--brand-on-primary);
-  --sidebar-accent: oklch(0.32 0.05 50);
-  --sidebar-accent-foreground: oklch(0.92 0.04 70);
-  --sidebar-border: oklch(0.32 0.015 30);
-  --sidebar-ring: oklch(0.7 0.2 27);
+  --sidebar-accent: rgba(210, 175, 111, 0.14);
+  --sidebar-accent-foreground: #f0e8dc;
+  --sidebar-border: rgba(210, 175, 111, 0.18);
+  --sidebar-ring: var(--brand-primary);
+  color-scheme: dark;
   --font-sans: Noto Sans Mono, ui-sans-serif, sans-serif, system-ui;
   --font-serif: Merriweather, serif;
   --font-mono: JetBrains Mono, monospace;

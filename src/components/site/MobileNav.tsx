@@ -175,7 +175,7 @@ export function MobileNav({
                   className="text-site-outline mb-1 py-1"
                   style={{
                     fontFamily: 'var(--font-site-mono)',
-                    fontSize: 10,
+                    fontSize: 11,
                     letterSpacing: '0.2em',
                     fontWeight: 600,
                     textTransform: 'uppercase',
@@ -206,11 +206,7 @@ export function MobileNav({
                         {c.count !== undefined && (
                           <span
                             aria-hidden
-                            className="text-site-outline"
-                            style={{
-                              fontFamily: 'var(--font-site-mono)',
-                              fontSize: 11,
-                            }}
+                            className="site-data text-site-outline"
                           >
                             {c.count}
                           </span>
@@ -235,7 +231,7 @@ export function MobileNav({
                       href={pathname}
                       locale={itemLocale}
                       onClick={() => setOpen(false)}
-                      className="text-site-on-surface-variant hover:text-site-primary text-sm"
+                      className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm"
                     >
                       {localeNames[itemLocale] ?? itemLocale.toUpperCase()}
                     </Link>

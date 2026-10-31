@@ -28,7 +28,7 @@ export function AdSlot({
       <span
         style={{
           fontFamily: 'var(--font-site-mono)',
-          fontSize: 10,
+          fontSize: 11,
           letterSpacing: '0.2em',
           textTransform: 'uppercase',
         }}

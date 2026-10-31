@@ -75,7 +75,7 @@ export function NewsTicker({ locale }: { locale: string }) {
       aria-label={chinese ? '全球最新游戏资讯' : 'Latest game news worldwide'}
     >
       <div className="flex min-h-14 items-center">
-        <div className="border-site-outline-variant text-site-primary z-10 flex h-14 shrink-0 items-center gap-2 border-r px-4 font-mono text-[10px] font-bold tracking-[0.16em] uppercase backdrop-blur-md sm:px-5">
+        <div className="border-site-outline-variant text-site-primary z-10 flex h-14 shrink-0 items-center gap-2 border-r px-4 font-mono text-[11px] font-bold tracking-[0.16em] uppercase backdrop-blur-md sm:px-5">
           <span className="relative flex h-2 w-2" aria-hidden="true">
             <span className="bg-site-primary absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" />
             <span className="bg-site-primary relative inline-flex h-2 w-2 rounded-full" />
@@ -98,7 +98,7 @@ export function NewsTicker({ locale }: { locale: string }) {
                   aria-hidden={index >= formatted.length}
                   tabIndex={index >= formatted.length ? -1 : undefined}
                 >
-                  <span className="text-site-outline text-[10px] uppercase">
+                  <span className="text-site-outline text-[11px] uppercase">
                     {item.market
                       ? `${item.source} · ${item.market}`
                       : item.source}
@@ -133,8 +133,11 @@ export function NewsTicker({ locale }: { locale: string }) {
           </p>
         )}
         {updateTime && (
+          /* Kept visible on phones: the ticker viewport is min-w-0, so it
+             shrinks instead of pushing the layout sideways. Hiding it on
+             mobile would drop a real timestamp. */
           <time
-            className="text-site-outline hidden shrink-0 px-4 text-[10px] sm:block"
+            className="site-data text-site-outline shrink-0 px-4"
             dateTime={updatedAt}
             title={chinese ? '资讯接口更新时间' : 'News feed update time'}
           >

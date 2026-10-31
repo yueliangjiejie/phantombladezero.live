@@ -174,6 +174,7 @@ export default async function SystemRequirementsPage({
         </p>
 
         <DataTable
+          locale={locale}
           caption={zh ? '官方 PC 配置需求' : 'Official PC system requirements'}
           columns={[
             { key: 'spec', label: zh ? '项目' : 'Specification' },
@@ -196,7 +197,7 @@ export default async function SystemRequirementsPage({
             href="https://pbz.s-game.com/zh-CN/news/system-requirements/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-site-primary underline underline-offset-4"
+            className="text-site-primary -my-1 inline-block py-1 underline underline-offset-4"
           >
             {zh
               ? 'S-GAME 官方 PC 配置需求公告（2026-08-12）'

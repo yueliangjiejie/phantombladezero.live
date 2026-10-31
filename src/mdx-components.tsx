@@ -95,6 +95,22 @@ function MdxVideo({ className, ...props }: React.ComponentProps<'video'>) {
   );
 }
 
+/**
+ * Wrap every markdown table in a scroll box.
+ *
+ * Wide tables (the 5-column PC requirements table, CJK tables whose first column
+ * must not wrap) would otherwise stretch the whole page and give every page a
+ * horizontal scrollbar. Keeping the overflow on the wrapper means the page stays
+ * at viewport width and only the table scrolls.
+ */
+function MdxTable({ className, ...props }: React.ComponentProps<'table'>) {
+  return (
+    <div className="prose-table-scroll">
+      <table className={className} {...props} />
+    </div>
+  );
+}
+
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
   const overrides = components ?? {};
 
@@ -102,6 +118,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ...defaultMdxComponents,
     img: MdxImage,
     Video: MdxVideo,
+    table: MdxTable,
     Accordion,
     AccordionItem,
     AccordionTrigger,

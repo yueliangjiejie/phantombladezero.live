@@ -775,7 +775,7 @@ function StartCard({
     <Link
       href={c.href}
       draggable={false}
-      className={`ui-shaped border-site-outline-strong bg-site-surface-container text-site-on-surface hover:border-site-primary flex border no-underline transition-colors ${featured ? 'flex-col justify-between p-7 lg:min-h-[320px] lg:p-9' : compact ? 'min-h-11 items-center gap-4 p-4' : `min-h-[240px] flex-col p-6 ${rail ? 'w-[88vw] shrink-0 snap-start sm:w-[360px]' : ''}`}`}
+      className={`ui-shaped border-site-outline-strong bg-site-surface-container text-site-on-surface hover:border-site-primary flex border no-underline transition-colors ${featured ? 'flex-col justify-between p-7 lg:min-h-[320px] lg:p-9' : compact ? 'min-h-11 items-center gap-4 p-4' : `min-h-0 flex-col p-6 sm:min-h-[240px] ${rail ? 'w-[88vw] shrink-0 snap-start sm:w-[360px]' : ''}`}`}
     >
       <div className={compact ? 'min-w-0 flex-1' : 'w-full'}>
         <div className="mb-4 flex items-center justify-between gap-3">

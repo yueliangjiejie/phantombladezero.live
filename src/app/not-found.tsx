@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
 import { envConfigs } from '@/config';
-import { Button } from '@/shared/components/ui/button';
 
 /**
  * Root 404, outside the [locale] segment.
@@ -15,23 +14,42 @@ import { Button } from '@/shared/components/ui/button';
  */
 export default function NotFoundPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
-      <Image
-        src={envConfigs.app_logo}
-        alt={envConfigs.app_name}
-        width={80}
-        height={80}
-      />
-      <h1 className="text-2xl font-normal">Page not found</h1>
-      <p className="text-muted-foreground max-w-prose text-sm">
-        This page may have been renamed after a game update.
-      </p>
-      <Button asChild>
-        <Link href="/" className="mt-4">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          <span>Back to home</span>
+    <div className="site-theme flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
+      <a
+        href="#main-content"
+        className="focus:text-site-on-surface fixed top-2 left-2 z-[100] inline-flex h-10 -translate-y-[200%] items-center gap-2 rounded px-4 text-sm font-medium shadow-lg transition-transform focus:translate-y-0"
+        style={{ background: '#221a14' }}
+      >
+        Skip to content
+      </a>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex flex-col items-center gap-4"
+      >
+        <Image
+          src={envConfigs.app_logo}
+          alt={envConfigs.app_name}
+          // app_logo is a 5:1 wordmark — a square box renders it as a vertical
+          // gold sliver. Fix the height and let the width follow the ratio.
+          width={200}
+          height={40}
+          className="h-10 w-auto"
+        />
+        <h1 className="site-headline-md text-site-on-surface">
+          Page not found
+        </h1>
+        <p className="text-site-on-surface-variant max-w-prose text-[15px]">
+          This page may have been renamed after a game update.
+        </p>
+        <Link
+          href="/"
+          className="bg-site-primary text-site-on-primary focus-visible:outline-site-primary mt-4 inline-flex items-center gap-2 px-5 py-3 no-underline transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden />
+          <span className="site-label-md">Back to home</span>
         </Link>
-      </Button>
+      </main>
     </div>
   );
 }

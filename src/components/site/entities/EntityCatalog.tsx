@@ -69,7 +69,7 @@ export function EntityCatalog({
             key={facet.field}
             className="text-site-on-surface-variant flex flex-col gap-2 text-sm"
           >
-            <span className="font-site-mono text-[10px] font-semibold tracking-[0.16em] uppercase">
+            <span className="font-site-mono text-[11px] font-semibold tracking-[0.16em] uppercase">
               {facet.label}
             </span>
             <select
@@ -93,7 +93,7 @@ export function EntityCatalog({
         ))}
 
         <label className="text-site-on-surface-variant flex flex-col gap-2 text-sm">
-          <span className="font-site-mono text-[10px] font-semibold tracking-[0.16em] uppercase">
+          <span className="font-site-mono text-[11px] font-semibold tracking-[0.16em] uppercase">
             Sort
           </span>
           <select
@@ -119,7 +119,7 @@ export function EntityCatalog({
           <button
             type="button"
             onClick={() => setFilters({})}
-            className="font-site-mono text-site-primary focus-visible:outline-site-primary text-[10px] font-semibold tracking-[0.14em] uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="font-site-mono text-site-primary focus-visible:outline-site-primary text-[11px] font-semibold tracking-[0.14em] uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             Clear filters
           </button>
@@ -133,7 +133,7 @@ export function EntityCatalog({
               key={entity.id}
               className="bg-site-surface-container flex min-h-56 flex-col p-6"
             >
-              <p className="font-site-mono text-site-primary text-[10px] font-semibold tracking-[0.16em] uppercase">
+              <p className="font-site-mono text-site-primary text-[11px] font-semibold tracking-[0.16em] uppercase">
                 {kind.singularLabel}
               </p>
               <h2 className="site-headline-lg text-site-on-surface mt-3">
@@ -150,7 +150,7 @@ export function EntityCatalog({
               <dl className="mt-6 grid grid-cols-3 gap-4">
                 {kind.cardFields.map((fieldId) => (
                   <div key={fieldId} className="min-w-0">
-                    <dt className="font-site-mono text-site-outline text-[9px] tracking-[0.12em] uppercase">
+                    <dt className="font-site-mono text-site-outline text-[11px] tracking-[0.12em] uppercase">
                       {getEntityField(kind, fieldId)?.label ?? fieldId}
                     </dt>
                     <dd className="text-site-on-surface mt-1 text-sm tabular-nums">
@@ -165,7 +165,7 @@ export function EntityCatalog({
               </dl>
               <Link
                 href={entity.href}
-                className="font-site-mono text-site-primary focus-visible:outline-site-primary mt-auto pt-6 text-[10px] font-semibold tracking-[0.14em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4"
+                className="font-site-mono text-site-primary focus-visible:outline-site-primary mt-auto pt-6 text-[11px] font-semibold tracking-[0.14em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4"
               >
                 View record →
               </Link>

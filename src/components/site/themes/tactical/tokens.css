@@ -9,12 +9,20 @@
  * theme, so swapping themes never touches a component.
  * ════════════════════════════════════════════════════════════════════════ */
 
-.site-theme {
+/* ── 站点表面/前景 token：上提到 :root，全站可引用 ─────────────────────────
+ * 这些值以前只声明在 `.site-theme` 里，于是 <body> / 404 页 / 任何没有
+ * .site-theme 包裹的元素都取不到（/docs 白底黑字就是由此而来）。上提到
+ * :root 之后，--site-* 成为全站唯一的暗色真源，--color-fd-* 只需做别名。
+ */
+:root {
   /* --- Surfaces (darkest → lightest) ----------------------------------- */
   --site-surface-lowest: rgba(5, 4, 4, 0.94); /* footer */
   --site-surface: rgba(9, 7, 6, 0.82); /* page bg */
   --site-surface-low: rgba(14, 11, 9, 0.78); /* section surface */
   --site-surface-container: rgba(18, 14, 12, 0.74); /* card */
+  /* Opaque twin of --site-surface-container. Gradient fades and sticky table
+   * cells need a non-transparent colour or the content behind bleeds through. */
+  --site-surface-container-solid: #100c0a;
   --site-surface-high: rgba(46, 35, 26, 0.88); /* card hover */
   --site-surface-highest: rgba(34, 26, 20, 0.92); /* elevated surface */
 
@@ -57,7 +65,9 @@
   --site-error: #ef4444;
   --site-error-container: #8c2020;
   --site-on-error: #e8ecf1;
+}
 
+.site-theme {
   /* Corner radius for this theme (square). Also overrides shadcn docs radius. */
   --radius: 0.5rem;
 
@@ -72,6 +82,18 @@
   color-scheme: dark;
 }
 
+/* Chinese font overrides.
+ *
+ * Declared on BOTH <html> and .site-theme, and that duplication is load-bearing:
+ * next/font's `fontVars` class declares these same --font-site-* custom
+ * properties on the PageRoot wrapper. A custom property set on an element beats
+ * one inherited from <html>, so an html-only override LOSES to fontVars and the
+ * Chinese stack silently collapses to the Latin family's metric fallback
+ * ("Space Grotesk Fallback") — 楷体/宋体 never apply.
+ * .site-theme sits BELOW fontVars, so redeclaring there wins. The <html> scope
+ * is still needed for pages with no .site-theme wrapper (404).
+ */
+html[lang='zh'],
 html[lang='zh'] .site-theme {
   --font-site-display:
     'Space Grotesk', 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai',
@@ -83,6 +105,30 @@ html[lang='zh'] .site-theme {
   --font-site-mono:
     'JetBrains Mono', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
     'Source Han Serif SC', monospace;
+}
+
+/* CJK mono labels fall back to Songti, where the 0.18–0.2em tracking that is
+ * designed for Latin caps pulls every glyph apart ("来源核对" reads as
+ * "来 源 核 对"). Tighten it and lift the size a point. */
+html[lang='zh'] .site-theme .site-mono,
+html[lang='zh'] .site-theme .site-label-sm,
+html[lang='zh'] .site-theme .site-data {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* Chips (hero eyebrow, counts, status badges). Declared as a class rather than
+ * an inline fontSize so the zh override below can actually win — inline styles
+ * beat stylesheet rules, which is why Chinese chips stayed at 11px. */
+.site-theme .site-chip {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+html[lang='zh'] .site-theme .site-chip {
+  /* Songti has far thinner strokes than the Latin monos; at 11px the glyphs
+     smeared, and 0.14em tracking split 「8 篇资料」 into isolated blocks. */
+  font-size: 12px;
+  letter-spacing: 0.04em;
 }
 
 /* Tailwind v4 theme tokens — generates bg-site-*, text-site-*, etc.
@@ -181,13 +227,25 @@ html[lang='zh'] .site-theme .site-headline-md,
 html[lang='zh'] .site-theme .site-headline-sm {
   letter-spacing: 0.025em;
 }
-/* Wide-tracked monospace label — used for "§ 01", "EARLY ACCESS", etc. */
+/* Wide-tracked monospace label — used for "§ 01", "EARLY ACCESS", etc.
+ * Decorative labels only: 11px floor, never the sole carrier of real data. */
 .site-theme .site-mono {
   font-family: var(--font-site-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+}
+
+/* Metadata carrier — dates, counts, versions, table numbers. 12px floor and
+ * tabular figures so stacked dates align; never hidden on mobile. */
+.site-theme .site-data {
+  font-family: var(--font-site-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
 }
 
 /* Square edges (no border-radius) on site primitives — remove if your game uses rounded UI. */
@@ -208,9 +266,20 @@ html[lang='zh'] .site-theme .site-headline-sm {
   }
 }
 
-/* Focus ring — matches primary accent */
-.site-theme a:focus-visible,
-.site-theme button:focus-visible {
-  outline: 1px solid var(--site-primary);
+/* Focus ring — matches primary accent. 2px (WCAG 2.2 §2.4.11) and applied to
+ * every focusable element, not just links and buttons: summary (OnThisPage),
+ * form controls and [tabindex] regions had no focus style at all. */
+.site-theme
+  :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--site-primary);
   outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Forced-colors mode: system colours are the only reliably visible outline. */
+@media (forced-colors: active) {
+  .site-theme
+    :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+  }
 }
