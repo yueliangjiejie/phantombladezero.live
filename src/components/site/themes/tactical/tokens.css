@@ -105,6 +105,36 @@ html[lang='zh'] .site-theme {
   --font-site-mono:
     'JetBrains Mono', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
     'Source Han Serif SC', monospace;
+
+  /* Portalled UI (shadcn Sheet / Dialog / Tooltip render into <body>, outside
+   * .site-theme) still falls back to these global tokens. Give them the same
+   * CJK serif fallback so no Chinese escapes to the system 黑体. */
+  --font-sans:
+    'DM Sans', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
+    'Source Han Serif SC', serif;
+  --font-serif: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif;
+  /* Tailwind's `font-mono` utility reads THIS token (theme.css), not
+   * --font-site-mono. Without a CJK fallback every `font-mono` label containing
+   * Chinese (全球快讯, 基础/战斗, 从这里开始) rendered in the system 黑体. */
+  --font-mono:
+    'JetBrains Mono', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
+    'Source Han Serif SC', monospace;
+}
+
+/* Chinese pages: make 宋体 the default for the whole shell.
+ *
+ * Without this, every element that doesn't name a font inherits `body`'s shadcn
+ * `--font-sans` (Noto Sans Mono → ui-sans-serif). Noto Sans Mono has no CJK
+ * glyphs, so Chinese silently fell through to the system 黑体 — a THIRD typeface
+ * alongside the intended 楷体/宋体 pair. Measured 82 such elements across six
+ * Chinese pages (whole article bodies, every /docs heading, cards, buttons).
+ *
+ * Scope is deliberately zh-only: on English pages the same declaration would
+ * swap body copy from Noto Sans Mono to DM Sans, which is a separate — and
+ * unrequested — typographic change. Display/mono helpers still override locally.
+ */
+html[lang='zh'] .site-theme {
+  font-family: var(--font-site-body);
 }
 
 /* CJK mono labels fall back to Songti, where the 0.18–0.2em tracking that is
