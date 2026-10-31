@@ -40,6 +40,8 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        <meta name="msvalidate.01" content="DDD86DE1BE2345E8598AD795CD2A12EC" />
+        <meta name="yandex-verification" content="0f6223ae56012a1b" />
         {/* Site-wide @graph: WebSite + Organization + VideoGame, cross-linked
          * by @id. Per-page Article JSON-LD references #website / #game. */}
         <SiteJsonLd />

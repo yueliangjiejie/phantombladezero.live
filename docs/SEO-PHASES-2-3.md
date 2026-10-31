@@ -28,3 +28,13 @@ The mobile static hero, site search, complete-guide pillar, contextual links, br
 | Field performance and video | Recheck GSC mobile/desktop Core Web Vitals when URL groups appear. Add a video guide only when there is an attributable, usable video and the article benefits from it. | Recorded LCP, INP, CLS groups or an explicit “insufficient data” result; video source, rights, and page context documented. |
 
 The active **weekly Monday 09:00 site audit** checks the live site, links/orphans, official announcements, and GSC when data appears. It reports actionable changes; it does not itself publish new articles, send community posts, or make a future milestone complete.
+
+## International release gate and other search engines
+
+**Status: four additional languages are drafts, not published.** On 2026-10-31, German, Spanish, Portuguese, and Russian each have five draft articles: the complete-guide pillar and four official-news summaries. Each draft set links 24 times to 12 distinct guide or category routes that still render English. The shared homepage, navigation, article furniture, and other guide pages also need localization. A translated title or `hreflang` tag does not make an English body a language version.
+
+Before activating any of these locales, complete its page inventory and editorial review: translate the linked guides and shared interface, check terminology and dated claims against the cited sources, remove English fallbacks, and inspect 320px and 390px layouts. The site validator now fails an active locale when a guide article has no locale-specific MDX file. Activate a locale only when its rendered pages, self-canonicals, reciprocal `hreflang`, and sitemap entries agree. Prioritize the languages using dated country and query data when enough data exists; a few Dutch or Polish visits alone do not establish search demand for a particular translation.
+
+The published English and Chinese pages remain the only language variants advertised to crawlers. The Legends wall and its API remain outside the sitemap, and the Legends page carries `noindex`. Keep the favicon URL stable; review the existing brand icon at favicon and touch-icon sizes before any replacement. Do not add ads while the site's search and mobile baselines remain unsettled. Judge a ranking change from page-level evidence and a meaningful observation window, not a 24-hour comparison.
+
+Bing Webmaster Tools and Yandex Webmaster require separate account-level verification and sitemap processing checks. A public sitemap or `robots.txt` directive does not prove either platform has accepted or processed the file. Record each service's site ownership, submission date, processing state, and later indexed-page evidence separately.
