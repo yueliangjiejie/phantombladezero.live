@@ -20,6 +20,7 @@ import {
   PageFrame,
   PageRoot,
 } from '@/components/site/PageFrame';
+import { ShareActions } from '@/components/site/ShareActions';
 import {
   ArticleHeader,
   GuideCard,
@@ -416,6 +417,11 @@ async function ArticleDetail({
         <ArticleHeader
           h1={data.title}
           lastUpdated={lastUpdated}
+          locale={locale}
+        />
+        <ShareActions
+          url={localizedUrl(page.url, locale)}
+          title={data.title}
           locale={locale}
         />
         {toc.length > 0 && <OnThisPage items={toc} locale={locale} />}

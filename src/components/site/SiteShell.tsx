@@ -50,11 +50,13 @@ function SiteHeader({
               ? '搜索'
               : item.href === '/guides'
                 ? '攻略'
-                : item.href === '/faq'
-                  ? '常见问题'
-                  : item.href === '/about'
-                    ? '关于'
-                    : item.label,
+                : item.href === '/legends'
+                  ? '传奇'
+                  : item.href === '/faq'
+                    ? '常见问题'
+                    : item.href === '/about'
+                      ? '关于'
+                      : item.label,
         }))
       : navItems;
   // Categories for the mobile drawer (the desktop sidebar's equivalent on phones,
@@ -280,6 +282,10 @@ export function SiteShell({
 
   if (!navItems.some((item) => item.href === '/search')) {
     navItems.push({ label: 'Search', href: '/search' });
+  }
+
+  if (!navItems.some((item) => item.href === '/legends')) {
+    navItems.push({ label: 'Legends', href: '/legends' });
   }
 
   if (

@@ -78,6 +78,12 @@ export default async function TermsOfServicePage({
           ],
         },
         {
+          title: '玩家投稿',
+          paragraphs: [
+            '“传奇”留言和成绩由玩家提交，并非官方游戏数据。提交成绩时请上传你有权分享的游戏截图；请勿提交他人隐私、广告或侵权内容。本站可在审核时拒绝或移除投稿。',
+          ],
+        },
+        {
           title: '游戏资料与准确性',
           paragraphs: [
             '本站内容依据所引用的官方页面和注明日期的公开演示整理。历史演示可能与正式版不同，官方信息也可能发生变化；本站不声称演示资料是正式版攻略。',
@@ -146,6 +152,12 @@ export default async function TermsOfServicePage({
           ],
         },
         {
+          title: 'Player Submissions',
+          paragraphs: [
+            'Legends messages and scores are submitted by players, not obtained from official game data. Upload only game screenshots you may share. Do not post personal information about others, ads, or infringing material. We may reject or remove submissions during moderation.',
+          ],
+        },
+        {
           title: 'Trademarks and Intellectual Property',
           paragraphs: [
             'Rights to Phantom Blade Zero and related marks, logos, and game materials are as stated on the official site. We do not claim ownership of official game content.',
@@ -189,7 +201,7 @@ export default async function TermsOfServicePage({
           <Breadcrumb items={breadcrumbs} locale={locale} />
           <ArticleHeader
             h1={zh ? '服务条款' : 'Terms of Service'}
-            lastUpdated="2026-10-30"
+            lastUpdated="2026-10-31"
             locale={locale}
           />
           <div className="space-y-8">

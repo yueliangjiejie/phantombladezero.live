@@ -68,6 +68,7 @@ export default async function PrivacyPolicyPage({
           paragraphs: [
             '访问本站时，托管服务商 Cloudflare 可能为安全和防滥用目的处理常规请求日志，例如 IP 地址、浏览器标识和请求时间。',
             '本站配置了 Plausible 统计，用于查看汇总访问数据。只有在相应站点设置启用时，Google Analytics 或 Microsoft Clarity 才会加载。',
+            '如果你向“传奇”提交留言或成绩，本站会保存昵称、留言、自报成绩及可选截图；成绩投稿必须附截图。为防刷榜，本站保存经密钥散列的 IP 标识和提交时间，不公开原始 IP。审核通过的投稿会公开展示；如需删除，请联系本站。',
           ],
         },
         {
@@ -111,6 +112,7 @@ export default async function PrivacyPolicyPage({
           paragraphs: [
             'Cloudflare, our hosting provider, may process standard request logs such as IP address, browser identifier, and request time for security and abuse prevention.',
             'Plausible is configured for aggregated visit statistics. Google Analytics or Microsoft Clarity load only if their corresponding site settings are enabled.',
+            'If you submit to Legends, we store your name, message, self-reported score, and optional screenshot; a score requires a screenshot. For abuse prevention we store a keyed hash of your IP address and submission time, not the public IP itself. Approved posts are displayed publicly. Contact us to request removal.',
           ],
         },
         {
@@ -157,7 +159,7 @@ export default async function PrivacyPolicyPage({
           <Breadcrumb items={breadcrumbs} locale={locale} />
           <ArticleHeader
             h1={zh ? '隐私政策' : 'Privacy Policy'}
-            lastUpdated="2026-10-30"
+            lastUpdated="2026-10-31"
             locale={locale}
           />
           <div className="space-y-8">

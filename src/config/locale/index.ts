@@ -13,6 +13,7 @@ export const SUPPORTED_LOCALES = {
   fr: 'Français',
   es: 'Español',
   pt: 'Português',
+  ru: 'Русский',
   id: 'Bahasa Indonesia',
 } as const;
 

@@ -21,6 +21,13 @@
     // see https://opennext.js.org/cloudflare/howtos/image
     "binding": "IMAGES",
   },
+  "d1_databases": [
+    {
+      "binding": "COMMUNITY_DB",
+      "database_name": "pbz-wiki-community",
+      "database_id": "0dba0511-0d9b-46c9-b625-79abded38704",
+    },
+  ],
   "routes": [
     // Serve the wiki on the apex domain via a Workers custom domain
     { "pattern": "phantombladezero.live", "custom_domain": true },

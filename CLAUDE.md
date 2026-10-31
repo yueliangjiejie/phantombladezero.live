@@ -16,6 +16,10 @@ pnpm cf:preview     # Cloudflare Worker preview
 pnpm cf:deploy      # deploy to Cloudflare Workers
 ```
 
+## UI release gate
+
+Every UI change must be checked at mobile viewport widths before release. Test affected routes at 320px and 390px at minimum, inspect horizontal overflow and clipped or unreadable text, fix any findings, and record the result before deployment.
+
 ## Architecture
 
 - **Theme = accent × preset, two independent axes** (see `docs/THEMES.md`):
