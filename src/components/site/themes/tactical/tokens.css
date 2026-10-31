@@ -71,6 +71,22 @@
   /* Corner radius for this theme (square). Also overrides shadcn docs radius. */
   --radius: 0.5rem;
 
+  /* Default type for the whole site shell.
+   *
+   * Without this, any element that doesn't name a font inherits `body`'s shadcn
+   * `--font-sans` (Noto Sans Mono → ui-sans-serif), which is loaded for the
+   * code/docs chrome and was never meant to set the voice of the site. It hit
+   * both locales: Noto Sans Mono has no CJK glyphs, so Chinese fell through to
+   * the system 黑体 (82 elements across six pages), while English articles and
+   * /docs rendered their entire body copy in a monospace face — a second
+   * typeface sitting next to DM Sans in the same viewport.
+   *
+   * Declaring the theme's body face here makes the intended pair the shell
+   * default: DM Sans for English, 宋体 for Chinese (the CJK tail of
+   * --font-site-body). Display/mono helpers still override locally, so headings
+   * stay Space Grotesk / 楷体 and data labels stay JetBrains Mono. */
+  font-family: var(--font-site-body);
+
   background-color: #090706;
   background-image:
     linear-gradient(180deg, rgba(7, 6, 5, 0.8), rgba(7, 6, 5, 0.92)),
@@ -119,22 +135,6 @@ html[lang='zh'] .site-theme {
   --font-mono:
     'JetBrains Mono', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
     'Source Han Serif SC', monospace;
-}
-
-/* Chinese pages: make 宋体 the default for the whole shell.
- *
- * Without this, every element that doesn't name a font inherits `body`'s shadcn
- * `--font-sans` (Noto Sans Mono → ui-sans-serif). Noto Sans Mono has no CJK
- * glyphs, so Chinese silently fell through to the system 黑体 — a THIRD typeface
- * alongside the intended 楷体/宋体 pair. Measured 82 such elements across six
- * Chinese pages (whole article bodies, every /docs heading, cards, buttons).
- *
- * Scope is deliberately zh-only: on English pages the same declaration would
- * swap body copy from Noto Sans Mono to DM Sans, which is a separate — and
- * unrequested — typographic change. Display/mono helpers still override locally.
- */
-html[lang='zh'] .site-theme {
-  font-family: var(--font-site-body);
 }
 
 /* CJK mono labels fall back to Songti, where the 0.18–0.2em tracking that is
