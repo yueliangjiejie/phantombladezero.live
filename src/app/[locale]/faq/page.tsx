@@ -86,6 +86,10 @@ export default async function FaqPage({
                     q: `本站与 ${gameConfig.disclaimer.publisher} 有关联吗？`,
                     a: `没有。本站是非官方资料站，未获 S-GAME 背书或赞助。官方信息请查看 pbz.s-game.com。`,
                   },
+                  {
+                    q: '正确写法是「影之刃零」还是「Phantoblade」？',
+                    a: '官方英文名是 Phantom Blade Zero，三个词分开写：Phantom / Blade / Zero。「Phantoblade」是常见的漏字写法——Phantom 中间的 m 掉了，也是本站域名 phantombladezero.live 手打时容易出现的形态。如果你是搜这个词进来的，方向没错：本站的攻略、BOSS 拆解和官方来源核对，全部是关于《影之刃零》。',
+                  },
                 ]
               : [
                   {
@@ -111,6 +115,10 @@ export default async function FaqPage({
                   {
                     q: `Is this site affiliated with ${gameConfig.disclaimer.publisher}?`,
                     a: `No. This is an unofficial reference site and is not endorsed or sponsored by S-GAME. See pbz.s-game.com for official information.`,
+                  },
+                  {
+                    q: 'Is it "Phantom Blade Zero" or "Phantoblade"?',
+                    a: `The official name is Phantom Blade Zero, three separate words: Phantom / Blade / Zero. "Phantoblade" is a common misspelling that drops the m in Phantom — it is also what this site's domain looks like if you type it quickly. If you searched that spelling and landed here, you are in the right place: every guide, boss breakdown, and source note on this site is about Phantom Blade Zero.`,
                   },
                 ]
           }
