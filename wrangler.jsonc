@@ -7,6 +7,13 @@
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
+    // Serve `.html` files at their exact path instead of letting Workers Assets
+    // canonicalise /x.html -> /x with a 307. Baidu's file-ownership check
+    // fetches /baidu_verify_codeva-*.html and expects a 200 there; the default
+    // redirect fails the check. Only one .html file ships in public/, and Next
+    // serves every page through the Worker, so nothing else depends on the
+    // extensionless form.
+    "html_handling": "none",
   },
   "services": [
     {
