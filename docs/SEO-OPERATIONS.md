@@ -18,7 +18,14 @@
 
 ## Bing 与 Yandex
 
-正式域名的 `/robots.txt` 已声明 `/sitemap.xml`，两家搜索引擎均可按该入口发现站点地图。Bing Webmaster Tools 与 Yandex Webmaster 中的**账户级提交/处理状态尚未核实**；取得对应站点的查看或管理权限后，提交同一 URL 并记录抓取、错误和收录状态。新增或实质更新的文章可再用 IndexNow 通知参与的搜索引擎；通知不等于收录。
+正式域名的 `/robots.txt` 已声明 `/sitemap.xml`，两家搜索引擎均可按该入口发现站点地图。2026-11-01（北京时间）在已登录账户中核实：
+
+| 平台 | 本站属性 | 站点地图账户级状态 | 后续核对 |
+| --- | --- | --- | --- |
+| Bing Webmaster Tools | `phantombladezero.live/` 已在站点选择器中 | `https://phantombladezero.live/sitemap.xml` 提交成功；列表显示 1 份，状态 **Processing**，发现 URL 为 0，尚无最后抓取时间。界面显示提交日期 2026-10-31（平台时区）。 | 等待平台处理后看最后抓取、错误和发现 URL；不能把“提交成功”写成“已收录”。 |
+| Yandex Webmaster | `https://phantombladezero.live` 已在账户属性选择器和站点概况中 | Sitemap files 工具明确显示 **read-only mode**，Add 按钮被禁用，当前无法账户级提交或请求重抓；概况也提示数据暂不更新。页面未显示可核实的提交/处理记录。 | 平台恢复后提交相同 sitemap，记录提交日期、处理结果和索引变化。 |
+
+新增或实质更新的文章可再用 IndexNow 通知参与的搜索引擎；通知不等于收录。SEO 修复应先核对自身页面与抓取状态，再按搜索引擎处理周期观察，不以 24 小时波动下结论。
 
 ## 本次发布前核对
 

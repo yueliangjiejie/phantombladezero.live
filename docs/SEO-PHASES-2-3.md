@@ -1,6 +1,6 @@
 # SEO phases 2 and 3: execution status
 
-Status checked: **2026-10-31**. The phase windows below follow the previously agreed 12-week plan. This document tracks delivery separately from search outcomes.
+Status checked: **2026-11-01**. The phase windows below follow the previously agreed 12-week plan. This document tracks delivery separately from search outcomes.
 
 ## Phase 1 — implemented and deployed
 
@@ -8,7 +8,7 @@ The mobile static hero, site search, complete-guide pillar, contextual links, br
 
 ## Phase 2 — weeks 3–6: content clusters and internal links
 
-**Status: in progress, not complete.** The 2026-10-31 release added six of the planned 8–10 additional canonical articles in English and Chinese, localized article structured data, and build-time dead-link and orphan-guide checks. Four articles are dated official-news archive pages; two answer distinct controller/display and Steam edition questions. The library now has 15 canonical guide articles, each with a Chinese counterpart. This count is published pages, not indexed pages.
+**Status: in progress, not complete.** The 2026-10-31 release added six of the planned 8–10 additional canonical articles in English and Chinese, localized article structured data, and build-time dead-link and orphan-guide checks. Four articles are dated official-news archive pages; two answer distinct controller/display and Steam edition questions. A later key-art reference brought the library to 16 canonical guide articles, each with a Chinese counterpart. This count is published pages, not indexed pages.
 
 | Remaining work | Next action | Completion evidence |
 | --- | --- | --- |
@@ -31,10 +31,10 @@ The active **weekly Monday 09:00 site audit** checks the live site, links/orphan
 
 ## International release gate and other search engines
 
-**Status: four additional languages are drafts, not published.** On 2026-10-31, German, Spanish, Portuguese, and Russian each have five draft articles: the complete-guide pillar and four official-news summaries. Each draft set links 24 times to 12 distinct guide or category routes that still render English. The shared homepage, navigation, article furniture, and other guide pages also need localization. A translated title or `hreflang` tag does not make an English body a language version.
+**Status: four additional languages are drafts, not published.** On 2026-11-01, German, Spanish, Portuguese, and Russian each have five draft articles out of 16 published English/Chinese guide topics: the complete-guide pillar and four official-news summaries. Each draft set links to guide or category routes that still render English. The shared homepage, navigation, article furniture, and other guide pages also need localization. A translated title or `hreflang` tag does not make an English body a language version.
 
 Before activating any of these locales, complete its page inventory and editorial review: translate the linked guides and shared interface, check terminology and dated claims against the cited sources, remove English fallbacks, and inspect 320px and 390px layouts. The site validator now fails an active locale when a guide article has no locale-specific MDX file. Activate a locale only when its rendered pages, self-canonicals, reciprocal `hreflang`, and sitemap entries agree. Prioritize the languages using dated country and query data when enough data exists; a few Dutch or Polish visits alone do not establish search demand for a particular translation.
 
 The published English and Chinese pages remain the only language variants advertised to crawlers. The Legends wall and its API remain outside the sitemap, and the Legends page carries `noindex`. Keep the favicon URL stable; review the existing brand icon at favicon and touch-icon sizes before any replacement. Do not add ads while the site's search and mobile baselines remain unsettled. Judge a ranking change from page-level evidence and a meaningful observation window, not a 24-hour comparison.
 
-Bing Webmaster Tools and Yandex Webmaster require separate account-level verification and sitemap processing checks. A public sitemap or `robots.txt` directive does not prove either platform has accepted or processed the file. Record each service's site ownership, submission date, processing state, and later indexed-page evidence separately.
+The site is present in both Bing Webmaster Tools and Yandex Webmaster accounts. Bing accepted `/sitemap.xml` for processing on 2026-11-01 (Beijing time); its current status is **Processing**, with no crawl date or discovered URLs yet. Yandex's Sitemap files tool is temporarily read-only and cannot accept a submission; its Summary data is also paused. See [SEO operations](SEO-OPERATIONS.md) for the account-level observations. Neither state proves indexing.
