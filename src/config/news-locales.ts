@@ -8,11 +8,17 @@ export const NEWS_SLUGS = [
   'release-date-letter',
 ] as const;
 
+export const START_GUIDE_PATH = '/guides/guide/getting-started';
+
 export function isPublishedNewsPath(path: string): boolean {
   return (
     path === '/guides/news' ||
     NEWS_SLUGS.some((slug) => path === `/guides/news/${slug}`)
   );
+}
+
+export function isPublishedInternationalPath(path: string): boolean {
+  return isPublishedNewsPath(path) || path === START_GUIDE_PATH;
 }
 
 export function newsLocalePath(locale: NewsLocale, path: string): string {
@@ -34,6 +40,7 @@ export const NEWS_COPY: Record<
     sourceNote: string;
     languages: string;
     disclaimer: string;
+    startGuide: string;
   }
 > = {
   de: {
@@ -50,6 +57,7 @@ export const NEWS_COPY: Record<
     sourceNote: 'Die Quellen und ihre ursprünglichen Daten stehen im Artikel.',
     languages: 'Sprachen',
     disclaimer: 'Unabhängiges Fanarchiv. Keine Verbindung zu S-GAME.',
+    startGuide: 'Einstieg: Kauf, Installation und erste Schritte',
   },
   es: {
     language: 'Español',
@@ -66,6 +74,7 @@ export const NEWS_COPY: Record<
     languages: 'Idiomas',
     disclaimer:
       'Archivo independiente de aficionados. Sin relación con S-GAME.',
+    startGuide: 'Primeros pasos: compra e instalación',
   },
   pt: {
     language: 'Português (Brasil)',
@@ -81,6 +90,7 @@ export const NEWS_COPY: Record<
     sourceNote: 'As fontes e suas datas originais constam de cada artigo.',
     languages: 'Idiomas',
     disclaimer: 'Arquivo independente de fãs. Sem vínculo com a S-GAME.',
+    startGuide: 'Primeiros passos: compra e instalação',
   },
   ru: {
     language: 'Русский',
@@ -96,5 +106,6 @@ export const NEWS_COPY: Record<
     sourceNote: 'Источники и даты исходных публикаций указаны в статьях.',
     languages: 'Языки',
     disclaimer: 'Независимый фанатский архив. Не связан с S-GAME.',
+    startGuide: 'Первые шаги: покупка и установка',
   },
 };

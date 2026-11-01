@@ -5,7 +5,7 @@ import { useLocale } from 'next-intl';
 import { Link, usePathname } from '@/core/i18n/navigation';
 import { localeNames, locales } from '@/config/locale';
 import {
-  isPublishedNewsPath,
+  isPublishedInternationalPath,
   NEWS_COPY,
   NEWS_LOCALES,
   newsLocalePath,
@@ -47,7 +47,7 @@ export function LocaleSwitcher() {
               {localeNames[l] ?? l.toUpperCase()}
             </Link>
           ))}
-          {isPublishedNewsPath(pathname) &&
+          {isPublishedInternationalPath(pathname) &&
             NEWS_LOCALES.map((newsLocale) => (
               <a
                 key={newsLocale}

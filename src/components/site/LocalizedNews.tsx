@@ -16,6 +16,7 @@ import {
   NEWS_COPY,
   NEWS_LOCALES,
   NEWS_SLUGS,
+  START_GUIDE_PATH,
   type NewsLocale,
 } from '@/config/news-locales';
 import { hreflangAlternates } from '@/shared/lib/seo';
@@ -172,6 +173,12 @@ export function NewsHub({ locale }: { locale: NewsLocale }) {
         {copy.description}
       </p>
       <p className="mt-3 text-sm text-[#aa9f8d]">{copy.sourceNote}</p>
+      <Link
+        href={`/${locale}${START_GUIDE_PATH}`}
+        className="mt-7 inline-flex min-h-11 items-center border border-[#9b824c]/40 bg-[#171b1b]/80 px-4 py-2 font-semibold text-[#e3c174] underline underline-offset-4"
+      >
+        {copy.startGuide} →
+      </Link>
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
         {items.map(({ slug, data }) => (
           <article

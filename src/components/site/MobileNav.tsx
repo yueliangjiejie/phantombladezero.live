@@ -6,7 +6,7 @@ import { Link, usePathname } from '@/core/i18n/navigation';
 import type { NavItem } from '@/config/game';
 import { localeNames, locales } from '@/config/locale';
 import {
-  isPublishedNewsPath,
+  isPublishedInternationalPath,
   NEWS_COPY,
   NEWS_LOCALES,
   newsLocalePath,
@@ -243,7 +243,7 @@ export function MobileNav({
                     </Link>
                   </li>
                 ))}
-                {isPublishedNewsPath(pathname) &&
+                {isPublishedInternationalPath(pathname) &&
                   NEWS_LOCALES.map((newsLocale) => (
                     <li key={newsLocale}>
                       <a

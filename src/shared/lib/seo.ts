@@ -5,7 +5,7 @@ import { envConfigs } from '@/config';
 import { gameConfig } from '@/config/game';
 import { defaultLocale, locales } from '@/config/locale';
 import {
-  isPublishedNewsPath,
+  isPublishedInternationalPath,
   NEWS_COPY,
   NEWS_LOCALES,
   newsLocalePath,
@@ -49,7 +49,7 @@ export function hreflangAlternates(
   for (const locale of locales) {
     alternates[locale] = localizedUrl(path, locale);
   }
-  if (isPublishedNewsPath(path)) {
+  if (isPublishedInternationalPath(path)) {
     for (const locale of NEWS_LOCALES) {
       alternates[NEWS_COPY[locale].langTag] =
         `${gameConfig.origin}${newsLocalePath(locale, path)}`;

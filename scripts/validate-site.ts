@@ -20,7 +20,11 @@ import {
   localeOfFile,
   stripLocaleSuffix,
 } from '../src/config/locale/wiring';
-import { NEWS_LOCALES, NEWS_SLUGS } from '../src/config/news-locales';
+import {
+  NEWS_LOCALES,
+  NEWS_SLUGS,
+  START_GUIDE_PATH,
+} from '../src/config/news-locales';
 import { uiRecipe, validateUIRecipe } from '../src/config/ui';
 import siteManifest from '../src/generated/site-manifest.json';
 import contract from '../template-contract.json';
@@ -377,6 +381,8 @@ for (const locale of NEWS_LOCALES) {
           NEWS_SLUGS.some((newsSlug) => href === `${localPrefix}${newsSlug}`),
           `published news translation links to an unavailable page: ${relative} → ${href}`
         );
+      } else if (href === `/${locale}${START_GUIDE_PATH}`) {
+        continue;
       } else {
         check(
           knownRoutes.has(href) &&
@@ -385,6 +391,43 @@ for (const locale of NEWS_LOCALES) {
         );
       }
     }
+  }
+}
+for (const locale of NEWS_LOCALES) {
+  const relative = `content/localized-guides/${locale}/getting-started.mdx`;
+  const file = path.join(root, relative);
+  check(
+    fs.existsSync(file),
+    `published guide translation missing: ${relative}`
+  );
+  if (!fs.existsSync(file)) continue;
+  const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+  for (const key of ['title', 'description', 'badge']) {
+    check(
+      typeof data[key] === 'string' && data[key].trim().length > 0,
+      `published guide translation missing ${key}: ${relative}`
+    );
+  }
+  check(
+    data.date === '2026-11-01' && data.lastModified === '2026-11-01',
+    `published guide translation has wrong publication date: ${relative}`
+  );
+  check(
+    content.trim().length > 1500 &&
+      content.includes(
+        `https://pbz.s-game.com/${({ de: 'de-DE', es: 'es-ES', pt: 'pt-BR', ru: 'ru-RU' } as const)[locale]}/`
+      ),
+    `published guide translation lacks substantial localized official sources: ${relative}`
+  );
+  for (const match of content.matchAll(/\[([^\]]+)\]\((\/[^)\s]+)\)/g)) {
+    const [, label, href] = match;
+    check(
+      href.startsWith(`/${locale}/guides/news/`)
+        ? NEWS_SLUGS.some((slug) => href === `/${locale}/guides/news/${slug}`)
+        : knownRoutes.has(href) &&
+            /Englisch|inglés|inglês|английском/.test(label),
+      `published guide translation links to unavailable or unlabelled English page: ${relative} → ${href}`
+    );
   }
 }
 for (const [locale, inbound] of guideInboundLinks) {
