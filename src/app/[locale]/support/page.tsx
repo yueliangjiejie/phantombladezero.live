@@ -203,17 +203,29 @@ export default async function SupportPage({
             aria-label={zh ? '快速定位问题' : 'Jump to a question'}
             className="mt-5 flex flex-wrap gap-2"
           >
-            {(zh ? faqItemsZh : faqItemsEn).map((it) => (
+            {(zh ? faqItemsZh : faqItemsEn).map((it, i) => (
               <a
                 key={it.id}
                 href={`#${it.id}`}
-                className="site-chip inline-flex min-h-9 items-center border border-site-outline-variant px-3 text-site-on-surface-variant no-underline transition-colors hover:border-site-primary hover:text-site-primary"
+                className="site-chip inline-flex min-h-9 items-center gap-2 border border-site-outline-variant px-3 text-site-on-surface-variant no-underline transition-colors hover:border-site-primary hover:text-site-primary"
               >
-                {it.short}
+                <span aria-hidden className="site-data text-site-primary">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span>{it.short}</span>
               </a>
             ))}
           </nav>
           <FaqStatic items={zh ? faqItemsZh : faqItemsEn} />
+          <p className="mt-6 text-right">
+            <a
+              href="#top"
+              className="text-site-on-surface-variant hover:text-site-primary inline-flex min-h-9 items-center gap-1 text-sm underline underline-offset-4"
+            >
+              <span aria-hidden>↑</span>
+              {zh ? '回到顶部' : 'Back to top'}
+            </a>
+          </p>
         </section>
         <section aria-labelledby="related-support-heading">
           <h2
