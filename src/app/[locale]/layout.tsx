@@ -59,6 +59,19 @@ export default async function LocaleLayout({
           defer
           strategy="beforeInteractive"
         />
+        {/* First-party, cookieless traffic + geo collector (MoonAI infra).
+          * sessionStorage (not cookies) → page_path / referrer host / device
+          * type / engagement seconds only. Passed via next/script so
+          * document.currentScript.dataset resolves; afterInteractive keeps it
+          * off the first-paint critical path. */}
+        <Script
+          id="moonai-traffic"
+          src="https://moonai-geo.com/site-traffic.js"
+          data-site-id="6f3fd539-3a15-4dfb-bfc6-cff769db3bbf"
+          data-endpoint="https://api.moonai-geo.com/functions/v1/collect-site-traffic"
+          defer
+          strategy="afterInteractive"
+        />
         {/* GA must load in <head> with beforeInteractive — afterInteractive at
          * the end of <body> can miss the initial pageview on fast navigations,
          * so analytics under-reports. See docs/PITFALLS.md. */}
