@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {
   buildPageMetadata,
   PageFrame,
@@ -76,7 +77,7 @@ export default async function FaqPage({
                   },
                   {
                     q: '本站攻略是正式版实测吗？',
-                    a: '目前本站发布的是带官方来源的游戏信息和历史公开演示整理，不代表我们已实测正式版攻略。历史演示会明确标注日期。',
+                    a: '本站会区分官方公告、标注年份的历史演示，以及依据署名媒体首发攻略整理的正式版内容。首领打法并非本站独立实测，文中会注明来源与核对日期。',
                   },
                   {
                     q: '如何联系游戏客服？',
@@ -87,8 +88,8 @@ export default async function FaqPage({
                     a: `没有。本站是非官方资料站，未获 S-GAME 背书或赞助。官方信息请查看 pbz.s-game.com。`,
                   },
                   {
-                    q: '正确写法是「影之刃零」还是「Phantoblade」？',
-                    a: '官方英文名是 Phantom Blade Zero，三个词分开写：Phantom / Blade / Zero。「Phantoblade」是常见的漏字写法——Phantom 中间的 m 掉了，也是本站域名 phantombladezero.live 手打时容易出现的形态。如果你是搜这个词进来的，方向没错：本站的攻略、BOSS 拆解和官方来源核对，全部是关于《影之刃零》。',
+                    q: '这里有 100% 全流程攻略吗？',
+                    a: '目前没有经过核实的 100% 流程攻略。完整指南是已发布资料的导航页，可从那里进入新手、战斗、首领与官方公告；本站不会把未验证的收集或结局条件写成攻略。',
                   },
                 ]
               : [
@@ -106,7 +107,7 @@ export default async function FaqPage({
                   },
                   {
                     q: 'Are these guides tested in the final game?',
-                    a: 'This site currently publishes official-source game information and summaries of historical public previews; it does not claim to have tested final-release guides. Preview articles are dated.',
+                    a: 'We distinguish official notices, dated historical previews, and launch-version boss advice attributed to named publications. The boss strategies are not independently tested by this site; each article names its source and review date.',
                   },
                   {
                     q: 'How do I contact game support?',
@@ -117,12 +118,33 @@ export default async function FaqPage({
                     a: `No. This is an unofficial reference site and is not endorsed or sponsored by S-GAME. See pbz.s-game.com for official information.`,
                   },
                   {
-                    q: 'Is it "Phantom Blade Zero" or "Phantoblade"?',
-                    a: `The official name is Phantom Blade Zero, three separate words: Phantom / Blade / Zero. "Phantoblade" is a common misspelling that drops the m in Phantom — it is also what this site's domain looks like if you type it quickly. If you searched that spelling and landed here, you are in the right place: every guide, boss breakdown, and source note on this site is about Phantom Blade Zero.`,
+                    q: 'Is there a 100% walkthrough here?',
+                    a: 'Not yet. The complete-guide page is a reading map for published, sourced information, including beginner, combat, boss, and official-news pages. We do not present unverified collectibles or ending conditions as a full walkthrough.',
                   },
                 ]
           }
         />
+        <nav
+          aria-label={zh ? '下一步阅读' : 'Next reading'}
+          className="site-body-md text-site-on-surface-variant mt-8 flex flex-wrap gap-x-6 gap-y-2"
+        >
+          <Link
+            href={
+              zh
+                ? '/zh/guides/guide/complete-guide'
+                : '/guides/guide/complete-guide'
+            }
+            className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
+          >
+            {zh ? '浏览完整指南目录' : 'Browse the complete guide map'}
+          </Link>
+          <Link
+            href={zh ? '/zh/support' : '/support'}
+            className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
+          >
+            {zh ? '联系官方客服' : 'Find official support'}
+          </Link>
+        </nav>
       </PageFrame>
     </PageRoot>
   );

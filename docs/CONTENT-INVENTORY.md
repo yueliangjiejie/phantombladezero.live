@@ -16,7 +16,7 @@ This is the editorial source of truth for published guide pages. Search demand a
 | `/guides/combat/weapons-and-shadow-armaments` | Combat | weapons and Shadow Armaments / 武器与影之兵器 | Informational | 2024 official gameplay preview | 2026-10-30 | 2026-11-01 | 1 | Historical preview |
 | `/guides/bosses/gold-masked-one` | Boss | Gold-Masked One guide / 金面人攻略 | Problem-solving | Dated launch coverage | 2026-10-30 | 2026-10-30 | 1 | Published; verify after patches |
 | `/guides/bosses/hua-deathly-betrothed` | Boss | Hua boss guide / 华·生死新娘攻略 | Problem-solving | Dated launch coverage | 2026-10-30 | 2026-10-30 | 1 | Published; verify after patches |
-| `/guides/bosses/three-faced-puppet` | Boss | Three-Faced Puppet guide / 三面傀儡攻略 | Problem-solving | Dated launch coverage | 2026-10-30 | 2026-10-30 | 1 | Published; verify after patches |
+| `/guides/bosses/three-faced-puppet` | Boss | Three-Faced Puppet guide / 三面傀儡攻略 | Problem-solving | Dated launch coverage | 2026-10-30 | 2026-11-01 | 3 | Published; verify after patches |
 | `/guides/bosses/seven-star-sword-formation` | Boss | Seven-Star Sword Formation / 七星剑阵 | Informational | 2025 official gameplay preview | 2026-10-30 | 2026-11-01 | 1 | Historical preview |
 | `/guides/news/day-one-patch` | News | day-one patch and NVIDIA advisory / 首日补丁与驱动提醒 | Informational, time-sensitive | S-GAME October 28 Steam announcement | 2026-10-31 | 2026-10-31 | 3 | Dated notice; refresh when new driver or patch guidance appears |
 | `/guides/news/preload-and-launch` | News | preload space and time zones / 预载容量与解锁时间 | Informational, archival | S-GAME October 26 Steam announcement | 2026-10-31 | 2026-10-31 | 3 | Historical notice |

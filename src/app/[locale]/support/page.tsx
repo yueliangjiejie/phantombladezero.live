@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { FaqStatic } from '@/components/site/FaqStatic';
 import {
   buildPageMetadata,
@@ -24,25 +25,26 @@ export async function generateMetadata({
   const { locale } = await params;
   const zh = locale === 'zh';
   return buildPageMetadata({
-    titleTopic: zh ? '官方客服' : 'Official support',
+    titleAbsolute: zh
+      ? '《影之刃零》客服入口与故障排查'
+      : 'Phantom Blade Zero support: official help and troubleshooting',
     description: zh
-      ? '《影之刃零》非官方资料站：崩溃、存档、退款与豪华版权益的常见问题自助排查，附 S-GAME 官方客服入口。'
-      : 'Troubleshoot Phantom Blade Zero crashes, saves, refunds and Deluxe rewards — then reach S-GAME official support if you still need help.',
+      ? '《影之刃零》崩溃、存档、退款与豪华版问题的排查入口，附 S-GAME 官方客服表单。本站为独立玩家资料站。'
+      : 'Find the official S-GAME support form and practical help for Phantom Blade Zero crashes, saves, refunds, and Deluxe content.',
     path: '/support',
     locale,
   });
 }
 
 // 顺序即渲染顺序，序号由 FaqStatic 补零生成 01…05。
-// 文案定稿见 方案-supportFAQ-内容.md §2 / §3，不要在此"顺手优化"措辞。
 const faqItemsZh = [
   {
-    q: '一启动就崩、黑屏或卡加载？',
-    a: '先按顺序排查，别急着重装：先在平台客户端校验游戏文件完整性，再更新显卡驱动与系统，然后确认机器达到官方配置，最后关掉覆盖层和超频再试。PS5 先把系统更新装完。仍然崩，就用下面的表单提交，附上显卡型号和崩溃发生的时间。',
+    q: '首次启动卡加载、黑屏或崩溃？',
+    a: '首次启动可能正在编译着色器，先等待完成。之后确认首日更新已安装、游戏位于 SSD、机器达到最低配置，再在平台客户端校验文件并关闭可能冲突的第三方工具。显卡驱动请核对官方当前建议；NVIDIA 不宜一概升级到最新版。仍有问题时记录复现步骤、系统和驱动版本，提交官方客服。',
   },
   {
-    q: '存档丢了还能找回吗？',
-    a: '本站看不到你的存档，能不能找回取决于购买平台的云同步记录。先在平台里确认云存档开了、也同步完成（Steam 属性页、PS5 存档数据设置、Epic 设置都能看到）。如果提示冲突，先备份本地文件再选；从没同步过、本地也没备份，通常就找不回。',
+    q: '存档损坏或丢失，还能恢复吗？',
+    a: '先停止覆盖原存档，并备份现有文件。检查平台云存档和本地备份；S-GAME 官方客服页还列出了 Steam 损坏存档的本地备份恢复步骤。请按适用平台的官方说明操作，本站无法查看或恢复你的存档，也不能保证一定能找回。',
   },
   {
     q: '想退款，该找哪里？',
@@ -50,7 +52,7 @@ const faqItemsZh = [
   },
   {
     q: '豪华版奖励没到账？',
-    a: '先分清是预购赠品，还是豪华版内容。预购赠品官方说明也能通过游戏进程获得，没看到多半是还没推进到那一步；豪华版的服装、游戏内设定集和音乐集只随豪华版或 Steam 升级包发放，标准版本来就没有。都有购买记录却仍没有，带订单号提交官方表单。',
+    a: '先核对购买平台、所持版本与已安装的升级包。S-GAME 说明预购饰品和外观也可通过游戏进程获得；豪华版专属外观、游戏内设定集与音乐集则应对照豪华版或 Steam 升级包的购买记录。仍有缺失时，附订单信息向官方客服反馈。',
   },
   {
     q: '都试过还是不行，本站能做什么？',
@@ -62,11 +64,11 @@ const faqItemsZh = [
 const faqItemsEn = [
   {
     q: 'Crash, black screen, or stuck on loading?',
-    a: 'Work through these before reinstalling: verify the game files in your launcher, then update your GPU driver and OS, check the official PC requirements, and finally turn off overlays and any overclock. On PS5, install the pending system update first. Still crashing? Use the form below with your GPU model and when it happened.',
+    a: 'On first launch, allow shader compilation to finish. Then confirm the day-one update is installed, the game is on an SSD, and your PC meets the minimum requirements. Verify files in your launcher and disable potentially conflicting third-party tools. Check S-GAME’s current driver advice rather than assuming the newest NVIDIA version is best. If it still fails, report reproduction steps, system details, and driver version to official support.',
   },
   {
     q: 'Lost save file — can it be recovered?',
-    a: "This site cannot see your saves — whether they come back depends on your platform's cloud sync. Check cloud saves are on and have finished syncing (Steam properties, PS5 saved data settings, Epic settings). If you get a conflict prompt, back up local files first — never synced plus no local backup usually means gone.",
+    a: 'Stop before overwriting the current files and make a backup. Check both cloud saves and local backups; S-GAME’s support page describes a Steam-specific local recovery procedure for a corrupted save. Follow the official instructions for your platform. This site cannot inspect or recover your files, and recovery is not guaranteed.',
   },
   {
     q: 'I want a refund. Who do I ask?',
@@ -74,7 +76,7 @@ const faqItemsEn = [
   },
   {
     q: 'Deluxe edition rewards never arrived?',
-    a: 'First work out which kind is missing. Official notes say the preorder accessory and outfit can also be earned through game progression, so most are just not unlocked yet. The Deluxe outfits, in-game artbook, and in-game soundtrack come only with Deluxe or the Steam upgrade pack. If your record has them and the game does not, send the order number.',
+    a: 'Check your store, owned edition, and installed upgrade first. S-GAME says the preorder accessory and outfit can also be earned through progression. Compare Deluxe-only outfits, the in-game artbook, and soundtrack with your Deluxe or Steam upgrade purchase record. If purchased content is still missing, send the order details to official support.',
   },
   {
     q: 'Still stuck — what can this site do?',
@@ -91,6 +93,7 @@ export default async function SupportPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const zh = locale === 'zh';
+  const officialSupportUrl = `https://pbz.s-game.com/support/${zh ? 'zh-CN' : 'en-US'}/`;
 
   return (
     <PageRoot>
@@ -104,7 +107,11 @@ export default async function SupportPage({
       >
         <SectionTitle
           as="h1"
-          eyebrow={zh ? '官方帮助' : 'Official help'}
+          eyebrow={
+            zh
+              ? '独立资料站 · 官方客服指路'
+              : 'Independent guide · official support link'
+          }
           title={
             zh ? '联系《影之刃零》客服' : `${gameConfig.gameFullName} support`
           }
@@ -116,10 +123,14 @@ export default async function SupportPage({
         </p>
         <p className="site-body-md mt-6">
           <a
-            href="#official-form"
-            className="text-site-primary -my-1 inline-block py-1 underline underline-offset-4"
+            href={officialSupportUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-site-primary inline-flex min-h-11 items-center py-2 underline underline-offset-4"
           >
-            {zh ? '直接跳到官方表单 ↓' : 'Skip straight to the official form ↓'}
+            {zh
+              ? '打开 S-GAME 官方客服表单 ↗'
+              : 'Open the S-GAME support form ↗'}
           </a>
         </p>
         <section aria-labelledby="support-faq-heading">
@@ -136,6 +147,52 @@ export default async function SupportPage({
           </p>
           <FaqStatic items={zh ? faqItemsZh : faqItemsEn} />
         </section>
+        <section aria-labelledby="related-support-heading">
+          <h2
+            id="related-support-heading"
+            className="site-headline-md text-site-on-surface mt-12"
+          >
+            {zh ? '按问题继续阅读' : 'Continue with the relevant guide'}
+          </h2>
+          <ul className="site-body-md text-site-on-surface-variant mt-4 list-disc space-y-2 pl-6">
+            <li>
+              <Link
+                href={zh ? '/zh/system-requirements' : '/system-requirements'}
+                className="text-site-primary underline underline-offset-4"
+              >
+                {zh ? '核对 PC 配置需求' : 'Check PC system requirements'}
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={
+                  zh
+                    ? '/zh/guides/news/day-one-patch'
+                    : '/guides/news/day-one-patch'
+                }
+                className="text-site-primary underline underline-offset-4"
+              >
+                {zh
+                  ? '查看首日补丁与 NVIDIA 驱动提醒'
+                  : 'Read the day-one patch and NVIDIA driver notice'}
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={
+                  zh
+                    ? '/zh/guides/guide/deluxe-edition-upgrade'
+                    : '/guides/guide/deluxe-edition-upgrade'
+                }
+                className="text-site-primary underline underline-offset-4"
+              >
+                {zh
+                  ? '核对 Steam 豪华版升级包'
+                  : 'Check the Steam Deluxe upgrade contents'}
+              </Link>
+            </li>
+          </ul>
+        </section>
         <h2 className="site-headline-md text-site-on-surface mt-12">
           {zh ? '仍然需要人工支持？' : 'Still need a human?'}
         </h2>
@@ -146,7 +203,7 @@ export default async function SupportPage({
         </p>
         <a
           id="official-form"
-          href="https://pbz.s-game.com/support/zh-CN/"
+          href={officialSupportUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="bg-site-primary text-site-on-primary mt-8 inline-flex px-5 py-3 font-semibold"
@@ -178,7 +235,7 @@ export default async function SupportPage({
             ? '个人信息如何处理，请阅读'
             : 'For information about personal data processing, see the'}{' '}
           <a
-            href="https://pbz.s-game.com/support/zh-CN/"
+            href={officialSupportUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-site-primary -my-1 inline-block py-1 underline underline-offset-4"
@@ -187,7 +244,7 @@ export default async function SupportPage({
               ? '官方客服页面及隐私说明'
               : 'official support page and privacy notice'}
           </a>
-          。
+          {zh ? '。' : '.'}
         </p>
       </PageFrame>
     </PageRoot>
