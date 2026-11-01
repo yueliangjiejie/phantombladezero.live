@@ -280,6 +280,74 @@ export default async function SupportPage({
           </a>
           {zh ? '。' : '.'}
         </p>
+        <h2 className="site-headline-md text-site-on-surface mt-12">
+          {zh ? '官方渠道' : 'Official channels'}
+        </h2>
+        <p className="site-body-md text-site-on-surface-variant mt-3">
+          {zh
+            ? '客服表单处理账号与游戏问题。公告、版本、购买这些事，下面几个官方渠道更直接。'
+            : 'The support form handles account and game issues. For announcements, versions and purchases, these official channels are more direct.'}
+        </p>
+        <ul className="mt-5 list-disc space-y-3 pl-6">
+          {(zh
+            ? [
+                {
+                  label: '官方网站（中文）',
+                  href: 'https://pbz.s-game.cn/zh-CN/',
+                  desc: '官方公告与商店入口',
+                },
+                {
+                  label: '官方网站（英文）',
+                  href: 'https://pbz.s-game.com/',
+                  desc: '英文公告与商店入口',
+                },
+                {
+                  label: 'Steam 商店页',
+                  href: 'https://store.steampowered.com/app/4115450/Phantom_Blade_Zero/',
+                  desc: '购买入口与版本更新',
+                },
+                {
+                  label: '官方 X（Twitter）',
+                  href: 'https://x.com/pbzero_official',
+                  desc: '发售与补丁的官方发布',
+                },
+              ]
+            : [
+                {
+                  label: 'Official site (English)',
+                  href: 'https://pbz.s-game.com/',
+                  desc: 'announcements and storefront',
+                },
+                {
+                  label: 'Official site (Chinese)',
+                  href: 'https://pbz.s-game.cn/zh-CN/',
+                  desc: 'Chinese announcements and storefront',
+                },
+                {
+                  label: 'Steam store page',
+                  href: 'https://store.steampowered.com/app/4115450/Phantom_Blade_Zero/',
+                  desc: 'purchase and patch notes',
+                },
+                {
+                  label: 'Official X (Twitter)',
+                  href: 'https://x.com/pbzero_official',
+                  desc: 'release and patch announcements',
+                },
+              ]
+          ).map((c) => (
+            <li key={c.href} className="site-body-md">
+              <a
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-site-on-surface underline underline-offset-4 hover:text-site-primary"
+              >
+                {c.label}
+              </a>
+              <span className="text-site-on-surface-variant"> — {c.desc}</span>
+            </li>
+          ))}
+        </ul>
       </PageFrame>
     </PageRoot>
   );
