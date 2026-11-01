@@ -20,6 +20,10 @@ export type FaqStaticItem = {
    * label 是操作提示、不是答案内容，因此不参与 schema。
    */
   link?: { label: string; href: string };
+  /** 可选：锚点 id，供页内快速跳转定位；不参与 schema。 */
+  id?: string;
+  /** 可选：跳转导航用的短语标签；不参与 schema、不参与正文渲染。 */
+  short?: string;
 };
 
 export function FaqStatic({ items }: { items: FaqStaticItem[] }) {
@@ -42,7 +46,7 @@ export function FaqStatic({ items }: { items: FaqStaticItem[] }) {
       />
       <div className="divide-site-outline-variant mt-6 divide-y">
         {items.map((it, i) => (
-          <div key={i} className="py-5">
+          <div key={i} id={it.id} className="scroll-mt-6 py-5">
             <h3 className="site-headline-sm text-site-on-surface flex items-baseline gap-3">
               <span
                 aria-hidden

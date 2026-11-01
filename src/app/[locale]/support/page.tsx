@@ -40,22 +40,32 @@ export async function generateMetadata({
 // 顺序即渲染顺序，序号由 FaqStatic 补零生成 01…05。
 const faqItemsZh = [
   {
+    id: 'support-faq-1',
+    short: '崩溃 / 黑屏',
     q: '首次启动卡加载、黑屏或崩溃？',
     a: '首次启动可能正在编译着色器，先等待完成。之后确认首日更新已安装、游戏位于 SSD、机器达到最低配置，再在平台客户端校验文件并关闭可能冲突的第三方工具。显卡驱动请核对官方当前建议；NVIDIA 不宜一概升级到最新版。仍有问题时记录复现步骤、系统和驱动版本，提交官方客服。',
   },
   {
+    id: 'support-faq-2',
+    short: '存档丢失',
     q: '存档损坏或丢失，还能恢复吗？',
     a: '先停止覆盖原存档，并备份现有文件。检查平台云存档和本地备份；S-GAME 官方客服页还列出了 Steam 损坏存档的本地备份恢复步骤。请按适用平台的官方说明操作，本站无法查看或恢复你的存档，也不能保证一定能找回。',
   },
   {
+    id: 'support-faq-3',
+    short: '退款',
     q: '想退款，该找哪里？',
     a: '退款由购买平台处理，开发商和本站都不经手。按你买的渠道走：Steam、PlayStation Store、Epic 各有一套退款政策和申请入口，规则与时限以该平台页面为准。本页不代办退款，也查不到订单状态。',
   },
   {
+    id: 'support-faq-4',
+    short: '豪华版奖励',
     q: '豪华版奖励没到账？',
     a: '先核对购买平台、所持版本与已安装的升级包。S-GAME 说明预购饰品和外观也可通过游戏进程获得；豪华版专属外观、游戏内设定集与音乐集则应对照豪华版或 Steam 升级包的购买记录。仍有缺失时，附订单信息向官方客服反馈。',
   },
   {
+    id: 'support-faq-5',
+    short: '还是不行',
     q: '都试过还是不行，本站能做什么？',
     a: '本站是玩家资料站，只能指路，不能处理账号和订单：我们不登录你的账号，看不到订单和存档，也无法代提交或跟进工单。能核实来源的官方信息都标了出处，其余请直接找官方。',
     link: { label: '跳到官方表单 ↓', href: '#official-form' },
@@ -64,22 +74,32 @@ const faqItemsZh = [
 
 const faqItemsEn = [
   {
+    id: 'support-faq-1',
+    short: 'Crash / black screen',
     q: 'Crash, black screen, or stuck on loading?',
     a: 'On first launch, allow shader compilation to finish. Then confirm the day-one update is installed, the game is on an SSD, and your PC meets the minimum requirements. Verify files in your launcher and disable potentially conflicting third-party tools. Check S-GAME’s current driver advice rather than assuming the newest NVIDIA version is best. If it still fails, report reproduction steps, system details, and driver version to official support.',
   },
   {
+    id: 'support-faq-2',
+    short: 'Lost save',
     q: 'Lost save file — can it be recovered?',
     a: 'Stop before overwriting the current files and make a backup. Check both cloud saves and local backups; S-GAME’s support page describes a Steam-specific local recovery procedure for a corrupted save. Follow the official instructions for your platform. This site cannot inspect or recover your files, and recovery is not guaranteed.',
   },
   {
+    id: 'support-faq-3',
+    short: 'Refund',
     q: 'I want a refund. Who do I ask?',
     a: 'Refunds go through the store you bought from — not the developer, and not this site. Steam, PlayStation Store, and Epic each have their own refund policy and request flow, and that page is the authority. This site cannot request a refund or look up an order.',
   },
   {
+    id: 'support-faq-4',
+    short: 'Deluxe rewards',
     q: 'Deluxe edition rewards never arrived?',
     a: 'Check your store, owned edition, and installed upgrade first. S-GAME says the preorder accessory and outfit can also be earned through progression. Compare Deluxe-only outfits, the in-game artbook, and soundtrack with your Deluxe or Steam upgrade purchase record. If purchased content is still missing, send the order details to official support.',
   },
   {
+    id: 'support-faq-5',
+    short: 'Still stuck',
     q: 'Still stuck — what can this site do?',
     a: 'This is a fan reference site: it can point you to the right place, but it cannot touch accounts or orders. We do not sign in as you, cannot see your order or saves, and cannot submit or follow up on a ticket for you. Anything official we could source is cited; for everything else use the official form.',
     link: { label: 'Jump to the official form ↓', href: '#official-form' },
@@ -179,6 +199,20 @@ export default async function SupportPage({
               ? '下面是五类最常见的问题。按顺序排查一遍再提交，能少走一轮往返。'
               : 'Five of the most common cases. Work through them before you file a ticket — it usually saves a round trip.'}
           </p>
+          <nav
+            aria-label={zh ? '快速定位问题' : 'Jump to a question'}
+            className="mt-5 flex flex-wrap gap-2"
+          >
+            {(zh ? faqItemsZh : faqItemsEn).map((it) => (
+              <a
+                key={it.id}
+                href={`#${it.id}`}
+                className="site-chip inline-flex min-h-9 items-center border border-site-outline-variant px-3 text-site-on-surface-variant no-underline transition-colors hover:border-site-primary hover:text-site-primary"
+              >
+                {it.short}
+              </a>
+            ))}
+          </nav>
           <FaqStatic items={zh ? faqItemsZh : faqItemsEn} />
         </section>
         <section aria-labelledby="related-support-heading">
