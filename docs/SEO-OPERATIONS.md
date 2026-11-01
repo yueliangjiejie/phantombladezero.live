@@ -29,6 +29,8 @@
 
 ## 本次发布与核对
 
+- 2026-11-01：德语、西语、巴西葡语、俄语各新增一篇《完整指南》阅读地图；每种语言现有 6/16 篇已发布文章。未译攻略的链接均指向实际存在的英文页并标注语言。格式、类型、Lint、站点校验及完整 OpenNext 构建通过；新文章与四语入口在真实 Chrome 的 320px、390px 下共 16 次检查，均无横向溢出或文本裁切，并目视检查了德语文章及入口截图。
+- GitHub `main` 提交 `d2e5106` 已部署为 Worker 版本 `929f1236-5397-4e6d-8291-28f1f720d06d`，`COMMUNITY_DB` 绑定仍在。正式域名四篇新文章均为 200，语言标签、自指 canonical、7 组互惠 `hreflang`、四语入口内链与 sitemap 对应；sitemap 共 72 个 URL。Legends/API、favicon 和搜索引擎验证文件正常。四个新 URL 向 Yandex 与 IndexNow 参与方端点提交后均获 HTTP 200 接收响应，收录状态仍待平台处理。
 - 2026-11-01：四语新手入门页各一篇上线，连同既有四语新闻专题共 24 个四语 URL。合并 GitHub 新增的支持页与验证文件后，完整 OpenNext 构建、格式、类型和站点校验通过（815 项、0 错误）。新手入门页及中英支持页在真实 Chrome 320px、390px 下共 12 次检查，横向溢出与文本裁切均为 0，并目视检查了俄语指南和中文支持页截图。
 - GitHub `main` 提交 `e52e822` 已部署为 Cloudflare Worker 版本 `09612ec7-1514-40b5-bbdb-b46a5669ee25`；部署绑定仍含 `COMMUNITY_DB`。正式域名的 24 个四语 URL 均返回 200，`<html lang>`、自指 canonical、7 组互惠 `hreflang` 与 sitemap 对应；sitemap 共 68 个 URL。Legends API 和页面、favicon、Yandex 验证文件、IndexNow 密钥文件均正常，未开放的德语完整指南返回 404。
 - 使用站点现有密钥向 `yandex.com/indexnow` 和 `api.indexnow.org/indexnow` 分别通知上述 24 个 URL，两端均返回 HTTP 200。账户界面复核仍显示 Bing sitemap 为 **Processing**、发现 URL 为 0，Yandex Sitemap files 为 **read-only mode** 且 Add 禁用。IndexNow 的 200 仅表示接收通知，抓取和收录状态仍需后续核对。
