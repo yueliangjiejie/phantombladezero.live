@@ -20,13 +20,10 @@
 #      block used to cover, minus the Chinese search engines.
 #
 # Why static and not app/robots.ts: Next's MetadataRoute.Robots cannot emit
-# comments or the Content-Signal line, and those comments are the only thing
+# comments, and those comments are the only thing
 # stopping the next person from re-enabling the Cloudflare block. The origin is
 # hard-coded on purpose - a preview deployment must not rewrite production's
 # canonical host.
-
-# Content-use policy: indexing yes, model training no.
-Content-Signal: search=yes, ai-train=no, use=reference
 
 User-agent: *
 Allow: /
