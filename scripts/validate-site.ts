@@ -523,6 +523,51 @@ for (const locale of NEWS_LOCALES) {
     }
   }
 }
+for (const locale of NEWS_LOCALES) {
+  for (const slug of ['game-overview', 'deluxe-edition-upgrade'] as const) {
+    const relative = `content/localized-guides/${locale}/${slug}.mdx`;
+    const file = path.join(root, relative);
+    check(
+      fs.existsSync(file),
+      `published guide translation missing: ${relative}`
+    );
+    if (!fs.existsSync(file)) continue;
+    const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+    for (const key of ['title', 'description', 'badge']) {
+      check(
+        typeof data[key] === 'string' && data[key].trim().length > 0,
+        `published guide translation missing ${key}: ${relative}`
+      );
+    }
+    const officialLocale = (
+      {
+        de: 'de-DE',
+        es: 'es-ES',
+        pt: 'pt-BR',
+        ru: 'ru-RU',
+      } as const
+    )[locale];
+    check(
+      data.date === '2026-11-01' &&
+        data.lastModified === '2026-11-01' &&
+        content.trim().length > 1200 &&
+        content.includes(`https://pbz.s-game.com/${officialLocale}/`) &&
+        content.includes(`/${locale}/guides/guide/complete-guide`) &&
+        (slug !== 'deluxe-edition-upgrade' ||
+          content.includes('https://store.steampowered.com/app/5041150/')),
+      `published guide translation lacks date, source or local path: ${relative}`
+    );
+    for (const match of content.matchAll(/\[[^\]]+\]\((\/[^)\s]+)\)/g)) {
+      const href = match[1];
+      check(
+        Object.values(LOCALIZED_GUIDE_PATHS).some(
+          (guidePath) => href === `/${locale}${guidePath}`
+        ),
+        `published guide translation links to unavailable page: ${relative} → ${href}`
+      );
+    }
+  }
+}
 for (const [locale, inbound] of guideInboundLinks) {
   for (const [route, count] of inbound) {
     check(

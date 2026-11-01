@@ -13,6 +13,8 @@ export const COMPLETE_GUIDE_PATH = '/guides/guide/complete-guide';
 export const LOCALIZED_GUIDE_PATHS = {
   'getting-started': START_GUIDE_PATH,
   'complete-guide': COMPLETE_GUIDE_PATH,
+  'game-overview': '/guides/guide/game-overview',
+  'deluxe-edition-upgrade': '/guides/guide/deluxe-edition-upgrade',
   'weapons-and-shadow-armaments': '/guides/combat/weapons-and-shadow-armaments',
   'seven-star-sword-formation': '/guides/bosses/seven-star-sword-formation',
 } as const;
