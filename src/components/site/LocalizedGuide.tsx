@@ -10,17 +10,17 @@ import remarkGfm from 'remark-gfm';
 import { gameConfig } from '@/config/game';
 import {
   COMPLETE_GUIDE_PATH,
+  LOCALIZED_GUIDE_PATHS,
   NEWS_COPY,
   NEWS_LOCALES,
   START_GUIDE_PATH,
+  type LocalizedGuideSlug,
   type NewsLocale,
 } from '@/config/news-locales';
 import { hreflangAlternates } from '@/shared/lib/seo';
 
 const PUBLISHED = '2026-11-01';
-type GuideSlug = 'getting-started' | 'complete-guide';
-
-function guide(locale: NewsLocale, slug: GuideSlug) {
+function guide(locale: NewsLocale, slug: LocalizedGuideSlug) {
   const file = path.join(
     process.cwd(),
     'content/localized-guides',
@@ -30,17 +30,17 @@ function guide(locale: NewsLocale, slug: GuideSlug) {
   return matter(fs.readFileSync(file, 'utf8'));
 }
 
-function guidePath(slug: GuideSlug) {
-  return slug === 'complete-guide' ? COMPLETE_GUIDE_PATH : START_GUIDE_PATH;
+function guidePath(slug: LocalizedGuideSlug) {
+  return LOCALIZED_GUIDE_PATHS[slug];
 }
 
-function url(locale: NewsLocale, slug: GuideSlug) {
+function url(locale: NewsLocale, slug: LocalizedGuideSlug) {
   return `${gameConfig.origin}/${locale}${guidePath(slug)}`;
 }
 
 export function localizedGuideMetadata(
   locale: NewsLocale,
-  slug: GuideSlug = 'getting-started'
+  slug: LocalizedGuideSlug = 'getting-started'
 ): Metadata {
   const { data } = guide(locale, slug);
   return {
@@ -64,7 +64,7 @@ export async function LocalizedGuide({
   slug,
 }: {
   locale: NewsLocale;
-  slug: GuideSlug;
+  slug: LocalizedGuideSlug;
 }) {
   const copy = NEWS_COPY[locale];
   const { data, content } = guide(locale, slug);

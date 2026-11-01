@@ -11,6 +11,7 @@ import { defaultLocale, locales } from '@/config/locale';
 import {
   COMPLETE_GUIDE_PATH,
   isPublishedInternationalPath,
+  LOCALIZED_GUIDE_PATHS,
   NEWS_COPY,
   NEWS_LOCALES,
   NEWS_SLUGS,
@@ -161,8 +162,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const internationalPaths = [
     '/guides/news',
     ...NEWS_SLUGS.map((slug) => `/guides/news/${slug}`),
-    START_GUIDE_PATH,
-    COMPLETE_GUIDE_PATH,
+    ...Object.values(LOCALIZED_GUIDE_PATHS),
   ];
   const localizedPages = internationalPaths.flatMap((pagePath) =>
     NEWS_LOCALES.map((locale) => ({

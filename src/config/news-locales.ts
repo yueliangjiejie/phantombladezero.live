@@ -10,6 +10,29 @@ export const NEWS_SLUGS = [
 
 export const START_GUIDE_PATH = '/guides/guide/getting-started';
 export const COMPLETE_GUIDE_PATH = '/guides/guide/complete-guide';
+export const LOCALIZED_GUIDE_PATHS = {
+  'getting-started': START_GUIDE_PATH,
+  'complete-guide': COMPLETE_GUIDE_PATH,
+  'weapons-and-shadow-armaments': '/guides/combat/weapons-and-shadow-armaments',
+  'seven-star-sword-formation': '/guides/bosses/seven-star-sword-formation',
+} as const;
+export type LocalizedGuideSlug = keyof typeof LOCALIZED_GUIDE_PATHS;
+
+export function localizedGuideStaticParams() {
+  return Object.entries(LOCALIZED_GUIDE_PATHS)
+    .filter(([slug]) => slug !== 'getting-started' && slug !== 'complete-guide')
+    .map(([slug, guidePath]) => ({ category: guidePath.split('/')[2], slug }));
+}
+
+export function localizedGuideSlug(
+  category: string,
+  slug: string
+): LocalizedGuideSlug | undefined {
+  const path = LOCALIZED_GUIDE_PATHS[slug as LocalizedGuideSlug];
+  return path === `/guides/${category}/${slug}`
+    ? (slug as LocalizedGuideSlug)
+    : undefined;
+}
 
 export function isPublishedNewsPath(path: string): boolean {
   return (
@@ -21,8 +44,7 @@ export function isPublishedNewsPath(path: string): boolean {
 export function isPublishedInternationalPath(path: string): boolean {
   return (
     isPublishedNewsPath(path) ||
-    path === START_GUIDE_PATH ||
-    path === COMPLETE_GUIDE_PATH
+    Object.values(LOCALIZED_GUIDE_PATHS).some((guidePath) => guidePath === path)
   );
 }
 

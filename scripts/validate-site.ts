@@ -21,6 +21,7 @@ import {
   stripLocaleSuffix,
 } from '../src/config/locale/wiring';
 import {
+  LOCALIZED_GUIDE_PATHS,
   NEWS_LOCALES,
   NEWS_SLUGS,
   START_GUIDE_PATH,
@@ -460,7 +461,9 @@ for (const locale of NEWS_LOCALES) {
     check(
       href === `/${locale}` ||
         (localPath &&
-          (href === `/${locale}/guides/guide/getting-started` ||
+          (Object.values(LOCALIZED_GUIDE_PATHS).some(
+            (guidePath) => href === `/${locale}${guidePath}`
+          ) ||
             NEWS_SLUGS.some(
               (slug) => href === `/${locale}/guides/news/${slug}`
             ))) ||
@@ -468,6 +471,56 @@ for (const locale of NEWS_LOCALES) {
           /Englisch|inglés|inglês|английском/.test(label)),
       `published pillar translation links to unavailable or unlabelled English page: ${relative} → ${href}`
     );
+  }
+}
+for (const locale of NEWS_LOCALES) {
+  for (const [slug, officialSlug] of [
+    ['weapons-and-shadow-armaments', 'first-gameplay-trailer'],
+    ['seven-star-sword-formation', 'year-of-the-snake-trailer'],
+  ] as const) {
+    const relative = `content/localized-guides/${locale}/${slug}.mdx`;
+    const file = path.join(root, relative);
+    check(
+      fs.existsSync(file),
+      `published guide translation missing: ${relative}`
+    );
+    if (!fs.existsSync(file)) continue;
+    const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+    for (const key of ['title', 'description', 'badge']) {
+      check(
+        typeof data[key] === 'string' && data[key].trim().length > 0,
+        `published guide translation missing ${key}: ${relative}`
+      );
+    }
+    check(
+      data.date === '2026-11-01' && data.lastModified === '2026-11-01',
+      `published guide translation has wrong publication date: ${relative}`
+    );
+    const officialLocale = (
+      {
+        de: 'de-DE',
+        es: 'es-ES',
+        pt: 'pt-BR',
+        ru: 'ru-RU',
+      } as const
+    )[locale];
+    check(
+      content.trim().length > 1000 &&
+        content.includes(
+          `https://pbz.s-game.com/${officialLocale}/news/${officialSlug}/`
+        ) &&
+        content.includes(`/${locale}/guides/guide/complete-guide`),
+      `published guide translation lacks substantial source or local link: ${relative}`
+    );
+    for (const match of content.matchAll(/\[[^\]]+\]\((\/[^)\s]+)\)/g)) {
+      const href = match[1];
+      check(
+        Object.values(LOCALIZED_GUIDE_PATHS).some(
+          (guidePath) => href === `/${locale}${guidePath}`
+        ),
+        `published guide translation links to unavailable page: ${relative} → ${href}`
+      );
+    }
   }
 }
 for (const [locale, inbound] of guideInboundLinks) {
