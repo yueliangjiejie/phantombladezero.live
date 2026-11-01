@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const host = 'phantombladezero.live';
 const origin = `https://${host}`;
-const key = '2bad1fb38bfaec2abdf67b8cb16e1f3d';
+const key = '4b8caab463e52ea4840b3d67365e365d';
 const routes = process.argv.slice(2);
 
 if (
