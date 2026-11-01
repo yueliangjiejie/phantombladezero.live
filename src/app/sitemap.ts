@@ -89,6 +89,47 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: languageAlternates('/guides'),
     },
+    // Static pages that live outside content/guides and therefore were never
+    // discovered by getAllGuides(). They are index,follow in their own
+    // metadata, so leaving them out of the sitemap made Google rely on crawl
+    // discovery alone — a silent coverage gap for high-intent terms like
+    // "system requirements" and the FAQ/support pages. Keep this list in sync
+    // with src/app/[locale]/<slug>/page.tsx files that are index,follow.
+    {
+      url: `${SITE}/faq`,
+      lastModified: '2026-10-31',
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      alternates: languageAlternates('/faq'),
+    },
+    {
+      url: `${SITE}/system-requirements`,
+      lastModified: '2026-10-30',
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      alternates: languageAlternates('/system-requirements'),
+    },
+    {
+      url: `${SITE}/support`,
+      lastModified: '2026-11-01',
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      alternates: languageAlternates('/support'),
+    },
+    {
+      url: `${SITE}/about`,
+      lastModified: '2026-10-30',
+      changeFrequency: 'monthly',
+      priority: 0.5,
+      alternates: languageAlternates('/about'),
+    },
+    {
+      url: `${SITE}/contact`,
+      lastModified: '2026-10-30',
+      changeFrequency: 'monthly',
+      priority: 0.4,
+      alternates: languageAlternates('/contact'),
+    },
   ];
 
   const categoryPages: MetadataRoute.Sitemap = categories.map((c) => ({
