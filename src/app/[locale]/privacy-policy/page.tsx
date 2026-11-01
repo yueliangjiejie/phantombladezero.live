@@ -67,7 +67,7 @@ export default async function PrivacyPolicyPage({
           title: '信息收集',
           paragraphs: [
             '访问本站时，托管服务商 Cloudflare 可能为安全和防滥用目的处理常规请求日志，例如 IP 地址、浏览器标识和请求时间。',
-            '本站配置了 Plausible 统计，用于查看汇总访问数据。只有在相应站点设置启用时，Google Analytics 或 Microsoft Clarity 才会加载。',
+            '本站配置了 Plausible 统计，用于查看汇总访问数据。只有在相应站点设置启用时，Google Analytics 或 Microsoft Clarity 才会加载。此外，本站运行自有、无 Cookie 的流量采集器（MoonAI），仅记录汇总的页面路径、来源域名、设备类型与停留时长；它在会话存储中保存一个随机会话标识（非 Cookie），不收集个人信息。',
             '如果你向“传奇”提交留言或成绩，本站会保存昵称、留言、自报成绩及可选截图；成绩投稿必须附截图。为防刷榜，本站保存经密钥散列的 IP 标识和提交时间，不公开原始 IP。审核通过的投稿会公开展示；如需删除，请联系本站。',
           ],
         },
@@ -111,7 +111,7 @@ export default async function PrivacyPolicyPage({
           title: 'Information Collected',
           paragraphs: [
             'Cloudflare, our hosting provider, may process standard request logs such as IP address, browser identifier, and request time for security and abuse prevention.',
-            'Plausible is configured for aggregated visit statistics. Google Analytics or Microsoft Clarity load only if their corresponding site settings are enabled.',
+            'Plausible is configured for aggregated visit statistics. Google Analytics or Microsoft Clarity load only if their corresponding site settings are enabled. We also run a first-party, cookieless traffic collector (MoonAI) that records only aggregated page path, referrer domain, device type, and engagement time; it stores a random session identifier in sessionStorage (not a cookie) and collects no personal information.',
             'If you submit to Legends, we store your name, message, self-reported score, and optional screenshot; a score requires a screenshot. For abuse prevention we store a keyed hash of your IP address and submission time, not the public IP itself. Approved posts are displayed publicly. Contact us to request removal.',
           ],
         },
