@@ -13,6 +13,7 @@ import remarkGfm from 'remark-gfm';
 
 import { gameConfig } from '@/config/game';
 import {
+  COMPLETE_GUIDE_PATH,
   NEWS_COPY,
   NEWS_LOCALES,
   NEWS_SLUGS,
@@ -178,6 +179,12 @@ export function NewsHub({ locale }: { locale: NewsLocale }) {
         className="mt-7 inline-flex min-h-11 items-center border border-[#9b824c]/40 bg-[#171b1b]/80 px-4 py-2 font-semibold text-[#e3c174] underline underline-offset-4"
       >
         {copy.startGuide} →
+      </Link>
+      <Link
+        href={`/${locale}${COMPLETE_GUIDE_PATH}`}
+        className="mt-7 ml-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#e3c174] underline underline-offset-4"
+      >
+        {copy.completeGuide} →
       </Link>
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
         {items.map(({ slug, data }) => (

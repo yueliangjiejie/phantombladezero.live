@@ -9,6 +9,7 @@ import { gameConfig } from '@/config/game';
 import { getAllGuides, getGuideCategories } from '@/config/guides-content';
 import { defaultLocale, locales } from '@/config/locale';
 import {
+  COMPLETE_GUIDE_PATH,
   isPublishedInternationalPath,
   NEWS_COPY,
   NEWS_LOCALES,
@@ -161,6 +162,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/guides/news',
     ...NEWS_SLUGS.map((slug) => `/guides/news/${slug}`),
     START_GUIDE_PATH,
+    COMPLETE_GUIDE_PATH,
   ];
   const localizedPages = internationalPaths.flatMap((pagePath) =>
     NEWS_LOCALES.map((locale) => ({
@@ -168,7 +170,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: '2026-11-01',
       changeFrequency: 'monthly' as const,
       priority:
-        pagePath === '/guides/news' || pagePath === START_GUIDE_PATH
+        pagePath === '/guides/news' ||
+        pagePath === START_GUIDE_PATH ||
+        pagePath === COMPLETE_GUIDE_PATH
           ? 0.7
           : 0.6,
       alternates: languageAlternates(pagePath),

@@ -9,6 +9,7 @@ export const NEWS_SLUGS = [
 ] as const;
 
 export const START_GUIDE_PATH = '/guides/guide/getting-started';
+export const COMPLETE_GUIDE_PATH = '/guides/guide/complete-guide';
 
 export function isPublishedNewsPath(path: string): boolean {
   return (
@@ -18,7 +19,11 @@ export function isPublishedNewsPath(path: string): boolean {
 }
 
 export function isPublishedInternationalPath(path: string): boolean {
-  return isPublishedNewsPath(path) || path === START_GUIDE_PATH;
+  return (
+    isPublishedNewsPath(path) ||
+    path === START_GUIDE_PATH ||
+    path === COMPLETE_GUIDE_PATH
+  );
 }
 
 export function newsLocalePath(locale: NewsLocale, path: string): string {
@@ -41,6 +46,7 @@ export const NEWS_COPY: Record<
     languages: string;
     disclaimer: string;
     startGuide: string;
+    completeGuide: string;
   }
 > = {
   de: {
@@ -58,6 +64,7 @@ export const NEWS_COPY: Record<
     languages: 'Sprachen',
     disclaimer: 'Unabhängiges Fanarchiv. Keine Verbindung zu S-GAME.',
     startGuide: 'Einstieg: Kauf, Installation und erste Schritte',
+    completeGuide: 'Vollständiger Guide: alle geprüften Themen',
   },
   es: {
     language: 'Español',
@@ -75,6 +82,7 @@ export const NEWS_COPY: Record<
     disclaimer:
       'Archivo independiente de aficionados. Sin relación con S-GAME.',
     startGuide: 'Primeros pasos: compra e instalación',
+    completeGuide: 'Guía completa: todos los temas comprobados',
   },
   pt: {
     language: 'Português (Brasil)',
@@ -91,6 +99,7 @@ export const NEWS_COPY: Record<
     languages: 'Idiomas',
     disclaimer: 'Arquivo independente de fãs. Sem vínculo com a S-GAME.',
     startGuide: 'Primeiros passos: compra e instalação',
+    completeGuide: 'Guia completo: todos os temas verificados',
   },
   ru: {
     language: 'Русский',
@@ -107,5 +116,6 @@ export const NEWS_COPY: Record<
     languages: 'Языки',
     disclaimer: 'Независимый фанатский архив. Не связан с S-GAME.',
     startGuide: 'Первые шаги: покупка и установка',
+    completeGuide: 'Полное руководство по проверенным темам',
   },
 };

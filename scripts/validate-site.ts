@@ -430,6 +430,46 @@ for (const locale of NEWS_LOCALES) {
     );
   }
 }
+for (const locale of NEWS_LOCALES) {
+  const relative = `content/localized-guides/${locale}/complete-guide.mdx`;
+  const file = path.join(root, relative);
+  check(
+    fs.existsSync(file),
+    `published pillar translation missing: ${relative}`
+  );
+  if (!fs.existsSync(file)) continue;
+  const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+  for (const key of ['title', 'description', 'badge']) {
+    check(
+      typeof data[key] === 'string' && data[key].trim().length > 0,
+      `published pillar translation missing ${key}: ${relative}`
+    );
+  }
+  check(
+    data.date === '2026-11-01' && data.lastModified === '2026-11-01',
+    `published pillar translation has wrong publication date: ${relative}`
+  );
+  check(
+    content.trim().length > 2500 &&
+      content.includes(`/${locale}/guides/guide/getting-started`),
+    `published pillar translation lacks a localized reading path: ${relative}`
+  );
+  for (const match of content.matchAll(/\[([^\]]+)\]\((\/[^)\s]+)\)/g)) {
+    const [, label, href] = match;
+    const localPath = href.startsWith(`/${locale}/`);
+    check(
+      href === `/${locale}` ||
+        (localPath &&
+          (href === `/${locale}/guides/guide/getting-started` ||
+            NEWS_SLUGS.some(
+              (slug) => href === `/${locale}/guides/news/${slug}`
+            ))) ||
+        (knownRoutes.has(href) &&
+          /Englisch|inglés|inglês|английском/.test(label)),
+      `published pillar translation links to unavailable or unlabelled English page: ${relative} → ${href}`
+    );
+  }
+}
 for (const [locale, inbound] of guideInboundLinks) {
   for (const [route, count] of inbound) {
     check(

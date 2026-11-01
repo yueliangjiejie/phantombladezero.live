@@ -9,6 +9,7 @@ import remarkGfm from 'remark-gfm';
 
 import { gameConfig } from '@/config/game';
 import {
+  COMPLETE_GUIDE_PATH,
   NEWS_COPY,
   NEWS_LOCALES,
   START_GUIDE_PATH,
@@ -17,47 +18,58 @@ import {
 import { hreflangAlternates } from '@/shared/lib/seo';
 
 const PUBLISHED = '2026-11-01';
+type GuideSlug = 'getting-started' | 'complete-guide';
 
-function guide(locale: NewsLocale) {
+function guide(locale: NewsLocale, slug: GuideSlug) {
   const file = path.join(
     process.cwd(),
     'content/localized-guides',
     locale,
-    'getting-started.mdx'
+    `${slug}.mdx`
   );
   return matter(fs.readFileSync(file, 'utf8'));
 }
 
-function url(locale: NewsLocale) {
-  return `${gameConfig.origin}/${locale}${START_GUIDE_PATH}`;
+function guidePath(slug: GuideSlug) {
+  return slug === 'complete-guide' ? COMPLETE_GUIDE_PATH : START_GUIDE_PATH;
 }
 
-export function localizedGuideMetadata(locale: NewsLocale): Metadata {
-  const { data } = guide(locale);
+function url(locale: NewsLocale, slug: GuideSlug) {
+  return `${gameConfig.origin}/${locale}${guidePath(slug)}`;
+}
+
+export function localizedGuideMetadata(
+  locale: NewsLocale,
+  slug: GuideSlug = 'getting-started'
+): Metadata {
+  const { data } = guide(locale, slug);
   return {
     title: data.title,
     description: data.description,
     alternates: {
-      canonical: url(locale),
-      languages: hreflangAlternates(START_GUIDE_PATH),
+      canonical: url(locale, slug),
+      languages: hreflangAlternates(guidePath(slug)),
     },
     openGraph: {
       title: data.title,
       description: data.description,
-      url: url(locale),
+      url: url(locale, slug),
       type: 'article',
     },
   };
 }
 
-export async function LocalizedGettingStarted({
+export async function LocalizedGuide({
   locale,
+  slug,
 }: {
   locale: NewsLocale;
+  slug: GuideSlug;
 }) {
   const copy = NEWS_COPY[locale];
-  const { data, content } = guide(locale);
-  const pageUrl = url(locale);
+  const { data, content } = guide(locale, slug);
+  const pageUrl = url(locale, slug);
+  const pagePath = guidePath(slug);
   const { content: body } = await compileMDX({
     source: content,
     options: {
@@ -123,13 +135,13 @@ export async function LocalizedGettingStarted({
         className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#d6c8aa]"
       >
         <Link
-          href={START_GUIDE_PATH}
+          href={pagePath}
           className="min-h-11 py-2 underline underline-offset-4"
         >
           English
         </Link>
         <Link
-          href={`/zh${START_GUIDE_PATH}`}
+          href={`/zh${pagePath}`}
           className="min-h-11 py-2 underline underline-offset-4"
         >
           简体中文
@@ -137,7 +149,7 @@ export async function LocalizedGettingStarted({
         {NEWS_LOCALES.map((other) => (
           <Link
             key={other}
-            href={`/${other}${START_GUIDE_PATH}`}
+            href={`/${other}${pagePath}`}
             className="min-h-11 py-2 underline underline-offset-4"
           >
             {NEWS_COPY[other].language}
@@ -167,6 +179,12 @@ export async function LocalizedGettingStarted({
       </article>
       <section className="mt-12 border-t border-[#9b824c]/40 pt-7">
         <Link
+          href={`/${locale}${slug === 'complete-guide' ? START_GUIDE_PATH : COMPLETE_GUIDE_PATH}`}
+          className="mr-5 inline-flex min-h-11 items-center font-semibold text-[#e3c174] underline underline-offset-4"
+        >
+          {slug === 'complete-guide' ? copy.startGuide : copy.completeGuide} →
+        </Link>
+        <Link
           href={`/${locale}`}
           className="inline-flex min-h-11 items-center font-semibold text-[#e3c174] underline underline-offset-4"
         >
@@ -175,4 +193,8 @@ export async function LocalizedGettingStarted({
       </section>
     </main>
   );
+}
+
+export function LocalizedGettingStarted({ locale }: { locale: NewsLocale }) {
+  return <LocalizedGuide locale={locale} slug="getting-started" />;
 }
