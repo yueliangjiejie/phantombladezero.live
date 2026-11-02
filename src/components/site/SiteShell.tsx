@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import NextLink from 'next/link';
 
 import { Link } from '@/core/i18n/navigation';
 import { envConfigs, getPrimaryNavigation, siteProfile } from '@/config';
@@ -122,28 +123,28 @@ function SiteHeader({
             <span className="text-site-on-surface-variant mr-1">
               {locale === 'zh' ? '资料语言' : 'Guides in'}
             </span>
-            <a
+            <NextLink
               href="/"
               aria-current={locale === 'en' ? 'page' : undefined}
               className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
             >
               English
-            </a>
-            <a
+            </NextLink>
+            <NextLink
               href="/zh"
               aria-current={locale === 'zh' ? 'page' : undefined}
               className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
             >
               简体中文
-            </a>
+            </NextLink>
             {NEWS_LOCALES.map((newsLocale) => (
-              <a
+              <NextLink
                 key={newsLocale}
                 href={`/${newsLocale}`}
                 className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
               >
                 {NEWS_COPY[newsLocale].language}
-              </a>
+              </NextLink>
             ))}
           </div>
         </nav>
