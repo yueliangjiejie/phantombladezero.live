@@ -136,6 +136,7 @@ export function NewsLayout({
     { href: `/${locale}/guides/bosses`, label: copy.bosses },
     { href: `/${locale}#search`, label: copy.search },
     { href: `/${locale}/guides/news`, label: copy.news },
+    { href: `/${locale}/legends`, label: copy.legends },
   ];
   return (
     <html lang={copy.langTag}>
@@ -233,7 +234,7 @@ export function NewsLayout({
             ))}
           </nav>
         </footer>
-        <BackToTop label="Back to top" />
+        <BackToTop label={copy.backToTop} />
       </body>
     </html>
   );

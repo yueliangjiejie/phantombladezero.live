@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { Check, Copy, Share2 } from 'lucide-react';
 
+import { legendsCopy } from '@/config/legends-copy';
+
 export function ShareActions({
   url,
   title,
@@ -15,7 +17,7 @@ export function ShareActions({
   kind?: 'guide' | 'legends';
 }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
-  const zh = locale === 'zh';
+  const copyText = legendsCopy(locale);
 
   async function copy() {
     try {
@@ -55,13 +57,7 @@ export function ShareActions({
         className="border-site-outline-strong text-site-on-surface hover:border-site-primary hover:text-site-primary inline-flex min-h-11 items-center gap-2 border px-4 text-sm transition-colors"
       >
         {state === 'copied' ? <Check size={16} /> : <Copy size={16} />}
-        {state === 'copied'
-          ? zh
-            ? '链接已复制'
-            : 'Link copied'
-          : zh
-            ? '复制链接'
-            : 'Copy link'}
+        {state === 'copied' ? copyText.linkCopied : copyText.copyLink}
       </button>
       <button
         type="button"
@@ -69,26 +65,18 @@ export function ShareActions({
         className="border-site-outline-strong text-site-on-surface hover:border-site-primary hover:text-site-primary inline-flex min-h-11 items-center gap-2 border px-4 text-sm transition-colors"
       >
         <Share2 size={16} />
-        {kind === 'legends'
-          ? zh
-            ? '分享传奇页'
-            : 'Share Legends'
-          : zh
-            ? '分享文章'
-            : 'Share article'}
+        {kind === 'legends' ? copyText.shareLegends : copyText.shareArticle}
       </button>
       {state === 'failed' && (
         <p
           className="text-site-on-surface-variant w-full text-sm"
           role="status"
         >
-          {zh
-            ? '复制失败，请从地址栏复制链接。'
-            : 'Copy failed. Copy the URL from the address bar.'}
+          {copyText.copyFailed}
         </p>
       )}
       <span className="sr-only" role="status" aria-live="polite">
-        {state === 'copied' ? (zh ? '链接已复制' : 'Link copied') : ''}
+        {state === 'copied' ? copyText.linkCopied : ''}
       </span>
     </div>
   );

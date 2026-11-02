@@ -24,6 +24,7 @@ export async function generateMetadata({
         ? '传奇 · 玩家留言与自报成绩'
         : 'Legends · Player messages and self-reported scores',
     robots: { index: false, follow: false },
+    alternates: { canonical: localizedUrl('/legends', locale) },
   };
 }
 

@@ -114,6 +114,8 @@ export const NEWS_COPY: Record<
     about: string;
     navigation: string;
     menu: string;
+    legends: string;
+    backToTop: string;
   }
 > = {
   de: {
@@ -145,6 +147,8 @@ export const NEWS_COPY: Record<
     about: 'Über diese Website',
     navigation: 'Navigation',
     menu: 'Menü',
+    legends: 'Legenden',
+    backToTop: 'Zurück nach oben',
   },
   es: {
     language: 'Español',
@@ -176,6 +180,8 @@ export const NEWS_COPY: Record<
     about: 'Sobre este sitio',
     navigation: 'Navegación',
     menu: 'Menú',
+    legends: 'Leyendas',
+    backToTop: 'Volver arriba',
   },
   pt: {
     language: 'Português (Brasil)',
@@ -206,6 +212,8 @@ export const NEWS_COPY: Record<
     about: 'Sobre o site',
     navigation: 'Navegação',
     menu: 'Menu',
+    legends: 'Lendas',
+    backToTop: 'Voltar ao topo',
   },
   ru: {
     language: 'Русский',
@@ -236,5 +244,7 @@ export const NEWS_COPY: Record<
     about: 'О сайте',
     navigation: 'Навигация',
     menu: 'Меню',
+    legends: 'Легенды',
+    backToTop: 'Наверх',
   },
 };
