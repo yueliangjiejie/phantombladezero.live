@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
+import { BackToTop } from '@/components/site/BackToTop';
 import { SiteJsonLd } from '@/components/site/SiteJsonLd';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
@@ -92,6 +93,7 @@ gtag('config', '${gaId}');`}
       </head>
       <body suppressHydrationWarning className="overflow-x-hidden">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <BackToTop label={locale === 'zh' ? '回到顶部' : 'Back to top'} />
 
         {clarityId && (
           <Script id="clarity" strategy="afterInteractive">

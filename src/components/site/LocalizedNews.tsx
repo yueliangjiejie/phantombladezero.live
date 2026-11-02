@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
+import { BackToTop } from '@/components/site/BackToTop';
 import { fontVars } from '@/components/site/active-fonts';
 import { LocalizedSearchBox } from '@/components/site/LocalizedSearchBox';
 import matter from 'gray-matter';
@@ -232,6 +233,7 @@ export function NewsLayout({
             ))}
           </nav>
         </footer>
+        <BackToTop label="Back to top" />
       </body>
     </html>
   );

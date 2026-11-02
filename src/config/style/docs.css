@@ -196,3 +196,13 @@ body {
   > div:first-child:has(> [data-back-to-site]) {
   display: none;
 }
+
+/* ─── 右下角「回到顶部」遮挡右侧目录 ─────────────────────────────────────
+ * 悬浮按钮固定在右下角；xl 断点起右侧目录（#nd-toc）是长列表，滚动到页尾时
+ * 按钮会压住最后几条锚点。给目录底部留出按钮高度 + 间距的呼吸位。
+ */
+@media (min-width: 1280px) {
+  .site-theme[data-docs-scope] #nd-toc {
+    padding-bottom: 4rem;
+  }
+}
