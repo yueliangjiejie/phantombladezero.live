@@ -17,13 +17,40 @@ export const LOCALIZED_GUIDE_PATHS = {
   'deluxe-edition-upgrade': '/guides/guide/deluxe-edition-upgrade',
   'weapons-and-shadow-armaments': '/guides/combat/weapons-and-shadow-armaments',
   'seven-star-sword-formation': '/guides/bosses/seven-star-sword-formation',
+  'first-week-combat-guide': '/guides/combat/first-week-combat-guide',
+  'gold-masked-one': '/guides/bosses/gold-masked-one',
+  'hua-deathly-betrothed': '/guides/bosses/hua-deathly-betrothed',
+  'three-faced-puppet': '/guides/bosses/three-faced-puppet',
+  'controller-and-display-options':
+    '/guides/guide/controller-and-display-options',
+  'key-art': '/guides/guide/key-art',
+  'system-requirements': '/system-requirements',
+  faq: '/faq',
+  support: '/support',
 } as const;
 export type LocalizedGuideSlug = keyof typeof LOCALIZED_GUIDE_PATHS;
+export const LOCALIZED_UTILITY_SLUGS = [
+  'system-requirements',
+  'faq',
+  'support',
+] as const;
+export type LocalizedUtilitySlug = (typeof LOCALIZED_UTILITY_SLUGS)[number];
 
 export function localizedGuideStaticParams() {
   return Object.entries(LOCALIZED_GUIDE_PATHS)
-    .filter(([slug]) => slug !== 'getting-started' && slug !== 'complete-guide')
+    .filter(
+      ([slug, guidePath]) =>
+        guidePath.startsWith('/guides/') &&
+        slug !== 'getting-started' &&
+        slug !== 'complete-guide'
+    )
     .map(([slug, guidePath]) => ({ category: guidePath.split('/')[2], slug }));
+}
+
+export function localizedUtilitySlug(
+  slug: string
+): LocalizedUtilitySlug | undefined {
+  return LOCALIZED_UTILITY_SLUGS.find((candidate) => candidate === slug);
 }
 
 export function localizedGuideSlug(
@@ -45,13 +72,15 @@ export function isPublishedNewsPath(path: string): boolean {
 
 export function isPublishedInternationalPath(path: string): boolean {
   return (
+    path === '/' ||
+    path === '/guides/bosses' ||
     isPublishedNewsPath(path) ||
     Object.values(LOCALIZED_GUIDE_PATHS).some((guidePath) => guidePath === path)
   );
 }
 
 export function newsLocalePath(locale: NewsLocale, path: string): string {
-  return path === '/guides/news' ? `/${locale}` : `/${locale}${path}`;
+  return path === '/' ? `/${locale}` : `/${locale}${path}`;
 }
 
 export const NEWS_COPY: Record<
@@ -71,16 +100,26 @@ export const NEWS_COPY: Record<
     disclaimer: string;
     startGuide: string;
     completeGuide: string;
+    bosses: string;
+    guides: string;
+    help: string;
+    news: string;
+    newsDescription: string;
+    search: string;
+    searchPlaceholder: string;
+    noResults: string;
+    navigation: string;
+    menu: string;
   }
 > = {
   de: {
     language: 'Deutsch',
     langTag: 'de',
-    title: 'Phantom Blade Zero: offizielle Meldungen',
+    title: 'Phantom Blade Zero: Guides und offizielle Meldungen',
     description:
-      'Datierte Meldungen von S-GAME zu Veröffentlichung, Vorabdownload, Start-Update und Vorbestellung, mit Links zu den Originalquellen.',
-    archive: 'Offizielle Meldungen',
-    home: 'Nachrichtenübersicht',
+      'Unabhängiger Wegweiser zu Veröffentlichung, PC-Anforderungen, Einstieg, Kampfsystem, Bossen und datierten S-GAME-Meldungen.',
+    archive: 'Guides und Nachrichten',
+    home: 'Startseite',
     fullSite: 'Vollständiges Archiv auf Englisch',
     read: 'Meldung lesen',
     published: 'Veröffentlicht',
@@ -89,15 +128,26 @@ export const NEWS_COPY: Record<
     disclaimer: 'Unabhängiges Fanarchiv. Keine Verbindung zu S-GAME.',
     startGuide: 'Einstieg: Kauf, Installation und erste Schritte',
     completeGuide: 'Vollständiger Guide: alle geprüften Themen',
+    bosses: 'Boss-Guides',
+    guides: 'Spielinfos und Guides',
+    help: 'Hilfe und PC-Anforderungen',
+    news: 'Offizielle Meldungen',
+    newsDescription:
+      'Datierte Mitteilungen von S-GAME zu Veröffentlichung, Vorabdownload, Start-Update und Vorbestellung mit Originalquellen.',
+    search: 'Artikel durchsuchen',
+    searchPlaceholder: 'Titel, Boss oder Thema eingeben',
+    noResults: 'Keine passenden Artikel gefunden.',
+    navigation: 'Navigation',
+    menu: 'Menü',
   },
   es: {
     language: 'Español',
     langTag: 'es',
-    title: 'Phantom Blade Zero: comunicados oficiales',
+    title: 'Phantom Blade Zero: guías y comunicados oficiales',
     description:
-      'Comunicados fechados de S-GAME sobre el lanzamiento, la precarga, la actualización inicial y las reservas, con enlaces a las fuentes originales.',
-    archive: 'Comunicados oficiales',
-    home: 'Archivo de noticias',
+      'Índice independiente sobre lanzamiento, requisitos de PC, primeros pasos, combate, jefes y comunicados fechados de S-GAME.',
+    archive: 'Guías y noticias',
+    home: 'Inicio',
     fullSite: 'Archivo completo en inglés',
     read: 'Leer comunicado',
     published: 'Publicado',
@@ -107,15 +157,26 @@ export const NEWS_COPY: Record<
       'Archivo independiente de aficionados. Sin relación con S-GAME.',
     startGuide: 'Primeros pasos: compra e instalación',
     completeGuide: 'Guía completa: todos los temas comprobados',
+    bosses: 'Guías de jefes',
+    guides: 'Información y guías',
+    help: 'Ayuda y requisitos de PC',
+    news: 'Comunicados oficiales',
+    newsDescription:
+      'Comunicados fechados de S-GAME sobre lanzamiento, precarga, actualización inicial y reservas, con fuentes originales.',
+    search: 'Buscar artículos',
+    searchPlaceholder: 'Buscar título, jefe o tema',
+    noResults: 'No se encontraron artículos.',
+    navigation: 'Navegación',
+    menu: 'Menú',
   },
   pt: {
     language: 'Português (Brasil)',
     langTag: 'pt-BR',
-    title: 'Phantom Blade Zero: comunicados oficiais',
+    title: 'Phantom Blade Zero: guias e comunicados oficiais',
     description:
-      'Comunicados datados da S-GAME sobre lançamento, pré-carregamento, atualização inicial e pré-venda, com links para as fontes originais.',
-    archive: 'Comunicados oficiais',
-    home: 'Arquivo de notícias',
+      'Índice independente sobre lançamento, requisitos para PC, primeiros passos, combate, chefes e comunicados datados da S-GAME.',
+    archive: 'Guias e notícias',
+    home: 'Início',
     fullSite: 'Arquivo completo em inglês',
     read: 'Ler comunicado',
     published: 'Publicado',
@@ -124,15 +185,26 @@ export const NEWS_COPY: Record<
     disclaimer: 'Arquivo independente de fãs. Sem vínculo com a S-GAME.',
     startGuide: 'Primeiros passos: compra e instalação',
     completeGuide: 'Guia completo: todos os temas verificados',
+    bosses: 'Guias de chefes',
+    guides: 'Informações e guias',
+    help: 'Ajuda e requisitos para PC',
+    news: 'Comunicados oficiais',
+    newsDescription:
+      'Comunicados datados da S-GAME sobre lançamento, pré-carregamento, atualização inicial e pré-venda, com fontes originais.',
+    search: 'Buscar artigos',
+    searchPlaceholder: 'Buscar título, chefe ou assunto',
+    noResults: 'Nenhum artigo encontrado.',
+    navigation: 'Navegação',
+    menu: 'Menu',
   },
   ru: {
     language: 'Русский',
     langTag: 'ru',
-    title: 'Phantom Blade Zero: официальные сообщения',
+    title: 'Phantom Blade Zero: руководства и официальные сообщения',
     description:
-      'Датированные сообщения S-GAME о выходе игры, предзагрузке, стартовом обновлении и предзаказе со ссылками на первоисточники.',
-    archive: 'Официальные сообщения',
-    home: 'Архив новостей',
+      'Независимый путеводитель по выходу игры, требованиям для ПК, первым шагам, бою, боссам и датированным сообщениям S-GAME.',
+    archive: 'Руководства и новости',
+    home: 'Главная',
     fullSite: 'Полный архив на английском',
     read: 'Читать сообщение',
     published: 'Опубликовано',
@@ -141,5 +213,16 @@ export const NEWS_COPY: Record<
     disclaimer: 'Независимый фанатский архив. Не связан с S-GAME.',
     startGuide: 'Первые шаги: покупка и установка',
     completeGuide: 'Полное руководство по проверенным темам',
+    bosses: 'Гиды по боссам',
+    guides: 'Материалы и руководства',
+    help: 'Помощь и требования для ПК',
+    news: 'Официальные сообщения',
+    newsDescription:
+      'Датированные сообщения S-GAME о выходе игры, предзагрузке, стартовом обновлении и предзаказе со ссылками на источники.',
+    search: 'Поиск по статьям',
+    searchPlaceholder: 'Название, босс или тема',
+    noResults: 'Подходящие статьи не найдены.',
+    navigation: 'Навигация',
+    menu: 'Меню',
   },
 };

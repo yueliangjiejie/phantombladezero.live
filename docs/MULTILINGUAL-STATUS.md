@@ -1,33 +1,34 @@
 # 多语内容进度
 
-更新：2026-11-01。按用户选定的分批方案，德语、西班牙语、巴西葡语和俄语开放**官方新闻专题首页、四篇已核对新闻、新手入门页、完整指南阅读地图，两篇注明历史时间边界的官方试玩资料，以及游戏概览和 Steam Deluxe 升级说明**；其余专题和完整站点界面仍未开放。`待做` 表示尚无译稿。S-GAME 官网有 [德语](https://pbz.s-game.com/de-DE/)、[西班牙语](https://pbz.s-game.com/es-ES/)、[巴西葡语](https://pbz.s-game.com/pt-BR/) 和 [俄语](https://pbz.s-game.com/ru-RU/) 页面，可作为专名和日期的校对来源。
+更新：2026-11-02。德语、西班牙语、巴西葡语和俄语各有 **16 个指南／新闻主题**，并各增设 PC 配置、FAQ、客服 3 个实用页。`/de`、`/es`、`/pt`、`/ru` 是该语言的资料入口，带标题／首领／章节检索；新闻单独归档在 `/<语言>/guides/news`，首领索引在 `/<语言>/guides/bosses`。首发 Boss 与战斗文章明确署名第三方来源，不冒充 S-GAME 官方攻略或本站实测。S-GAME 官网有 [德语](https://pbz.s-game.com/de-DE/)、[西班牙语](https://pbz.s-game.com/es-ES/)、[巴西葡语](https://pbz.s-game.com/pt-BR/) 和 [俄语](https://pbz.s-game.com/ru-RU/) 页面，可用于核对专名和日期。
 
 | 文章路径（位于 `/guides/` 下） | 德语 | 西班牙语 | 巴西葡语 | 俄语 |
 | --- | --- | --- | --- | --- |
 | `guide/complete-guide` | 已发布 | 已发布 | 已发布 | 已发布 |
-| `guide/key-art` | 待做 | 待做 | 待做 | 待做 |
+| `guide/key-art` | 已发布 | 已发布 | 已发布 | 已发布 |
 | `guide/getting-started` | 已发布 | 已发布 | 已发布 | 已发布 |
-| `guide/controller-and-display-options` | 待做 | 待做 | 待做 | 待做 |
+| `guide/controller-and-display-options` | 已发布 | 已发布 | 已发布 | 已发布 |
 | `guide/game-overview` | 已发布 | 已发布 | 已发布 | 已发布 |
 | `guide/deluxe-edition-upgrade` | 已发布 | 已发布 | 已发布 | 已发布 |
-| `combat/first-week-combat-guide` | 待做 | 待做 | 待做 | 待做 |
+| `combat/first-week-combat-guide` | 已发布 | 已发布 | 已发布 | 已发布 |
 | `combat/weapons-and-shadow-armaments` | 已发布 | 已发布 | 已发布 | 已发布 |
-| `bosses/gold-masked-one` | 待做 | 待做 | 待做 | 待做 |
-| `bosses/hua-deathly-betrothed` | 待做 | 待做 | 待做 | 待做 |
-| `bosses/three-faced-puppet` | 待做 | 待做 | 待做 | 待做 |
+| `bosses/gold-masked-one` | 已发布 | 已发布 | 已发布 | 已发布 |
+| `bosses/hua-deathly-betrothed` | 已发布 | 已发布 | 已发布 | 已发布 |
+| `bosses/three-faced-puppet` | 已发布 | 已发布 | 已发布 | 已发布 |
 | `bosses/seven-star-sword-formation` | 已发布 | 已发布 | 已发布 | 已发布 |
 | `news/day-one-patch` | 已发布 | 已发布 | 已发布 | 已发布 |
 | `news/preload-and-launch` | 已发布 | 已发布 | 已发布 | 已发布 |
 | `news/preorder-trailer` | 已发布 | 已发布 | 已发布 | 已发布 |
 | `news/release-date-letter` | 已发布 | 已发布 | 已发布 | 已发布 |
 
-进度：每种语言 **10/16 篇发布**。专题入口为 `/de`、`/es`、`/pt`、`/ru`，四篇新闻、新手入门、完整指南、两篇历史试玩资料、游戏概览和 Steam Deluxe 升级说明有对应的四语 `hreflang` 与 sitemap URL。英文、中文的其他页面不宣称有四语版本。未译的攻略链接在四语正文中明确标注“英文”，避免误导。
+进度：每种语言 **16/16 个现有主题 + 3/3 个实用页**，合计 19 篇资料。已译文章相互内链；资料入口、新闻归档和文章分别有自指 canonical、互惠 `hreflang` 与 sitemap URL。针对四语资料的站内检索在入口页客户端执行，不创建可被索引的搜索结果页。四语 PC 配置页依据 S-GAME 原表区分最低／推荐档已列出的系统条件，与没有重列这些条件的光追档。
 
-其他 6 篇文章、完整首页、搜索、FAQ、系统需求、Legends 和法律页的目标语言内容尚未完成。现有 `common.json` 只覆盖站点元数据，完整站点组件中仍有英语回退；因此不能把四个代码加入 `generatedLocales`。
+**整站本地化仍未完成。** `generatedLocales` 仍只有英文和中文；当前四语路由是独立的资料专题，避免把共用模板的英语回退误当作已翻译界面。Legends 投稿／审核、数据库其他栏目、联系表单与法律页尚无四语版本；指向英文联系页的链接明确标注语言。四语资料专题不出现未经翻译的共用模板内容，也不把 UGC 放进可索引文章。
+
+本地发布验收（2026-11-02）：四语共 88 个 URL 均返回 200，且有对应 `html lang`、自指 canonical、sitemap 与互惠 hreflang；24 个代表性页面分别在 320px、390px 检查，共 48 组，无页面横向溢出或文字截断。四语搜索分别用首领或配置关键词验证命中。37 个不同的 S-GAME 来源 URL 中，36 个直接返回 200；俄语 2023 年公告页因一次 TLS 中断改用官网页面打开核实。
 
 发布顺序：
 
-1. 按英语原文和对应官方来源，逐篇编辑剩余 6 篇文章；对于非官方实机攻略，保留来源归属及不确定性，不把译文当作官方证实。
-2. 补齐完整首页、导航、搜索、资料页、UGC 操作提示及法律页的可见文本。禁止展示英语回退的混合语言页面。
-3. 每种语言的 16 篇文章及共享界面完成后，才启用完整 locale；运行 `pnpm validate:site`、格式、类型、完整构建，检查 320px 与 390px 的首页、栏目、文章、搜索和 Legends。
-4. 对每个新增 URL 核对正文语言、`<html lang>`、自指 canonical、可访问的互惠 hreflang、sitemap 和语言切换。发布不等于被搜索引擎收录；上线后分别查看 Bing、Yandex 和 GSC 的处理数据。
+1. 继续准备联系表单、UGC 操作提示、数据库和法律页的可见文本及隐私说明；其中法律与投稿数据处理文案需逐语审阅，不能直接套英语回退。
+2. 共享界面与全部公开页面完成后，才把四个代码加入 `generatedLocales`；检查 320px 与 390px 的首页、栏目、文章、搜索和 Legends。
+3. 对每个新增 URL 核对正文语言、`<html lang>`、自指 canonical、可访问的互惠 hreflang、sitemap 和语言切换。发布不等于被搜索引擎收录；上线后分别查看 Bing、Yandex 和 GSC 的处理数据。

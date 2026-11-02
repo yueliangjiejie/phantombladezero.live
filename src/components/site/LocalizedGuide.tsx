@@ -19,7 +19,6 @@ import {
 } from '@/config/news-locales';
 import { hreflangAlternates } from '@/shared/lib/seo';
 
-const PUBLISHED = '2026-11-01';
 function guide(locale: NewsLocale, slug: LocalizedGuideSlug) {
   const file = path.join(
     process.cwd(),
@@ -96,8 +95,8 @@ export async function LocalizedGuide({
       '@type': 'Article',
       headline: data.title,
       description: data.description,
-      datePublished: PUBLISHED,
-      dateModified: data.lastModified ?? PUBLISHED,
+      datePublished: data.date,
+      dateModified: data.lastModified ?? data.date,
       inLanguage: copy.langTag,
       mainEntityOfPage: pageUrl,
       author: { '@type': 'Organization', name: gameConfig.siteName },
@@ -171,7 +170,7 @@ export async function LocalizedGuide({
           {new Intl.DateTimeFormat(copy.langTag, {
             dateStyle: 'long',
             timeZone: 'UTC',
-          }).format(new Date(PUBLISHED))}
+          }).format(new Date(data.date))}
         </p>
         <div className="prose prose-lg prose-invert prose-a:text-[#e3c174] prose-headings:text-[#eee7d7] prose-table:block prose-table:overflow-x-auto prose-table:whitespace-nowrap sm:prose-table:whitespace-normal mt-9 max-w-none">
           {body}
@@ -197,4 +196,115 @@ export async function LocalizedGuide({
 
 export function LocalizedGettingStarted({ locale }: { locale: NewsLocale }) {
   return <LocalizedGuide locale={locale} slug="getting-started" />;
+}
+
+const bossSlugs = [
+  'gold-masked-one',
+  'hua-deathly-betrothed',
+  'three-faced-puppet',
+  'seven-star-sword-formation',
+] as const;
+
+const bossHubCopy: Record<
+  NewsLocale,
+  { title: string; description: string; launch: string; preview: string }
+> = {
+  de: {
+    title: 'Phantom Blade Zero: Boss-Guides',
+    description:
+      'Drei Guides zur veröffentlichten Version und eine klar datierte offizielle Vorschau. Jede Seite nennt ihre Quellen und Grenzen.',
+    launch: 'Guides zur veröffentlichten Version',
+    preview: 'Historische offizielle Vorschau von 2025',
+  },
+  es: {
+    title: 'Phantom Blade Zero: guías de jefes',
+    description:
+      'Tres guías de la versión de lanzamiento y un avance oficial histórico, separados por fecha y tipo de fuente.',
+    launch: 'Guías de la versión de lanzamiento',
+    preview: 'Avance oficial histórico de 2025',
+  },
+  pt: {
+    title: 'Phantom Blade Zero: guias de chefes',
+    description:
+      'Três guias da versão de lançamento e uma prévia oficial histórica, com datas e fontes claramente separadas.',
+    launch: 'Guias da versão de lançamento',
+    preview: 'Prévia oficial histórica de 2025',
+  },
+  ru: {
+    title: 'Phantom Blade Zero: гиды по боссам',
+    description:
+      'Три руководства для версии на выходе и одно датированное историческое официальное превью с указанием источников.',
+    launch: 'Руководства для версии на выходе',
+    preview: 'Историческое официальное превью 2025 года',
+  },
+};
+
+export function localizedBossHubMetadata(locale: NewsLocale): Metadata {
+  const copy = bossHubCopy[locale];
+  const url = `${gameConfig.origin}/${locale}/guides/bosses`;
+  return {
+    title: copy.title,
+    description: copy.description,
+    alternates: {
+      canonical: url,
+      languages: hreflangAlternates('/guides/bosses'),
+    },
+    openGraph: { title: copy.title, description: copy.description, url },
+  };
+}
+
+export function LocalizedBossHub({ locale }: { locale: NewsLocale }) {
+  const copy = bossHubCopy[locale];
+  return (
+    <main className="pt-8 sm:pt-12">
+      <nav
+        aria-label={NEWS_COPY[locale].home}
+        className="text-sm text-[#c7c0b2]"
+      >
+        <Link href={`/${locale}`} className="underline underline-offset-4">
+          {NEWS_COPY[locale].home}
+        </Link>
+        <span aria-hidden="true"> / </span>
+        <span>{copy.title}</span>
+      </nav>
+      <h1 className="mt-7 max-w-4xl text-3xl leading-tight font-semibold sm:text-5xl">
+        {copy.title}
+      </h1>
+      <p className="mt-4 max-w-3xl text-base leading-7 text-[#c7c0b2]">
+        {copy.description}
+      </p>
+      {[bossSlugs.slice(0, 3), bossSlugs.slice(3)].map((group, index) => (
+        <section key={index} className="mt-10">
+          <h2 className="text-xl font-semibold text-[#eee7d7]">
+            {index === 0 ? copy.launch : copy.preview}
+          </h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {group.map((slug) => {
+              const { data } = guide(locale, slug);
+              return (
+                <Link
+                  key={slug}
+                  href={`/${locale}${LOCALIZED_GUIDE_PATHS[slug]}`}
+                  className="min-h-11 rounded-lg border border-[#9b824c]/40 bg-[#161514] p-5 hover:border-[#e3c174] focus-visible:outline-2 focus-visible:outline-[#e3c174]"
+                >
+                  <span className="text-lg font-semibold text-[#e3c174]">
+                    {data.title}
+                  </span>
+                  <span className="mt-2 block text-sm leading-6 text-[#c7c0b2]">
+                    {data.description}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+      <Link
+        href={`/${locale}/guides/combat/first-week-combat-guide`}
+        className="mt-10 inline-flex min-h-11 items-center font-semibold text-[#e3c174] underline underline-offset-4"
+      >
+        {guide(locale, 'first-week-combat-guide').data.title} →
+      </Link>
+    </main>
+  );
 }

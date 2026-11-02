@@ -22,6 +22,7 @@ import {
 } from '../src/config/locale/wiring';
 import {
   LOCALIZED_GUIDE_PATHS,
+  LOCALIZED_UTILITY_SLUGS,
   NEWS_LOCALES,
   NEWS_SLUGS,
   START_GUIDE_PATH,
@@ -50,6 +51,16 @@ function scanGuideFiles(dir: string): string[] {
 function check(condition: unknown, message: string): void {
   checks += 1;
   if (!condition) errors.push(message);
+}
+
+function validEditorialDates(data: Record<string, unknown>): boolean {
+  return (
+    typeof data.date === 'string' &&
+    typeof data.lastModified === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(data.date) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(data.lastModified) &&
+    data.lastModified >= data.date
+  );
 }
 
 function read(relative: string): string {
@@ -246,6 +257,16 @@ const knownRoutes = new Set([
   ...GUIDE_CATEGORIES.map((category) => `/guides/${category.slug}`),
   ...defaultGuides.map((guide) => guide.href),
 ]);
+function isPublishedInternationalRoute(locale: string, href: string): boolean {
+  return (
+    href === `/${locale}` ||
+    href === `/${locale}/guides/bosses` ||
+    Object.values(LOCALIZED_GUIDE_PATHS).some(
+      (guidePath) => href === `/${locale}${guidePath}`
+    ) ||
+    NEWS_SLUGS.some((slug) => href === `/${locale}/guides/news/${slug}`)
+  );
+}
 const guideInboundLinks = new Map(
   locales.map((locale) => [
     locale,
@@ -361,7 +382,7 @@ for (const locale of NEWS_LOCALES) {
       );
     }
     check(
-      data.date === '2026-11-01' && data.lastModified === '2026-11-01',
+      validEditorialDates(data),
       `published news translation has wrong publication date: ${relative}`
     );
     check(
@@ -410,7 +431,7 @@ for (const locale of NEWS_LOCALES) {
     );
   }
   check(
-    data.date === '2026-11-01' && data.lastModified === '2026-11-01',
+    validEditorialDates(data),
     `published guide translation has wrong publication date: ${relative}`
   );
   check(
@@ -423,10 +444,9 @@ for (const locale of NEWS_LOCALES) {
   for (const match of content.matchAll(/\[([^\]]+)\]\((\/[^)\s]+)\)/g)) {
     const [, label, href] = match;
     check(
-      href.startsWith(`/${locale}/guides/news/`)
-        ? NEWS_SLUGS.some((slug) => href === `/${locale}/guides/news/${slug}`)
-        : knownRoutes.has(href) &&
-            /Englisch|inglés|inglês|английском/.test(label),
+      isPublishedInternationalRoute(locale, href) ||
+        (knownRoutes.has(href) &&
+          /Englisch|inglés|inglês|английском/.test(label)),
       `published guide translation links to unavailable or unlabelled English page: ${relative} → ${href}`
     );
   }
@@ -447,7 +467,7 @@ for (const locale of NEWS_LOCALES) {
     );
   }
   check(
-    data.date === '2026-11-01' && data.lastModified === '2026-11-01',
+    validEditorialDates(data),
     `published pillar translation has wrong publication date: ${relative}`
   );
   check(
@@ -457,16 +477,8 @@ for (const locale of NEWS_LOCALES) {
   );
   for (const match of content.matchAll(/\[([^\]]+)\]\((\/[^)\s]+)\)/g)) {
     const [, label, href] = match;
-    const localPath = href.startsWith(`/${locale}/`);
     check(
-      href === `/${locale}` ||
-        (localPath &&
-          (Object.values(LOCALIZED_GUIDE_PATHS).some(
-            (guidePath) => href === `/${locale}${guidePath}`
-          ) ||
-            NEWS_SLUGS.some(
-              (slug) => href === `/${locale}/guides/news/${slug}`
-            ))) ||
+      isPublishedInternationalRoute(locale, href) ||
         (knownRoutes.has(href) &&
           /Englisch|inglés|inglês|английском/.test(label)),
       `published pillar translation links to unavailable or unlabelled English page: ${relative} → ${href}`
@@ -493,7 +505,7 @@ for (const locale of NEWS_LOCALES) {
       );
     }
     check(
-      data.date === '2026-11-01' && data.lastModified === '2026-11-01',
+      validEditorialDates(data),
       `published guide translation has wrong publication date: ${relative}`
     );
     const officialLocale = (
@@ -548,8 +560,7 @@ for (const locale of NEWS_LOCALES) {
       } as const
     )[locale];
     check(
-      data.date === '2026-11-01' &&
-        data.lastModified === '2026-11-01' &&
+      validEditorialDates(data) &&
         content.trim().length > 1200 &&
         content.includes(`https://pbz.s-game.com/${officialLocale}/`) &&
         content.includes(`/${locale}/guides/guide/complete-guide`) &&
@@ -564,6 +575,78 @@ for (const locale of NEWS_LOCALES) {
           (guidePath) => href === `/${locale}${guidePath}`
         ),
         `published guide translation links to unavailable page: ${relative} → ${href}`
+      );
+    }
+  }
+}
+for (const locale of NEWS_LOCALES) {
+  for (const slug of [
+    'first-week-combat-guide',
+    'gold-masked-one',
+    'hua-deathly-betrothed',
+    'three-faced-puppet',
+    'controller-and-display-options',
+    'key-art',
+  ] as const) {
+    const relative = `content/localized-guides/${locale}/${slug}.mdx`;
+    const file = path.join(root, relative);
+    check(
+      fs.existsSync(file),
+      `published guide translation missing: ${relative}`
+    );
+    if (!fs.existsSync(file)) continue;
+    const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+    for (const key of ['title', 'description', 'badge']) {
+      check(
+        typeof data[key] === 'string' && data[key].trim().length > 0,
+        `published guide translation missing ${key}: ${relative}`
+      );
+    }
+    check(
+      validEditorialDates(data) &&
+        content.trim().length > 1000 &&
+        content.includes(`/${locale}/guides/guide/complete-guide`) &&
+        /https:\/\/(?:pbz\.s-game\.com|www\.pcgamer\.com|store\.steampowered\.com\/news\/app\/4115450)/.test(
+          content
+        ),
+      `published guide translation lacks date, substantial body, local path or source: ${relative}`
+    );
+    for (const match of content.matchAll(/\[([^\]]+)\]\((\/[^)\s]+)\)/g)) {
+      const [, label, href] = match;
+      check(
+        isPublishedInternationalRoute(locale, href) ||
+          (knownRoutes.has(href) &&
+            /Englisch|inglés|inglês|английском/.test(label)),
+        `published guide translation links to unavailable or unlabelled page: ${relative} → ${href}`
+      );
+    }
+  }
+}
+for (const locale of NEWS_LOCALES) {
+  for (const slug of LOCALIZED_UTILITY_SLUGS) {
+    const relative = `content/localized-guides/${locale}/${slug}.mdx`;
+    const file = path.join(root, relative);
+    check(fs.existsSync(file), `localized utility page missing: ${relative}`);
+    if (!fs.existsSync(file)) continue;
+    const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+    check(
+      ['title', 'description', 'badge'].every(
+        (key) => typeof data[key] === 'string' && data[key].trim().length > 0
+      ) && validEditorialDates(data),
+      `localized utility metadata incomplete: ${relative}`
+    );
+    check(
+      content.trim().length > 700 &&
+        content.includes('https://pbz.s-game.com/'),
+      `localized utility lacks substantive sourced content: ${relative}`
+    );
+    for (const match of content.matchAll(/\[([^\]]+)\]\((\/[^)\s]+)\)/g)) {
+      const [, label, href] = match;
+      check(
+        isPublishedInternationalRoute(locale, href) ||
+          (knownRoutes.has(href) &&
+            /Englisch|inglés|inglês|английском/.test(label)),
+        `localized utility links to unavailable or unlabelled page: ${relative} → ${href}`
       );
     }
   }

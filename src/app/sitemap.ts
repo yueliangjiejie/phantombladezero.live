@@ -1,4 +1,7 @@
+import fs from 'fs';
+import path from 'path';
 import type { MetadataRoute } from 'next';
+import matter from 'gray-matter';
 
 import {
   getAllEntities,
@@ -49,6 +52,30 @@ function languageAlternates(pagePath: string) {
   }
   languages['x-default'] = languages[defaultLocale];
   return { languages };
+}
+
+function localizedLastModified(locale: string, pagePath: string): string {
+  if (pagePath === '/guides/news') return '2026-11-02';
+  if (pagePath === '/' || pagePath === '/guides/bosses') return '2026-11-02';
+  const newsSlug = pagePath.match(/^\/guides\/news\/([^/]+)$/)?.[1];
+  const guideSlug = Object.entries(LOCALIZED_GUIDE_PATHS).find(
+    ([, route]) => route === pagePath
+  )?.[0];
+  const file = newsSlug
+    ? path.join(
+        process.cwd(),
+        'content/localized-news',
+        locale,
+        `${newsSlug}.mdx`
+      )
+    : path.join(
+        process.cwd(),
+        'content/localized-guides',
+        locale,
+        `${guideSlug}.mdx`
+      );
+  const { data } = matter(fs.readFileSync(file, 'utf8'));
+  return data.lastModified ?? data.date;
 }
 
 // Bump manually when the home hub gains aggregated content or layout changes.
@@ -201,14 +228,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
   });
   const internationalPaths = [
+    '/',
     '/guides/news',
+    '/guides/bosses',
     ...NEWS_SLUGS.map((slug) => `/guides/news/${slug}`),
     ...Object.values(LOCALIZED_GUIDE_PATHS),
   ];
   const localizedPages = internationalPaths.flatMap((pagePath) =>
     NEWS_LOCALES.map((locale) => ({
       url: `${SITE}${newsLocalePath(locale, pagePath)}`,
-      lastModified: '2026-11-01',
+      lastModified: localizedLastModified(locale, pagePath),
       changeFrequency: 'monthly' as const,
       priority:
         pagePath === '/guides/news' ||

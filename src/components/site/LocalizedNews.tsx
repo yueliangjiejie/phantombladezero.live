@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { fontVars } from '@/components/site/active-fonts';
+import { LocalizedSearchBox } from '@/components/site/LocalizedSearchBox';
 import matter from 'gray-matter';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import rehypeSlug from 'rehype-slug';
@@ -14,6 +15,7 @@ import remarkGfm from 'remark-gfm';
 import { gameConfig } from '@/config/game';
 import {
   COMPLETE_GUIDE_PATH,
+  LOCALIZED_GUIDE_PATHS,
   NEWS_COPY,
   NEWS_LOCALES,
   NEWS_SLUGS,
@@ -36,6 +38,20 @@ function article(locale: NewsLocale, slug: string) {
   return matter(fs.readFileSync(file, 'utf8'));
 }
 
+function guideDocument(locale: NewsLocale, slug: string) {
+  return matter(
+    fs.readFileSync(
+      path.join(
+        process.cwd(),
+        'content/localized-guides',
+        locale,
+        `${slug}.mdx`
+      ),
+      'utf8'
+    )
+  );
+}
+
 function url(locale: NewsLocale, slug?: string) {
   return `${gameConfig.origin}/${locale}${slug ? `/guides/news/${slug}` : ''}`;
 }
@@ -47,12 +63,30 @@ export function newsHubMetadata(locale: NewsLocale): Metadata {
     description: copy.description,
     alternates: {
       canonical: url(locale),
-      languages: hreflangAlternates('/guides/news'),
+      languages: hreflangAlternates('/'),
     },
     openGraph: {
       title: copy.title,
       description: copy.description,
       url: url(locale),
+    },
+  };
+}
+
+export function newsArchiveMetadata(locale: NewsLocale): Metadata {
+  const copy = NEWS_COPY[locale];
+  const archiveUrl = `${gameConfig.origin}/${locale}/guides/news`;
+  return {
+    title: copy.news,
+    description: copy.newsDescription,
+    alternates: {
+      canonical: archiveUrl,
+      languages: hreflangAlternates('/guides/news'),
+    },
+    openGraph: {
+      title: copy.news,
+      description: copy.newsDescription,
+      url: archiveUrl,
     },
   };
 }
@@ -80,8 +114,8 @@ export function newsArticleMetadata(
 }
 
 const languageLinks = [
-  { label: 'English', href: '/guides/news' },
-  { label: '简体中文', href: '/zh/guides/news' },
+  { label: 'English', href: '/' },
+  { label: '简体中文', href: '/zh' },
   ...NEWS_LOCALES.map((locale) => ({
     label: NEWS_COPY[locale].language,
     href: `/${locale}`,
@@ -96,6 +130,12 @@ export function NewsLayout({
   children: React.ReactNode;
 }) {
   const copy = NEWS_COPY[locale];
+  const navLinks = [
+    { href: `/${locale}${COMPLETE_GUIDE_PATH}`, label: copy.completeGuide },
+    { href: `/${locale}/guides/bosses`, label: copy.bosses },
+    { href: `/${locale}#search`, label: copy.search },
+    { href: `/${locale}/guides/news`, label: copy.news },
+  ];
   return (
     <html lang={copy.langTag}>
       <head>
@@ -125,12 +165,39 @@ export function NewsLayout({
               />
               Phantom Blade Zero
             </Link>
-            <Link
-              href="/guides/news"
-              className="flex min-h-11 items-center text-sm text-[#d6c8aa] underline underline-offset-4"
+            <details className="relative sm:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center px-2 text-sm font-semibold text-[#e3c174] [&::-webkit-details-marker]:hidden">
+                {copy.menu}
+              </summary>
+              <nav
+                aria-label={copy.navigation}
+                className="absolute top-full right-0 z-20 w-64 max-w-[calc(100vw-2rem)] border border-[#9b824c]/40 bg-[#0e1213] p-3 shadow-xl"
+              >
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="block min-h-11 py-3 text-sm text-[#e3c174] underline underline-offset-4"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+            </details>
+            <nav
+              aria-label={copy.navigation}
+              className="hidden flex-wrap items-center gap-x-5 gap-y-1 text-sm sm:flex"
             >
-              {copy.fullSite}
-            </Link>
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="flex min-h-11 items-center text-[#e3c174] underline underline-offset-4"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
           </div>
         </header>
         <div className="mx-auto max-w-5xl px-4 sm:px-6">{children}</div>
@@ -160,8 +227,38 @@ export function NewsHub({ locale }: { locale: NewsLocale }) {
   const copy = NEWS_COPY[locale];
   const items = NEWS_SLUGS.map((slug) => ({
     slug,
-    data: article(locale, slug).data,
+    ...article(locale, slug),
   }));
+  const guides = Object.entries(LOCALIZED_GUIDE_PATHS).map(([slug, route]) => ({
+    slug,
+    route,
+    ...guideDocument(locale, slug),
+  }));
+  const guideCards = guides.filter(
+    ({ route }) =>
+      route.startsWith('/guides/') &&
+      route !== START_GUIDE_PATH &&
+      route !== COMPLETE_GUIDE_PATH
+  );
+  const utilities = guides.filter(({ route }) => !route.startsWith('/guides/'));
+  const searchItems = [
+    ...guides.map(({ route, data, content }) => ({
+      href: `/${locale}${route}`,
+      title: data.title as string,
+      description: data.description as string,
+      headings: [...content.matchAll(/^#{2,3}\s+(.+)$/gm)]
+        .map((match) => match[1])
+        .join(' '),
+    })),
+    ...items.map(({ slug, data, content }) => ({
+      href: `/${locale}/guides/news/${slug}`,
+      title: data.title as string,
+      description: data.description as string,
+      headings: [...content.matchAll(/^#{2,3}\s+(.+)$/gm)]
+        .map((match) => match[1])
+        .join(' '),
+    })),
+  ];
   return (
     <main className="pt-10 sm:pt-14">
       <p className="text-xs font-semibold tracking-[0.18em] text-[#d0ab61] uppercase">
@@ -174,40 +271,150 @@ export function NewsHub({ locale }: { locale: NewsLocale }) {
         {copy.description}
       </p>
       <p className="mt-3 text-sm text-[#aa9f8d]">{copy.sourceNote}</p>
-      <Link
-        href={`/${locale}${START_GUIDE_PATH}`}
-        className="mt-7 inline-flex min-h-11 items-center border border-[#9b824c]/40 bg-[#171b1b]/80 px-4 py-2 font-semibold text-[#e3c174] underline underline-offset-4"
+      <nav className="mt-7 flex flex-wrap gap-3" aria-label={copy.navigation}>
+        {[
+          { href: START_GUIDE_PATH, label: copy.startGuide },
+          { href: COMPLETE_GUIDE_PATH, label: copy.completeGuide },
+          { href: '/guides/bosses', label: copy.bosses },
+        ].map(({ href, label }) => (
+          <Link
+            key={href}
+            href={`/${locale}${href}`}
+            className="inline-flex min-h-11 items-center border border-[#9b824c]/40 bg-[#171b1b]/80 px-4 py-2 font-semibold text-[#e3c174] underline underline-offset-4"
+          >
+            {label} →
+          </Link>
+        ))}
+      </nav>
+      <LocalizedSearchBox
+        items={searchItems}
+        label={copy.search}
+        placeholder={copy.searchPlaceholder}
+        empty={copy.noResults}
+        lang={copy.langTag}
+      />
+      <section className="mt-12" aria-labelledby="guides-heading">
+        <h2 id="guides-heading" className="text-xl font-semibold">
+          {copy.guides}
+        </h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {guideCards.map(({ slug, route, data }) => (
+            <Link
+              key={slug}
+              href={`/${locale}${route}`}
+              className="block min-h-11 rounded border border-[#9b824c]/40 bg-[#171b1b]/80 p-5 hover:border-[#e3c174] focus-visible:outline-2 focus-visible:outline-[#e3c174]"
+            >
+              <h3 className="text-lg leading-snug font-semibold text-[#e3c174]">
+                {data.title}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-[#c7c0b2]">
+                {data.description}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="mt-12" aria-labelledby="help-heading">
+        <h2 id="help-heading" className="text-xl font-semibold">
+          {copy.help}
+        </h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          {utilities.map(({ slug, route, data }) => (
+            <Link
+              key={slug}
+              href={`/${locale}${route}`}
+              className="block min-h-11 rounded border border-[#9b824c]/40 bg-[#171b1b]/80 p-5 hover:border-[#e3c174] focus-visible:outline-2 focus-visible:outline-[#e3c174]"
+            >
+              <h3 className="text-lg leading-snug font-semibold text-[#e3c174]">
+                {data.title}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-[#c7c0b2]">
+                {data.description}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section
+        id="news"
+        className="mt-12 scroll-mt-24"
+        aria-labelledby="news-heading"
       >
-        {copy.startGuide} →
-      </Link>
-      <Link
-        href={`/${locale}${COMPLETE_GUIDE_PATH}`}
-        className="mt-7 ml-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#e3c174] underline underline-offset-4"
-      >
-        {copy.completeGuide} →
-      </Link>
+        <h2 id="news-heading" className="text-xl font-semibold">
+          {copy.news}
+        </h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {items.map(({ slug, data }) => (
+            <article
+              key={slug}
+              className="min-w-0 border border-[#9b824c]/40 bg-[#171b1b]/80 p-5 sm:p-6"
+            >
+              <p className="text-xs text-[#d0ab61]">{data.badge}</p>
+              <h3 className="mt-3 text-xl leading-snug font-semibold">
+                {data.title}
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-[#c7c0b2]">
+                {data.description}
+              </p>
+              <Link
+                href={`/${locale}/guides/news/${slug}`}
+                className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-[#e3c174] underline underline-offset-4"
+              >
+                {copy.read} →
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export function NewsArchive({ locale }: { locale: NewsLocale }) {
+  const copy = NEWS_COPY[locale];
+  const items = NEWS_SLUGS.map((slug) => ({
+    slug,
+    data: article(locale, slug).data,
+  }));
+  return (
+    <main className="pt-10 sm:pt-14">
+      <nav aria-label={copy.home} className="text-sm text-[#c7c0b2]">
+        <Link href={`/${locale}`} className="underline underline-offset-4">
+          {copy.home}
+        </Link>
+        <span aria-hidden="true"> / </span>
+        <span>{copy.news}</span>
+      </nav>
+      <h1 className="mt-7 max-w-3xl text-3xl leading-tight font-semibold sm:text-5xl">
+        {copy.news}
+      </h1>
+      <p className="mt-5 max-w-3xl text-base leading-7 text-[#c7c0b2]">
+        {copy.newsDescription}
+      </p>
+      <p className="mt-3 text-sm text-[#aa9f8d]">{copy.sourceNote}</p>
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
         {items.map(({ slug, data }) => (
-          <article
+          <Link
             key={slug}
-            className="min-w-0 border border-[#9b824c]/40 bg-[#171b1b]/80 p-5 sm:p-6"
+            href={`/${locale}/guides/news/${slug}`}
+            className="block min-h-11 rounded border border-[#9b824c]/40 bg-[#171b1b]/80 p-5 hover:border-[#e3c174] focus-visible:outline-2 focus-visible:outline-[#e3c174]"
           >
-            <p className="text-xs text-[#d0ab61]">{data.badge}</p>
-            <h2 className="mt-3 text-xl leading-snug font-semibold">
+            <span className="text-xs text-[#d0ab61]">{data.badge}</span>
+            <h2 className="mt-3 text-xl leading-snug font-semibold text-[#e3c174]">
               {data.title}
             </h2>
             <p className="mt-3 text-sm leading-6 text-[#c7c0b2]">
               {data.description}
             </p>
-            <Link
-              href={`/${locale}/guides/news/${slug}`}
-              className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-[#e3c174] underline underline-offset-4"
-            >
-              {copy.read} →
-            </Link>
-          </article>
+          </Link>
         ))}
       </div>
+      <Link
+        href="/guides/news"
+        className="mt-8 inline-flex min-h-11 items-center text-[#e3c174] underline underline-offset-4"
+      >
+        {copy.fullSite} →
+      </Link>
     </main>
   );
 }
