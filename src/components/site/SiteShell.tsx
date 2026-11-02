@@ -6,6 +6,7 @@ import { getPublishedEntityKinds } from '@/config/entities-content';
 import { gameConfig, type FooterLinkGroup, type NavItem } from '@/config/game';
 import { getGuideCategories } from '@/config/guides-content';
 import { defaultLocale, locales } from '@/config/locale';
+import { NEWS_COPY, NEWS_LOCALES } from '@/config/news-locales';
 import { uiDataAttributes } from '@/config/ui';
 
 import { LocaleSwitcher } from './LocaleSwitcher';
@@ -112,6 +113,41 @@ function SiteHeader({
           locale={locale}
         />
       </nav>
+      {activeHref === '/' && (
+        <nav
+          aria-label={locale === 'zh' ? '首页资料语言' : 'Guide languages'}
+          className="border-site-outline-variant border-t"
+        >
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-5 gap-y-1 px-6 py-2 text-sm md:px-14">
+            <span className="text-site-on-surface-variant mr-1">
+              {locale === 'zh' ? '资料语言' : 'Guides in'}
+            </span>
+            <a
+              href="/"
+              aria-current={locale === 'en' ? 'page' : undefined}
+              className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              English
+            </a>
+            <a
+              href="/zh"
+              aria-current={locale === 'zh' ? 'page' : undefined}
+              className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              简体中文
+            </a>
+            {NEWS_LOCALES.map((newsLocale) => (
+              <a
+                key={newsLocale}
+                href={`/${newsLocale}`}
+                className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
+              >
+                {NEWS_COPY[newsLocale].language}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
