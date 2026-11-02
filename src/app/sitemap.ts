@@ -55,6 +55,7 @@ function languageAlternates(pagePath: string) {
 }
 
 function localizedLastModified(locale: string, pagePath: string): string {
+  if (pagePath === '/about') return '2026-11-02';
   if (pagePath === '/contact') return '2026-11-02';
   if (pagePath === '/guides/news') return '2026-11-02';
   if (pagePath === '/' || pagePath === '/guides/bosses') return '2026-11-02';
@@ -230,6 +231,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   const internationalPaths = [
     '/',
+    '/about',
     '/contact',
     '/guides/news',
     '/guides/bosses',

@@ -73,6 +73,7 @@ export function isPublishedNewsPath(path: string): boolean {
 export function isPublishedInternationalPath(path: string): boolean {
   return (
     path === '/' ||
+    path === '/about' ||
     path === '/contact' ||
     path === '/guides/bosses' ||
     isPublishedNewsPath(path) ||
@@ -110,6 +111,7 @@ export const NEWS_COPY: Record<
     searchPlaceholder: string;
     noResults: string;
     contact: string;
+    about: string;
     navigation: string;
     menu: string;
   }
@@ -140,6 +142,7 @@ export const NEWS_COPY: Record<
     searchPlaceholder: 'Titel, Boss oder Thema eingeben',
     noResults: 'Keine passenden Artikel gefunden.',
     contact: 'Kontakt',
+    about: 'Über diese Website',
     navigation: 'Navigation',
     menu: 'Menü',
   },
@@ -170,6 +173,7 @@ export const NEWS_COPY: Record<
     searchPlaceholder: 'Buscar título, jefe o tema',
     noResults: 'No se encontraron artículos.',
     contact: 'Contacto',
+    about: 'Sobre este sitio',
     navigation: 'Navegación',
     menu: 'Menú',
   },
@@ -199,6 +203,7 @@ export const NEWS_COPY: Record<
     searchPlaceholder: 'Buscar título, chefe ou assunto',
     noResults: 'Nenhum artigo encontrado.',
     contact: 'Contato',
+    about: 'Sobre o site',
     navigation: 'Navegação',
     menu: 'Menu',
   },
@@ -228,6 +233,7 @@ export const NEWS_COPY: Record<
     searchPlaceholder: 'Название, босс или тема',
     noResults: 'Подходящие статьи не найдены.',
     contact: 'Связаться с нами',
+    about: 'О сайте',
     navigation: 'Навигация',
     menu: 'Меню',
   },
