@@ -10,6 +10,7 @@ import { setRequestLocale } from 'next-intl/server';
 
 import { gameConfig } from '@/config/game';
 import { locales } from '@/config/locale';
+import { NEWS_COPY, NEWS_LOCALES } from '@/config/news-locales';
 
 export const dynamic = 'force-static';
 
@@ -133,6 +134,39 @@ export default async function SupportPage({
               : 'Open the S-GAME support form ↗'}
           </a>
         </p>
+        <nav
+          aria-label={zh ? '客服页面语言' : 'Support page languages'}
+          className="border-site-outline-variant mt-7 border-t pt-5"
+        >
+          <p className="site-label-sm text-site-on-surface-variant mb-2">
+            {zh ? '选择客服页面语言' : 'Read this support page in'}
+          </p>
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link
+              href="/support"
+              aria-current={zh ? undefined : 'page'}
+              className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              English
+            </Link>
+            <Link
+              href="/zh/support"
+              aria-current={zh ? 'page' : undefined}
+              className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              简体中文
+            </Link>
+            {NEWS_LOCALES.map((other) => (
+              <Link
+                key={other}
+                href={`/${other}/support`}
+                className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
+              >
+                {NEWS_COPY[other].language}
+              </Link>
+            ))}
+          </div>
+        </nav>
         <section aria-labelledby="support-faq-heading">
           <h2
             id="support-faq-heading"
