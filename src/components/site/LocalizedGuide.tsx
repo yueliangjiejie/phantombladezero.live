@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ShareActions } from '@/components/site/ShareActions';
 import matter from 'gray-matter';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import rehypeSlug from 'rehype-slug';
@@ -172,6 +173,9 @@ export async function LocalizedGuide({
             timeZone: 'UTC',
           }).format(new Date(data.date))}
         </p>
+        <div className="mt-7">
+          <ShareActions url={pageUrl} title={data.title} locale={locale} />
+        </div>
         <div className="prose prose-lg prose-invert prose-a:text-[#e3c174] prose-headings:text-[#eee7d7] prose-table:block prose-table:overflow-x-auto prose-table:whitespace-nowrap sm:prose-table:whitespace-normal mt-9 max-w-none">
           {body}
         </div>

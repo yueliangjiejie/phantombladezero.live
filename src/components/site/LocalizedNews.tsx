@@ -8,6 +8,7 @@ import Script from 'next/script';
 import { fontVars } from '@/components/site/active-fonts';
 import { BackToTop } from '@/components/site/BackToTop';
 import { LocalizedSearchBox } from '@/components/site/LocalizedSearchBox';
+import { ShareActions } from '@/components/site/ShareActions';
 import matter from 'gray-matter';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import rehypeSlug from 'rehype-slug';
@@ -534,6 +535,9 @@ export async function NewsArticle({
             timeZone: 'UTC',
           }).format(new Date(NEWS_PUBLISHED))}
         </p>
+        <div className="mt-7">
+          <ShareActions url={pageUrl} title={data.title} locale={locale} />
+        </div>
         <div className="prose prose-lg prose-invert prose-a:text-[#e3c174] prose-headings:text-[#eee7d7] prose-table:block prose-table:overflow-x-auto prose-table:whitespace-nowrap sm:prose-table:whitespace-normal mt-9 max-w-none">
           {body}
         </div>
