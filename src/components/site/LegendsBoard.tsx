@@ -120,7 +120,7 @@ export function LegendsBoard({
           {copy.intro}
         </p>
         <nav
-          aria-label={locale === 'zh' ? '传奇页语言' : 'Legends languages'}
+          aria-label={copy.languages}
           className="flex flex-wrap gap-x-4 gap-y-1 text-sm"
         >
           {[

@@ -6,6 +6,7 @@ type Copy = {
   eyebrow: string;
   title: string;
   intro: string;
+  languages: string;
   wallEyebrow: string;
   wallTitle: string;
   wallEmpty: string;
@@ -65,6 +66,7 @@ export const LEGENDS_COPY: Record<LegendsLocale, Copy> = {
     title: 'Legends',
     intro:
       'Show your score or share your story. Scores are player-reported with screenshots; this fan site cannot verify them against game data.',
+    languages: 'Legends languages',
     wallEyebrow: 'Message wall',
     wallTitle: 'Player message wall',
     wallEmpty: 'No approved messages yet. Be the first.',
@@ -108,6 +110,7 @@ export const LEGENDS_COPY: Record<LegendsLocale, Copy> = {
     title: '传奇',
     intro:
       '展示你的战绩，也留下你的游玩故事。这里的成绩由玩家自报并附截图，本站未与游戏数据连接，无法验证成绩真实性。',
+    languages: '传奇页语言',
     wallEyebrow: '玩家留言',
     wallTitle: '玩家留言墙',
     wallEmpty: '还没有通过审核的留言。欢迎成为第一位。',
@@ -163,6 +166,7 @@ export const LEGENDS_COPY: Record<LegendsLocale, Copy> = {
     title: 'Legenden',
     intro:
       'Zeige deinen Punktestand oder erzähle von deinem Spiel. Ergebnisse werden von Spielern selbst mit Screenshot eingereicht; diese unabhängige Website kann sie nicht anhand der Spieldaten prüfen.',
+    languages: 'Sprachen der Legendenseite',
     wallEyebrow: 'Nachrichten',
     wallTitle: 'Pinnwand der Spieler',
     wallEmpty: 'Noch keine freigegebenen Nachrichten. Schreibe die erste.',
@@ -228,6 +232,7 @@ export const LEGENDS_COPY: Record<LegendsLocale, Copy> = {
     title: 'Leyendas',
     intro:
       'Muestra tu puntuación o cuenta tu experiencia. Los jugadores declaran sus resultados y adjuntan capturas; este sitio independiente no puede verificarlos con los datos del juego.',
+    languages: 'Idiomas de Leyendas',
     wallEyebrow: 'Mensajes',
     wallTitle: 'Muro de jugadores',
     wallEmpty: 'Aún no hay mensajes aprobados. Escribe el primero.',
@@ -292,6 +297,7 @@ export const LEGENDS_COPY: Record<LegendsLocale, Copy> = {
     title: 'Lendas',
     intro:
       'Mostre sua pontuação ou conte sua experiência. As pontuações são informadas pelos jogadores com capturas de tela; este site independente não consegue verificá-las nos dados do jogo.',
+    languages: 'Idiomas de Lendas',
     wallEyebrow: 'Mensagens',
     wallTitle: 'Mural dos jogadores',
     wallEmpty: 'Ainda não há mensagens aprovadas. Envie a primeira.',
@@ -353,6 +359,7 @@ export const LEGENDS_COPY: Record<LegendsLocale, Copy> = {
     title: 'Легенды',
     intro:
       'Покажите свой результат или расскажите о прохождении. Игроки сообщают результаты сами и прикладывают снимки экрана; этот независимый сайт не может сверить их с данными игры.',
+    languages: 'Языки страницы «Легенды»',
     wallEyebrow: 'Сообщения',
     wallTitle: 'Стена игроков',
     wallEmpty: 'Одобренных сообщений пока нет. Оставьте первое.',
