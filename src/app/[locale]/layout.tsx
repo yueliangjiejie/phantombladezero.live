@@ -61,10 +61,10 @@ export default async function LocaleLayout({
           strategy="beforeInteractive"
         />
         {/* First-party, cookieless traffic + geo collector (MoonAI infra).
-          * sessionStorage (not cookies) → page_path / referrer host / device
-          * type / engagement seconds only. Passed via next/script so
-          * document.currentScript.dataset resolves; afterInteractive keeps it
-          * off the first-paint critical path. */}
+         * sessionStorage (not cookies) → page_path / referrer host / device
+         * type / engagement seconds only. Passed via next/script so
+         * document.currentScript.dataset resolves; afterInteractive keeps it
+         * off the first-paint critical path. */}
         <Script
           id="moonai-traffic"
           src="https://moonai-geo.com/site-traffic.js"

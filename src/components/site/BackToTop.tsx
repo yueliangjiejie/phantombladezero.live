@@ -45,7 +45,7 @@ export function BackToTop({ label }: { label: string }) {
       title={label}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
-      className={`ui-shaped bg-site-surface-highest border-site-outline-strong text-site-on-surface hover:border-site-primary hover:text-site-primary active:border-site-primary active:text-site-primary fixed right-4 bottom-4 z-30 inline-flex h-11 w-11 items-center justify-center border shadow-lg backdrop-blur-sm transition-all duration-200 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-site-primary sm:right-6 sm:bottom-6 ${
+      className={`ui-shaped bg-site-surface-highest border-site-outline-strong text-site-on-surface hover:border-site-primary hover:text-site-primary active:border-site-primary active:text-site-primary focus-visible:outline-site-primary fixed right-4 bottom-4 z-30 inline-flex h-11 w-11 items-center justify-center border shadow-lg backdrop-blur-sm transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:right-6 sm:bottom-6 ${
         visible
           ? 'translate-y-0 opacity-100'
           : 'pointer-events-none translate-y-2 opacity-0'

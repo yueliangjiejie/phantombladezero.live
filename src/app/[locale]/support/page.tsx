@@ -207,7 +207,7 @@ export default async function SupportPage({
               <a
                 key={it.id}
                 href={`#${it.id}`}
-                className="site-chip inline-flex min-h-9 items-center gap-2 border border-site-outline-variant px-3 text-site-on-surface-variant no-underline transition-colors hover:border-site-primary hover:text-site-primary"
+                className="site-chip border-site-outline-variant text-site-on-surface-variant hover:border-site-primary hover:text-site-primary inline-flex min-h-9 items-center gap-2 border px-3 no-underline transition-colors"
               >
                 <span aria-hidden className="site-data text-site-primary">
                   {String(i + 1).padStart(2, '0')}
@@ -377,7 +377,7 @@ export default async function SupportPage({
                 href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-site-on-surface underline underline-offset-4 hover:text-site-primary"
+                className="text-site-on-surface hover:text-site-primary underline underline-offset-4"
               >
                 {c.label}
               </a>
