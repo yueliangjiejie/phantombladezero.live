@@ -260,6 +260,7 @@ const knownRoutes = new Set([
 function isPublishedInternationalRoute(locale: string, href: string): boolean {
   return (
     href === `/${locale}` ||
+    href === `/${locale}/contact` ||
     href === `/${locale}/guides/bosses` ||
     Object.values(LOCALIZED_GUIDE_PATHS).some(
       (guidePath) => href === `/${locale}${guidePath}`

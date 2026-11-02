@@ -55,6 +55,7 @@ function languageAlternates(pagePath: string) {
 }
 
 function localizedLastModified(locale: string, pagePath: string): string {
+  if (pagePath === '/contact') return '2026-11-02';
   if (pagePath === '/guides/news') return '2026-11-02';
   if (pagePath === '/' || pagePath === '/guides/bosses') return '2026-11-02';
   const newsSlug = pagePath.match(/^\/guides\/news\/([^/]+)$/)?.[1];
@@ -229,6 +230,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   const internationalPaths = [
     '/',
+    '/contact',
     '/guides/news',
     '/guides/bosses',
     ...NEWS_SLUGS.map((slug) => `/guides/news/${slug}`),

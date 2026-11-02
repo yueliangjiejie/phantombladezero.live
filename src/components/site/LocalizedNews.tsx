@@ -203,6 +203,12 @@ export function NewsLayout({
         <div className="mx-auto max-w-5xl px-4 sm:px-6">{children}</div>
         <footer className="mx-auto mt-16 max-w-5xl border-t border-[#9b824c]/30 px-4 py-7 text-sm text-[#c2b8a3] sm:px-6">
           <p>{copy.disclaimer}</p>
+          <Link
+            href={`/${locale}/contact`}
+            className="mt-3 inline-flex min-h-11 items-center text-[#e3c174] underline underline-offset-4"
+          >
+            {copy.contact}
+          </Link>
           <nav
             aria-label={copy.languages}
             className="mt-4 flex flex-wrap gap-x-5 gap-y-2"
