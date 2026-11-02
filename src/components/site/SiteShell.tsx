@@ -70,7 +70,7 @@ function SiteHeader({
     count: c.count,
   }));
   return (
-    <header className="border-site-outline-variant bg-site-surface border-b">
+    <header className="border-site-outline-variant bg-site-surface relative z-50 border-b">
       <nav
         className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-4 md:px-14"
         aria-label={locale === 'zh' ? '主导航' : 'Primary navigation'}
