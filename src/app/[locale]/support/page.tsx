@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BackToTop } from '@/components/site/BackToTop';
 import { FaqStatic } from '@/components/site/FaqStatic';
 import {
   buildPageMetadata,
@@ -217,15 +218,6 @@ export default async function SupportPage({
             ))}
           </nav>
           <FaqStatic items={zh ? faqItemsZh : faqItemsEn} />
-          <p className="mt-6 text-right">
-            <a
-              href="#top"
-              className="text-site-on-surface-variant hover:text-site-primary inline-flex min-h-9 items-center gap-1 text-sm underline underline-offset-4"
-            >
-              <span aria-hidden>↑</span>
-              {zh ? '回到顶部' : 'Back to top'}
-            </a>
-          </p>
         </section>
         <section aria-labelledby="related-support-heading">
           <h2
@@ -273,6 +265,7 @@ export default async function SupportPage({
             </li>
           </ul>
         </section>
+        <BackToTop label={zh ? '回到顶部' : 'Back to top'} />
         <h2 className="site-headline-md text-site-on-surface mt-12">
           {zh ? '仍然需要人工支持？' : 'Still need a human?'}
         </h2>
