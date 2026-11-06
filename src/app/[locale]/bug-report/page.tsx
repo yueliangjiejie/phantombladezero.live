@@ -132,7 +132,7 @@ export default async function BugReportPage({
                 href={
                   zh ? '/zh/support#support-faq-1' : '/support#support-faq-1'
                 }
-                className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
+                className="text-site-primary -my-1 inline-block py-1 underline underline-offset-4"
               >
                 {zh
                   ? '排除已知的崩溃 / 存档 / 退款类常见问题'
