@@ -146,6 +146,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: languageAlternates('/support'),
     },
     {
+      url: `${SITE}/bug-report`,
+      lastModified: '2026-11-06',
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      alternates: languageAlternates('/bug-report'),
+    },
+    {
       url: `${SITE}/about`,
       lastModified: '2026-10-30',
       changeFrequency: 'monthly',

@@ -285,6 +285,13 @@ export function LocalizedBossHub({ locale }: { locale: NewsLocale }) {
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {group.map((slug) => {
               const { data } = guide(locale, slug);
+              // GSC coverage for the Russian boss query: only the ru hub card
+              // for this slug carries the «Тройная угроза» alias. Other locales
+              // keep their own frontmatter title verbatim.
+              const cardTitle =
+                locale === 'ru' && slug === 'three-faced-puppet'
+                  ? `${data.title} («Тройная угроза»)`
+                  : data.title;
               return (
                 <Link
                   key={slug}
@@ -292,7 +299,7 @@ export function LocalizedBossHub({ locale }: { locale: NewsLocale }) {
                   className="min-h-11 rounded-lg border border-[#9b824c]/40 bg-[#161514] p-5 hover:border-[#e3c174] focus-visible:outline-2 focus-visible:outline-[#e3c174]"
                 >
                   <span className="text-lg font-semibold text-[#e3c174]">
-                    {data.title}
+                    {cardTitle}
                   </span>
                   <span className="mt-2 block text-sm leading-6 text-[#c7c0b2]">
                     {data.description}

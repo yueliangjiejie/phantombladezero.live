@@ -272,6 +272,16 @@ export default async function SupportPage({
             ? '上面的排查没解决，就用官方表单。'
             : 'If none of that worked, use the official form.'}
         </p>
+        <p className="site-body-md mt-4">
+          <Link
+            href={zh ? '/zh/bug-report' : '/bug-report'}
+            className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
+          >
+            {zh
+              ? '遇到疑似游戏内 Bug？先看反馈自查清单 →'
+              : 'Found an in-game bug? Start with the bug report checklist →'}
+          </Link>
+        </p>
         <a
           id="official-form"
           href={officialSupportUrl}
