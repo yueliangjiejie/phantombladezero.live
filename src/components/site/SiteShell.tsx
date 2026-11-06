@@ -114,41 +114,6 @@ function SiteHeader({
           locale={locale}
         />
       </nav>
-      {activeHref === '/' && (
-        <nav
-          aria-label={locale === 'zh' ? '首页资料语言' : 'Guide languages'}
-          className="border-site-outline-variant border-t"
-        >
-          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-5 gap-y-1 px-6 py-2 text-sm md:px-14">
-            <span className="text-site-on-surface-variant mr-1">
-              {locale === 'zh' ? '资料语言' : 'Guides in'}
-            </span>
-            <NextLink
-              href="/"
-              aria-current={locale === 'en' ? 'page' : undefined}
-              className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
-            >
-              English
-            </NextLink>
-            <NextLink
-              href="/zh"
-              aria-current={locale === 'zh' ? 'page' : undefined}
-              className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
-            >
-              简体中文
-            </NextLink>
-            {NEWS_LOCALES.map((newsLocale) => (
-              <NextLink
-                key={newsLocale}
-                href={`/${newsLocale}`}
-                className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
-              >
-                {NEWS_COPY[newsLocale].language}
-              </NextLink>
-            ))}
-          </div>
-        </nav>
-      )}
     </header>
   );
 }
@@ -166,6 +131,17 @@ function SiteFooter({
   // a single hub link before any content exists.
   const categories = getGuideCategories(locale);
   const isChinese = locale === 'zh';
+  // Six guide-language homepages. Kept in the footer (not the header) so the
+  // homepage stays clean while every en/zh page still links to each locale hub.
+  const languageLinks = [
+    { href: '/', label: 'English', locale: 'en' },
+    { href: '/zh', label: '简体中文', locale: 'zh' },
+    ...NEWS_LOCALES.map((newsLocale) => ({
+      href: `/${newsLocale}`,
+      label: NEWS_COPY[newsLocale].language,
+      locale: newsLocale,
+    })),
+  ];
   const guidesGroup: FooterLinkGroup = {
     heading: isChinese ? '攻略' : 'Guides',
     links: categories.length
@@ -279,24 +255,56 @@ function SiteFooter({
           ))}
         </div>
         <div
-          className="border-site-outline-variant text-site-outline mt-9 flex flex-wrap justify-between gap-3 border-t pt-5"
+          className="border-site-outline-variant text-site-outline mt-9 border-t pt-5"
           style={{
             fontFamily: 'var(--font-site-mono)',
             fontSize: 12,
             letterSpacing: '0.08em',
           }}
         >
-          <span>
-            © {new Date().getFullYear()} · {gameConfig.domain.toUpperCase()}
-          </span>
-          {gameConfig.contactEmail && (
-            <a
-              href={`mailto:${gameConfig.contactEmail}`}
-              className="hover:text-site-primary -my-1 inline-block py-1"
+          <nav
+            aria-label={isChinese ? '资料语言' : 'Guide languages'}
+            className="mb-3"
+          >
+            <p
+              className="text-site-on-surface-variant"
+              style={{
+                fontFamily: 'var(--font-site-body)',
+                fontSize: 13,
+                letterSpacing: 'normal',
+                lineHeight: 1.8,
+              }}
             >
-              {gameConfig.contactEmail}
-            </a>
-          )}
+              <span className="text-site-primary mr-2">
+                {isChinese ? '资料语言' : 'Guides in'}
+              </span>
+              {languageLinks.map((item, index) => (
+                <span key={item.href}>
+                  {index > 0 && <span aria-hidden="true"> · </span>}
+                  <NextLink
+                    href={item.href}
+                    aria-current={item.locale === locale ? 'page' : undefined}
+                    className="text-site-on-surface hover:text-site-primary -my-1 inline-block py-1"
+                  >
+                    {item.label}
+                  </NextLink>
+                </span>
+              ))}
+            </p>
+          </nav>
+          <div className="flex flex-wrap justify-between gap-3">
+            <span>
+              © {new Date().getFullYear()} · {gameConfig.domain.toUpperCase()}
+            </span>
+            {gameConfig.contactEmail && (
+              <a
+                href={`mailto:${gameConfig.contactEmail}`}
+                className="hover:text-site-primary -my-1 inline-block py-1"
+              >
+                {gameConfig.contactEmail}
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </footer>
