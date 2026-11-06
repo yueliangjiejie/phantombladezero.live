@@ -262,6 +262,16 @@ export default async function SupportPage({
                   : 'Check the Steam Deluxe upgrade contents'}
               </Link>
             </li>
+            <li>
+              <Link
+                href={zh ? '/zh/bug-report' : '/bug-report'}
+                className="text-site-primary underline underline-offset-4"
+              >
+                {zh
+                  ? '按 Bug 报告自查清单准备材料'
+                  : 'Prepare a bug report with the pre-submit checklist'}
+              </Link>
+            </li>
           </ul>
         </section>
         <h2 className="site-headline-md text-site-on-surface mt-12">
@@ -271,16 +281,6 @@ export default async function SupportPage({
           {zh
             ? '上面的排查没解决，就用官方表单。'
             : 'If none of that worked, use the official form.'}
-        </p>
-        <p className="site-body-md mt-4">
-          <Link
-            href={zh ? '/zh/bug-report' : '/bug-report'}
-            className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
-          >
-            {zh
-              ? '遇到疑似游戏内 Bug？先看反馈自查清单 →'
-              : 'Found an in-game bug? Start with the bug report checklist →'}
-          </Link>
         </p>
         <a
           id="official-form"

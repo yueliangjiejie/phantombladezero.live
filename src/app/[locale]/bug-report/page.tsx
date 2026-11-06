@@ -78,6 +78,30 @@ export default async function BugReportPage({
             ? '遇到疑似游戏内 Bug，先按下面的清单把信息备齐，再交给 S-GAME 官方支持表单。本站是独立玩家资料站，不代提交，也不处理账号与订单。'
             : 'If you hit a suspected in-game bug, gather the details below first, then send them through the official S-GAME support form. This is an independent fan reference: it does not submit reports or handle accounts and orders.'}
         </p>
+        <nav
+          aria-label={zh ? '页面语言' : 'Page language'}
+          className="border-site-outline-variant mt-7 border-t pt-5"
+        >
+          <p className="site-label-sm text-site-on-surface-variant mb-2">
+            {zh ? '选择页面语言' : 'Read this page in'}
+          </p>
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link
+              href="/bug-report"
+              aria-current={zh ? undefined : 'page'}
+              className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              English
+            </Link>
+            <Link
+              href="/zh/bug-report"
+              aria-current={zh ? 'page' : undefined}
+              className="text-site-primary inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              简体中文
+            </Link>
+          </div>
+        </nav>
 
         <section aria-labelledby="before-you-report">
           <h2
