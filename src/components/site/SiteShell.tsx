@@ -283,7 +283,7 @@ function SiteFooter({
                   {index > 0 && <span aria-hidden="true"> · </span>}
                   <NextLink
                     href={item.href}
-                    aria-current={item.locale === locale ? 'page' : undefined}
+                    aria-current={item.locale === locale ? 'true' : undefined}
                     className="text-site-on-surface hover:text-site-primary -my-1 inline-block py-1"
                   >
                     {item.label}

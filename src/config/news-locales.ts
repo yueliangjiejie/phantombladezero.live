@@ -2,6 +2,7 @@ export const NEWS_LOCALES = ['de', 'es', 'pt', 'ru'] as const;
 export type NewsLocale = (typeof NEWS_LOCALES)[number];
 
 export const NEWS_SLUGS = [
+  'patch-1-0302256',
   'day-one-patch',
   'preload-and-launch',
   'preorder-trailer',

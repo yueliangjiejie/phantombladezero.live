@@ -140,7 +140,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE}/support`,
-      lastModified: '2026-11-01',
+      lastModified: '2026-11-07',
       changeFrequency: 'monthly',
       priority: 0.7,
       alternates: languageAlternates('/support'),

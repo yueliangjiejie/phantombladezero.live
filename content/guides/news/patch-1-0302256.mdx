@@ -1,0 +1,51 @@
+---
+title: 'Phantom Blade Zero patch 1.0302256: faster PC startup, Hua nerf, crash fixes'
+description: 'S-GAME’s November 4, 2026 patch notes: fewer Hua grabs on two difficulties, shorter PC startup, new audio and control options, and the official shader-cache fix for crashes after updating.'
+date: '2026-11-07'
+lastModified: '2026-11-07'
+badge: 'Official update · Nov 4'
+relatedGuides:
+  - 'guide/getting-started'
+  - 'guide/complete-guide'
+  - 'bosses/hua-deathly-betrothed'
+---
+
+Also searched as: **Phantom Blade Zero update 1.0302256**, PBZ patch notes November 4, latest Phantom Blade Zero patch, Phantom Blade Zero crash after update, clear shader cache.
+
+S-GAME published its [first major post-launch patch notes](https://store.steampowered.com/news/app/4115450/view/1848557880478393) on **November 4, 2026**. On PC the build is labelled **Version 1.0302256**; PS5 coverage reports the same update as 1.302.289. This is a dated summary of that one announcement, not a running changelog. Before troubleshooting, check the build number in your client.
+
+## What changed in combat
+
+- **Hua, Deadly Betrothed uses fewer grab attacks** on Wayfarer and Pathbreaker difficulties. S-GAME explicitly says other difficulty settings are unaffected, so harder modes keep the original fight.
+- The studio also adjusted the combat behavior of “certain bosses and enemies” and some environmental mechanisms **without naming them**. We do not guess which ones changed.
+- If the [Hua fight](/guides/bosses/hua-deathly-betrothed) stopped you, the advice about leaving flower patches and dodging white projectiles sideways still applies; only the grab frequency on two difficulties was reduced.
+
+## Faster startup, and what to do if the update causes crashes
+
+S-GAME changed shader compilation so **ray-tracing shaders are no longer compiled by default at startup**, which it says significantly reduces launch times. Three cases follow from the notes:
+
+| Your setting | What happens after the patch |
+| --- | --- |
+| Ray tracing was off | A one-time shader recompile on first launch; S-GAME says it is short |
+| Ray tracing was on | You can launch without recompiling |
+| You enable ray tracing later | Its shaders compile separately on the next restart |
+
+The announcement also gives an explicit remedy for **crashes or stuttering after updating**: clear the game's shader cache and relaunch. In Steam, right-click Phantom Blade Zero → Manage → Browse local files, then open `PBZ\ProjectPBZ\Saved\Cache` and delete the files inside; shaders rebuild on the next launch. It also warns that **some third-party mods are not compatible with this update** and asks you to remove installed mods before reporting a fault. These are the studio's own instructions, not a general Windows fix.
+
+If a crash survives both steps, use the [support page](/support) to prepare a report with your system, build, and driver versions.
+
+## New options and PC fixes
+
+- Audio: “Hit Sound Intensity” and “Hit Impact Sound Intensity” sliders.
+- [PC] “Interact / Talk” can now be remapped on keyboard and controller.
+- Improved weapon hit feedback, adjusted SFX and dialogue volume, and updated weapon descriptions, skill descriptions, and controller button icons.
+- [PC] Less stuttering with Bluetooth controllers; NVIDIA Reflex now works on “Auto” with V-Sync enabled.
+- Fixed progression blockers, spots where the character could get stuck, cutscene and visual issues, several combat bugs, and hair rendering on certain AMD driver versions.
+
+The [controller and display options](/guides/guide/controller-and-display-options) page records the launch-era settings; the two sound sliders and the remap option are additions from this patch.
+
+## Does this replace the day-one notice?
+
+No. The [October 28 launch letter](/guides/news/day-one-patch) covered a roughly 5 GB launch patch and a time-specific NVIDIA driver recommendation (621.01 versus 617.42). The November 4 notes do not withdraw or restate that driver advice. Treat both as dated documents and compare with the current official notice before rolling a driver back.
+
+Source: [S-GAME, “Phantom Blade Zero — Patch Notes (Version 1.0302256)”](https://store.steampowered.com/news/app/4115450/view/1848557880478393), Steam Community Announcements, **November 4, 2026**. PS5 build number cross-checked against MP1st, November 4, 2026. Source checked **November 7, 2026**.

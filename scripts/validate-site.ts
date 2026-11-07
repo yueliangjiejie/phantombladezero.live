@@ -254,6 +254,9 @@ const knownRoutes = new Set([
   '/system-requirements',
   '/terms-of-service',
   '/troubleshooting',
+  // index,follow static pages outside content/guides (also listed in sitemap.ts)
+  '/support',
+  '/bug-report',
   ...GUIDE_CATEGORIES.map((category) => `/guides/${category.slug}`),
   ...defaultGuides.map((guide) => guide.href),
 ]);
