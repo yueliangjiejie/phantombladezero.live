@@ -11,6 +11,17 @@ import {
   newsLocalePath,
 } from '@/config/news-locales';
 
+/**
+ * The single share-card image every page points at.
+ *
+ * Exported because the localized metadata builders used to declare their own
+ * `openGraph` WITHOUT `images`. Next merges a child `openGraph` over the root
+ * layout's, so og:image silently vanished on every de/es/pt/ru page — Ahrefs
+ * reported "Open Graph tags incomplete" on 93 URLs, and sharing one of those
+ * pages to Discord or X produced a bare link with no card. Keep one source.
+ */
+export const SHARE_IMAGE = [envConfigs.app_preview_image];
+
 /** Route root is '', everything else keeps a single leading slash. */
 function normalizePath(path: string): string {
   if (!path || path === '/') return '';

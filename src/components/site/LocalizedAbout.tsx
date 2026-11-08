@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 import { gameConfig } from '@/config/game';
 import { NEWS_COPY, type NewsLocale } from '@/config/news-locales';
-import { hreflangAlternates } from '@/shared/lib/seo';
+import { hreflangAlternates, SHARE_IMAGE } from '@/shared/lib/seo';
 
 const COPY: Record<
   NewsLocale,
@@ -83,7 +83,18 @@ export function localizedAboutMetadata(locale: NewsLocale): Metadata {
     title: `${NEWS_COPY[locale].about} | Phantom Blade Zero`,
     description,
     alternates: { canonical: url, languages: hreflangAlternates('/about') },
-    openGraph: { title: NEWS_COPY[locale].about, description, url },
+    openGraph: {
+      title: NEWS_COPY[locale].about,
+      description,
+      url,
+      images: SHARE_IMAGE,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: NEWS_COPY[locale].about,
+      description,
+      images: SHARE_IMAGE,
+    },
   };
 }
 

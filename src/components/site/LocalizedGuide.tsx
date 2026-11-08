@@ -18,7 +18,7 @@ import {
   type LocalizedGuideSlug,
   type NewsLocale,
 } from '@/config/news-locales';
-import { hreflangAlternates } from '@/shared/lib/seo';
+import { hreflangAlternates, SHARE_IMAGE } from '@/shared/lib/seo';
 
 function guide(locale: NewsLocale, slug: LocalizedGuideSlug) {
   const file = path.join(
@@ -55,6 +55,13 @@ export function localizedGuideMetadata(
       description: data.description,
       url: url(locale, slug),
       type: 'article',
+      images: SHARE_IMAGE,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: data.title,
+      description: data.description,
+      images: SHARE_IMAGE,
     },
   };
 }

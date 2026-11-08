@@ -24,7 +24,7 @@ import {
   START_GUIDE_PATH,
   type NewsLocale,
 } from '@/config/news-locales';
-import { hreflangAlternates } from '@/shared/lib/seo';
+import { hreflangAlternates, SHARE_IMAGE } from '@/shared/lib/seo';
 
 const NEWS_ROOT = path.join(process.cwd(), 'content/localized-news');
 const NEWS_PUBLISHED = '2026-11-01';
@@ -71,6 +71,13 @@ export function newsHubMetadata(locale: NewsLocale): Metadata {
       title: copy.title,
       description: copy.description,
       url: url(locale),
+      images: SHARE_IMAGE,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: copy.title,
+      description: copy.description,
+      images: SHARE_IMAGE,
     },
   };
 }
@@ -89,6 +96,13 @@ export function newsArchiveMetadata(locale: NewsLocale): Metadata {
       title: copy.news,
       description: copy.newsDescription,
       url: archiveUrl,
+      images: SHARE_IMAGE,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: copy.news,
+      description: copy.newsDescription,
+      images: SHARE_IMAGE,
     },
   };
 }
@@ -111,6 +125,13 @@ export function newsArticleMetadata(
       description: data.description,
       url: pageUrl,
       type: 'article',
+      images: SHARE_IMAGE,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: data.title,
+      description: data.description,
+      images: SHARE_IMAGE,
     },
   };
 }
