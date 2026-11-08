@@ -3,6 +3,7 @@ import path from 'path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShareActions } from '@/components/site/ShareActions';
+import { BreadcrumbJsonLd } from '@/components/site/ui';
 import matter from 'gray-matter';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import rehypeSlug from 'rehype-slug';
@@ -268,6 +269,15 @@ export function LocalizedBossHub({ locale }: { locale: NewsLocale }) {
   const copy = bossHubCopy[locale];
   return (
     <main className="pt-8 sm:pt-12">
+      {/* 本地化攻略页与新闻页都已带面包屑，唯独两个 hub 没有 —— 补齐同一类页面。 */}
+      <BreadcrumbJsonLd
+        site={gameConfig.origin}
+        locale={locale}
+        items={[
+          { label: NEWS_COPY[locale].home, href: '/' },
+          { label: copy.title, href: '/guides/bosses' },
+        ]}
+      />
       <nav
         aria-label={NEWS_COPY[locale].home}
         className="text-sm text-[#c7c0b2]"
