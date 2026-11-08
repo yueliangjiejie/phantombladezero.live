@@ -241,7 +241,7 @@ export function MobileNav({
                       <NextLink
                         href={pathname}
                         onClick={() => setOpen(false)}
-                        className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm"
+                        className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm whitespace-nowrap"
                       >
                         {localeNames[itemLocale] ?? itemLocale.toUpperCase()}
                       </NextLink>
@@ -250,7 +250,7 @@ export function MobileNav({
                         href={pathname}
                         locale={itemLocale}
                         onClick={() => setOpen(false)}
-                        className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm"
+                        className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm whitespace-nowrap"
                       >
                         {localeNames[itemLocale] ?? itemLocale.toUpperCase()}
                       </Link>
@@ -263,7 +263,7 @@ export function MobileNav({
                       <a
                         href={newsLocalePath(newsLocale, pathname)}
                         onClick={() => setOpen(false)}
-                        className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm"
+                        className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm whitespace-nowrap"
                       >
                         {NEWS_COPY[newsLocale].language}
                       </a>
