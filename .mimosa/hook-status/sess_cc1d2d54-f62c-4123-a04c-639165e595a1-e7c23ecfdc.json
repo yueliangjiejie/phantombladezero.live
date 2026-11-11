@@ -1,14 +1,14 @@
 {
   "schemaVersion": "mimosa-hook-status/v1",
-  "recordedAt": "2026-11-11T16:43:37.320Z",
+  "recordedAt": "2026-11-11T17:00:16.634Z",
   "sessionId": "sess_cc1d2d54-f62c-4123-a04c-639165e595a1",
   "event": "PostToolUse",
   "toolName": "Edit",
-  "file": "scripts/mdx-metadata-to-frontmatter.ts",
+  "file": "scripts/pbz-cards/sources.json",
   "outcome": "clear",
   "coverage": "complete",
   "findingCount": 0,
-  "durationMs": 5,
+  "durationMs": 2,
   "hostState": "hook_complete",
   "reportHint": ".mimosa/reports/"
 }

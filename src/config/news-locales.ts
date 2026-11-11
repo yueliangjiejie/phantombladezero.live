@@ -31,6 +31,8 @@ export const LOCALIZED_GUIDE_PATHS = {
   'meng-hua': '/guides/bosses/meng-hua',
   'mu-xiaokui': '/guides/bosses/mu-xiaokui',
   'zuo-shang-true-long': '/guides/bosses/zuo-shang-true-long',
+  'mo-yuan': '/guides/bosses/mo-yuan',
+  'leng-tu': '/guides/bosses/leng-tu',
   'controller-and-display-options':
     '/guides/guide/controller-and-display-options',
   'key-art': '/guides/guide/key-art',
