@@ -121,3 +121,15 @@
 ### 装饰性动效忽略了 reduced-motion
 - **修法：** 所有 sprite/闪烁/按压动画都在 `pixel-utils.css` 里用
   `@media (prefers-reduced-motion: reduce)` 收口。保持这样。
+
+### 部署把 main 的成果从线上抹掉（11-07 事故）
+- **症状：** 线上缺了 main 已合入的功能（support FAQ、robots 屏蔽清单、四语言页、统计脚本……），且每次新部署后"又没了"。查 main 分支一切正常。
+- **原因：** 部署发自一个停在 10-31 的旧分支 + 未提交工作区（本仓库是多人多 worktree 协作，`~/Projects/pbz-wiki` 检出 main）。`opennextjs-cloudflare deploy` 构建"当前目录的现状"，不校验它是否包含主干最新提交——落后 30+ 个提交照样部署成功。
+- **修法：** `scripts/preflight-deploy.mjs` 已接入 `cf:deploy`/`cf:upload`（package.json 里 && 链首）。两条硬规则：①HEAD 必须包含本地 `main` 与 `origin/main`（本地那条覆盖另一 worktree 已提交未推送的场景）；②工作区必须干净。紧急通道 `DEPLOY_ALLOW_DIRTY=1 pnpm cf:deploy`（仅限 commit 被阻塞等特殊情况，事后必须补提交）。
+- **同类陷阱（同日踩到）：** 3way 文本合并无冲突 ≠ 语义无冲突。旧修复「未发布语言 308 回英文」在 main 发布 de/es/pt/ru 四语言后变成了反向破坏（把真实内容挡在门外）。合并旧工作区增量后，逐条核对旧规则的前提是否还成立。
+- **验证：** 部署日志开头有 `✓ 部署前置检查通过`（含分支、领先/落后、脏文件数）；故意落后时输出缺失提交清单并退出 1。
+
+### 静默缓存包装改了 name，部署后 guide 内页全 404
+- **症状：** 把 staticAssetsIncrementalCache 包一层静默 set() 后部署，错误日志确实归零，但 `/guides/**/*` 预渲染页 404。
+- **原因：** 部署时的 populate 步骤（populate-cache.js）按 override 的 `name` **精确匹配** `'cf-static-assets-incremental-cache'` 才把 `.open-next/cache` 拷进静态资产；改名后落进 default 分支（"does not need populating"），缓存资产没上传。
+- **修法：** 包装可以，`name` 必须原样保留（open-next.config.ts 有注释锁定）。验证要点：部署日志出现 `Successfully populated static assets cache`，且抽查一个 guide 内页 200。

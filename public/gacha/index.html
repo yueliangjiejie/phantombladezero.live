@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Phantom Cards — Phantom Blade Zero Fan Card Gacha</title>
+<meta name="description" content="Open packs and collect every Phantom Blade Zero boss, Phantom Edge and region as trading cards. Rule-based rarity, daily boss battles, bilingual. Unofficial fan feature — not affiliated with S-GAME.">
+<meta property="og:title" content="Phantom Cards — Phantom Blade Zero Fan Card Gacha">
+<meta property="og:description" content="Collect every boss, Phantom Edge and region as cards. Free fan mini-game.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0a07">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎴</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-wrap">
+    <a class="brand" href="/"><span class="logo">⚔</span> Phantom Cards</a>
+    <a class="back-wiki" href="/"><span aria-hidden="true">↩</span> <span data-i18n="backWiki">Wiki</span></a>
+  </div>
+  <div class="top-stats">
+    <span id="top-owned" title="">📦 0</span>
+    <span id="top-packs" title="">🎴 10</span>
+    <button id="lang-btn" class="lang-btn" aria-label="Switch language">中</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="open" role="tab" data-i18n="tabOpen">Open</button>
+  <button class="tab" data-tab="collection" role="tab" data-i18n="tabCollection">Collection</button>
+  <button class="tab" data-tab="battle" role="tab" data-i18n="tabBattle">Battle</button>
+  <button class="tab" data-tab="boss" role="tab" data-i18n="tabBoss">Boss</button>
+  <button class="tab" data-tab="about" role="tab" data-i18n="tabAbout">About</button>
+</nav>
+
+<main>
+  <!-- ============ OPEN ============ -->
+  <section id="tab-open" class="panel active">
+    <div class="open-stage">
+      <div class="pack-count" id="packs-count">🎴 10 / 10</div>
+      <div class="regen-note" id="regen-note"></div>
+      <button id="open-btn" class="pack-btn" aria-label="Open a pack">
+        <div class="pack-art"><span>刃</span><span>Pack</span></div>
+      </button>
+      <p class="hint" id="hint"></p>
+      <div class="pity-note" id="pity-note"></div>
+    </div>
+  </section>
+
+  <!-- ============ COLLECTION ============ -->
+  <section id="tab-collection" class="panel">
+    <div class="coll-head">
+      <div class="completion">
+        <div class="completion-bar"><div id="completion-fill"></div></div>
+        <div id="completion-text"></div>
+      </div>
+      <div class="tier-filter" id="tier-filter"></div>
+      <div class="coll-sort">
+        <select id="coll-sort" aria-label="Sort collection">
+          <option value="new">Newest first</option>
+          <option value="rarity">Rarity (high→low)</option>
+          <option value="atk">ATK (high→low)</option>
+          <option value="def">DEF (high→low)</option>
+          <option value="name">Name A→Z</option>
+        </select>
+      </div>
+    </div>
+    <div id="collection-grid" class="card-grid"></div>
+    <div id="collection-empty" class="empty"></div>
+  </section>
+
+  <!-- ============ BATTLE ============ -->
+  <section id="tab-battle" class="panel">
+    <div class="deck-head">
+      <h3 id="deck-title">Your Deck</h3>
+      <button id="autofill-deck" class="mini-btn">⚡</button>
+      <button id="clear-deck" class="mini-btn ghost">✕</button>
+    </div>
+    <div id="deck-slots" class="card-grid deck-grid"></div>
+    <div class="battle-controls">
+      <button id="battle-btn" class="primary-btn">⚔️</button>
+    </div>
+    <div id="battle-result" class="battle-result hidden"></div>
+    <div id="battle-arena" class="battle-arena hidden">
+      <div class="battle-side" id="side-a"><h4 id="side-a-h">You</h4><div class="battle-cards"></div></div>
+      <div class="vs">VS</div>
+      <div class="battle-side" id="side-b"><h4 id="side-b-h">CPU</h4><div class="battle-cards"></div></div>
+    </div>
+    <div id="battle-log" class="battle-log hidden"></div>
+    <div class="battle-record" id="battle-record"></div>
+  </section>
+
+  <!-- ============ BOSS ============ -->
+  <section id="tab-boss" class="panel">
+    <div id="boss-view"></div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="tab-about" class="panel">
+    <div class="about">
+      <h3 id="how-title">How it works</h3>
+      <ul id="how-list"></ul>
+      <h3 id="data-title">Your data</h3>
+      <p id="data-body"></p>
+      <div class="about-actions">
+        <button id="export-btn" class="mini-btn">⬇️</button>
+        <label id="import-label" class="mini-btn" for="import-file">⬆️</label>
+        <input type="file" id="import-file" accept="application/json" hidden>
+        <button id="reset-btn" class="mini-btn danger">🗑</button>
+      </div>
+      <div id="stats-box" class="stats-box"></div>
+      <h3 id="credits-title">Credits &amp; license</h3>
+      <p id="license-text" class="license"></p>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<div id="modal-root"></div>
+<div id="reveal-root"></div>
+
+<footer class="foot" id="foot"></footer>
+
+<noscript><p style="text-align:center;padding:2rem">Phantom Cards needs JavaScript to run.</p></noscript>
+
+<script src="data.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

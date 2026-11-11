@@ -4,6 +4,7 @@ export type LegendEntry = {
   message: string;
   score: number | null;
   created_at: number;
+  badge?: string | null;
 };
 
 // A Beijing day switches at 20:00 CST, which is 12:00 UTC year round.

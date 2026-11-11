@@ -34,7 +34,7 @@ export async function GET(request: Request) {
     const dateColumn = board === 'daily' ? 'approved_at' : 'created_at';
     const { results } = await db
       .prepare(
-        `SELECT id, name, message, score, created_at FROM community_entries
+        `SELECT id, name, message, score, badge, created_at FROM community_entries
        WHERE status = 'approved' AND score IS NOT NULL AND ${dateColumn} >= ?
        ORDER BY score DESC, created_at ASC LIMIT 10 OFFSET ?`
       )
@@ -57,7 +57,7 @@ export async function GET(request: Request) {
   }
   const { results } = await db
     .prepare(
-      `SELECT id, name, message, score, created_at FROM community_entries
+      `SELECT id, name, message, score, badge, created_at FROM community_entries
      WHERE status = 'approved' ORDER BY created_at DESC LIMIT 200`
     )
     .all<LegendEntry>();
@@ -97,7 +97,15 @@ export async function POST(request: Request) {
     request.headers.get('cf-connecting-ip') ??
     (process.env.NODE_ENV === 'development' ? 'local' : '');
   if (!ip) return json({ error: 'Missing client address' }, 400);
-  const form = await request.formData();
+  // Bots POST JSON/garbage to open endpoints daily; formData() throws on
+  // non-form bodies, which surfaced as Worker 500s in the Cloudflare error
+  // graph. Answer those with a clean 400 instead.
+  let form: FormData;
+  try {
+    form = await request.formData();
+  } catch {
+    return json({ error: 'Expected multipart form data' }, 400);
+  }
   if (form.get('website')) return json({ ok: true });
   const name = String(form.get('name') ?? '').trim();
   const message = String(form.get('message') ?? '').trim();
@@ -125,6 +133,9 @@ export async function POST(request: Request) {
   const file = upload instanceof File && upload.size > 0 ? upload : null;
   if (score !== null && !file)
     return json({ error: 'A score requires a screenshot' }, 400);
+  // Optional self-reported badge (fan card-collection completion). Whitelist only.
+  const badgeRaw = String(form.get('badge') ?? '').trim();
+  const badge = badgeRaw === 'gacha' ? 'gacha' : null;
   if (file && (file.size < 100 || file.size > 250_000))
     return json({ error: 'Screenshot must be under 250 KB' }, 400);
   const bytes = file ? new Uint8Array(await file.arrayBuffer()) : null;
@@ -158,14 +169,15 @@ export async function POST(request: Request) {
   const id = crypto.randomUUID();
   await db
     .prepare(
-      `INSERT INTO community_entries (id,name,message,score,proof_mime,proof,status,created_at,ip_hash,content_hash)
-     VALUES (?,?,?,?,?,?,'pending',?,?,?)`
+      `INSERT INTO community_entries (id,name,message,score,badge,proof_mime,proof,status,created_at,ip_hash,content_hash)
+     VALUES (?,?,?,?,?,?,?,'pending',?,?,?)`
     )
     .bind(
       id,
       name,
       message,
       score,
+      badge,
       file?.type ?? null,
       bytes,
       Date.now(),

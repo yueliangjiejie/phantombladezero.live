@@ -174,6 +174,18 @@ export function LegendsBoard({
                   <strong className="text-site-on-surface break-all">
                     {entry.name}
                   </strong>
+                  {entry.badge === 'gacha' && (
+                    <span
+                      className="border-site-primary text-site-primary border px-2 py-0.5 text-xs"
+                      title={
+                        locale === 'zh'
+                          ? '自报集齐抽卡图鉴（未经验证）'
+                          : 'Self-reported card collection completion (unverified)'
+                      }
+                    >
+                      🎴 {locale === 'zh' ? '集卡完成' : 'Card collector'}
+                    </span>
+                  )}
                   {entry.high && (
                     <span className="border-site-primary text-site-primary border px-2 py-0.5 text-xs">
                       {copy.highScore}
@@ -267,6 +279,19 @@ export function LegendsBoard({
               accept="image/png,image/jpeg,image/webp"
               className="border-site-outline-strong bg-site-surface-container text-site-on-surface file:bg-site-primary file:text-site-on-primary min-h-11 w-full min-w-0 border text-sm file:mr-3 file:min-h-11 file:border-0 file:px-3"
             />
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              name="badge"
+              value="gacha"
+              className="size-4 accent-current"
+            />
+            <span className="text-site-on-surface-variant">
+              {locale === 'zh'
+                ? '🎴 我已在抽卡图鉴集齐全部卡牌（自报，与成绩一样不经验证）'
+                : '🎴 I completed the card collection mini-game (self-reported, unverified like scores)'}
+            </span>
           </label>
           <button
             disabled={submitting}

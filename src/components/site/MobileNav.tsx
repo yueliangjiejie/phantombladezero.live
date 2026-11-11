@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import NextLink from 'next/link';
 
 import { Link, usePathname } from '@/core/i18n/navigation';
 import type { NavItem } from '@/config/game';
-import { localeNames, locales } from '@/config/locale';
+import { defaultLocale, localeNames, locales } from '@/config/locale';
 import {
   isPublishedInternationalPath,
   NEWS_COPY,
@@ -233,14 +234,27 @@ export function MobileNav({
               <ul className="flex flex-wrap gap-x-5 gap-y-2">
                 {locales.map((itemLocale) => (
                   <li key={itemLocale}>
-                    <Link
-                      href={pathname}
-                      locale={itemLocale}
-                      onClick={() => setOpen(false)}
-                      className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm"
-                    >
-                      {localeNames[itemLocale] ?? itemLocale.toUpperCase()}
-                    </Link>
+                    {/* Same default-locale exception as LocaleSwitcher: an
+                        explicit locale="en" makes next-intl emit `/en/...`,
+                        which middleware 307s away. See that file for detail. */}
+                    {itemLocale === defaultLocale ? (
+                      <NextLink
+                        href={pathname}
+                        onClick={() => setOpen(false)}
+                        className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm whitespace-nowrap"
+                      >
+                        {localeNames[itemLocale] ?? itemLocale.toUpperCase()}
+                      </NextLink>
+                    ) : (
+                      <Link
+                        href={pathname}
+                        locale={itemLocale}
+                        onClick={() => setOpen(false)}
+                        className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm whitespace-nowrap"
+                      >
+                        {localeNames[itemLocale] ?? itemLocale.toUpperCase()}
+                      </Link>
+                    )}
                   </li>
                 ))}
                 {isPublishedInternationalPath(pathname) &&
@@ -249,7 +263,7 @@ export function MobileNav({
                       <a
                         href={newsLocalePath(newsLocale, pathname)}
                         onClick={() => setOpen(false)}
-                        className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm"
+                        className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm whitespace-nowrap"
                       >
                         {NEWS_COPY[newsLocale].language}
                       </a>

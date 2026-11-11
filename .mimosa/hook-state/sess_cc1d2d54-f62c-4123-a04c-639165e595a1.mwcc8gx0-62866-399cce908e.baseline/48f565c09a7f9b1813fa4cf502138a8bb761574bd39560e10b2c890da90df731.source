@@ -1,0 +1,8 @@
+// @ts-nocheck -- skip type checking
+import * as docs_3 from "../content/docs/official-sources.zh.mdx?collection=docs&hash=1793415487625"
+import * as docs_2 from "../content/docs/official-sources.mdx?collection=docs&hash=1793415487625"
+import * as docs_1 from "../content/docs/index.zh.mdx?collection=docs&hash=1793415487625"
+import * as docs_0 from "../content/docs/index.mdx?collection=docs&hash=1793415487625"
+import { _runtime } from "fumadocs-mdx"
+import * as _source from "../source.config"
+export const docs = _runtime.docs<typeof _source.docs>([{ info: {"path":"index.mdx","absolutePath":"/Users/yguyg/ObsidianVaults/小红书知识库/08.项目/22.游戏站/pbz-wiki-legends/content/docs/index.mdx"}, data: docs_0 }, { info: {"path":"index.zh.mdx","absolutePath":"/Users/yguyg/ObsidianVaults/小红书知识库/08.项目/22.游戏站/pbz-wiki-legends/content/docs/index.zh.mdx"}, data: docs_1 }, { info: {"path":"official-sources.mdx","absolutePath":"/Users/yguyg/ObsidianVaults/小红书知识库/08.项目/22.游戏站/pbz-wiki-legends/content/docs/official-sources.mdx"}, data: docs_2 }, { info: {"path":"official-sources.zh.mdx","absolutePath":"/Users/yguyg/ObsidianVaults/小红书知识库/08.项目/22.游戏站/pbz-wiki-legends/content/docs/official-sources.zh.mdx"}, data: docs_3 }], [{"info":{"path":"meta.json","absolutePath":"/Users/yguyg/ObsidianVaults/小红书知识库/08.项目/22.游戏站/pbz-wiki-legends/content/docs/meta.json"},"data":{"title":"Sources","pages":["index","official-sources"]}}])

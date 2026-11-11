@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "mimosa-hook-status/v1",
+  "recordedAt": "2026-11-06T14:37:09.733Z",
+  "sessionId": "sess_363833cb-1390-4708-adad-df159d5fc33c",
+  "event": "PostToolUse",
+  "toolName": "Edit",
+  "file": "gacha/styles.css",
+  "outcome": "clear",
+  "coverage": "complete",
+  "findingCount": 0,
+  "durationMs": 2,
+  "hostState": "hook_complete",
+  "reportHint": ".mimosa/reports/"
+}

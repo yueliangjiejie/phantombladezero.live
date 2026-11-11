@@ -98,6 +98,36 @@ const nextConfig = {
         destination: '/zh/guides/guide/game-overview',
         permanent: true,
       },
+      // The /gacha mini-game is a static page outside the locale router, but
+      // next-intl prefixes its nav link with /zh on the Chinese locale. Send
+      // those visits to the real static page (302: locale-neutral, not SEO-fixed;
+      // destination is the exact file since html_handling "none" — see below).
+      { source: '/zh/gacha', destination: '/gacha/index.html', permanent: false },
+      { source: '/zh/gacha/:path*', destination: '/gacha/:path*', permanent: false },
+      // wrangler's html_handling: "none" (added for the Baidu .html verify file)
+      // stopped Workers Assets from serving /gacha/ → index.html, so the
+      // directory path fell through to the Worker and 404'd. Route both forms
+      // to the exact file, which html_handling "none" serves as-is.
+      { source: '/gacha', destination: '/gacha/index.html', permanent: false },
+      { source: '/gacha/', destination: '/gacha/index.html', permanent: false },
+      // Locales that are accepted by the template's SUPPORTED_LOCALES but have
+      // NO published content — they render fallback 404s (some were indexed).
+      // 301 them to the unprefixed English URL so visitors and crawlers land
+      // on real content.
+      // NOTE: de/es/pt/ru were REMOVED from this list on 2026-11-07 — main now
+      // publishes four-language pages (middleware whitelists them; see
+      // src/middleware.ts) and redirecting them here was masking real content.
+      ...['id', 'ja', 'ko', 'fr'].flatMap((loc) => [
+        { source: `/${loc}`, destination: '/', permanent: true },
+        { source: `/${loc}/:path*`, destination: '/:path*', permanent: true },
+      ]),
+      // English is the default locale and lives WITHOUT a prefix (localePrefix
+      // "as-needed"). Old hreflang/locale-switcher code emitted /en/... URLs
+      // that Google crawled and keeps retrying via the middleware's 307; a
+      // permanent 301 here consolidates those 38+ URLs into the canonical
+      // unprefixed pages instead of leaving the "auto-redirect" bucket open.
+      { source: '/en', destination: '/', permanent: true },
+      { source: '/en/:path*', destination: '/:path*', permanent: true },
     ];
   },
   experimental: {

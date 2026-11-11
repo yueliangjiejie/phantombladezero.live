@@ -1,0 +1,339 @@
+{
+  "schemaVersion": "mimosa-finding-ledger-batch/v1",
+  "batchId": "stop-20261106T130751375Z-46598-f2b3c38c604e",
+  "runId": "20261106T130751375Z-46598-f2b3c38c604e",
+  "runStatus": "inconclusive",
+  "coverage": {
+    "status": "partial",
+    "reasons": [
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/9149-e04a910f2c9def05.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/page-23866196455a4b97.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/terms-of-service/page-53e08d4a7d151f5b.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/system-requirements/page-98dd9cb9cd557227.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/support/page-18eb9d6fb558c7d1.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/search/page-6cd45662b831ecb3.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/privacy-policy/page-53e08d4a7d151f5b.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/legends/page-c95cc267e9595678.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/guides/[[...slug]]/page-13ccee3e7ea1619f.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/faq/page-b1b601edb143d0bd.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/database/[[...slug]]/page-902ce0d848b2a394.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/contact/page-18eb9d6fb558c7d1.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/admin/legends/page-3221fa8694f71c80.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/about/page-18eb9d6fb558c7d1.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/OxT1kPw0mM-cNYbKzUU2z/_buildManifest.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/OxT1kPw0mM-cNYbKzUU2z/_ssgManifest.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/9149-e04a910f2c9def05.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/page-23866196455a4b97.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/terms-of-service/page-53e08d4a7d151f5b.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/system-requirements/page-98dd9cb9cd557227.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/support/page-18eb9d6fb558c7d1.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/search/page-6cd45662b831ecb3.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/privacy-policy/page-53e08d4a7d151f5b.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/legends/page-c95cc267e9595678.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/guides/[[...slug]]/page-13ccee3e7ea1619f.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/faq/page-b1b601edb143d0bd.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/database/[[...slug]]/page-902ce0d848b2a394.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/contact/page-18eb9d6fb558c7d1.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/admin/legends/page-3221fa8694f71c80.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/[locale]/about/page-18eb9d6fb558c7d1.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/OxT1kPw0mM-cNYbKzUU2z/_buildManifest.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/OxT1kPw0mM-cNYbKzUU2z/_ssgManifest.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      }
+    ]
+  },
+  "source": {
+    "component": "zcode-hook",
+    "operationId": "Stop"
+  },
+  "revision": "868ab1ab4ccb0e118b098942cc3972b8fb5698e8",
+  "diffHash": "bb8a8640b588dcdc440d203209919bf2fa816ab8063e588ff43c12fdfc6ad049",
+  "rulesVersion": "unavailable",
+  "sessionHash": "e4c572e2bdc3b137914fd46c37c57c5ea12747df9875c140a3c191377594d6cb",
+  "reportRef": ".mimosa/reports/task-review-sess_363833cb-1390-4708-adad-df159d5fc33c-20261106T130751375Z-46598-f2b3c38c604e.json",
+  "events": [],
+  "observedFindingIds": [],
+  "verifiedFiles": [
+    {
+      "file": ".open-next/cloudflare/init.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/chunks/9149-e04a910f2c9def05.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/chunks/app/[locale]/page-23866196455a4b97.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/chunks/app/[locale]/terms-of-service/page-53e08d4a7d151f5b.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/chunks/app/[locale]/system-requirements/page-98dd9cb9cd557227.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/chunks/app/[locale]/support/page-18eb9d6fb558c7d1.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/chunks/app/[locale]/search/page-6cd45662b831ecb3.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/chunks/app/[locale]/privacy-policy/page-53e08d4a7d151f5b.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/chunks/app/[locale]/legends/page-c95cc267e9595678.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/chunks/app/[locale]/guides/[[...slug]]/page-13ccee3e7ea1619f.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/chunks/app/[locale]/faq/page-b1b601edb143d0bd.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/chunks/app/[locale]/database/[[...slug]]/page-902ce0d848b2a394.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/chunks/app/[locale]/contact/page-18eb9d6fb558c7d1.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/chunks/app/[locale]/admin/legends/page-3221fa8694f71c80.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/chunks/app/[locale]/about/page-18eb9d6fb558c7d1.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/OxT1kPw0mM-cNYbKzUU2z/_buildManifest.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/OxT1kPw0mM-cNYbKzUU2z/_ssgManifest.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/.build/durable-objects/queue.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    }
+  ],
+  "recordedAt": "2026-11-06T13:07:51.587Z"
+}

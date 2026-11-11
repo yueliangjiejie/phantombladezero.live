@@ -2,6 +2,7 @@ export const NEWS_LOCALES = ['de', 'es', 'pt', 'ru'] as const;
 export type NewsLocale = (typeof NEWS_LOCALES)[number];
 
 export const NEWS_SLUGS = [
+  'patch-1-0302256',
   'day-one-patch',
   'preload-and-launch',
   'preorder-trailer',
@@ -15,12 +16,21 @@ export const LOCALIZED_GUIDE_PATHS = {
   'complete-guide': COMPLETE_GUIDE_PATH,
   'game-overview': '/guides/guide/game-overview',
   'deluxe-edition-upgrade': '/guides/guide/deluxe-edition-upgrade',
+  'artbook': '/guides/guide/artbook',
+  'triple-threat-quest': '/guides/guide/triple-threat-quest',
   'weapons-and-shadow-armaments': '/guides/combat/weapons-and-shadow-armaments',
+  'best-weapons': '/guides/combat/best-weapons',
   'seven-star-sword-formation': '/guides/bosses/seven-star-sword-formation',
   'first-week-combat-guide': '/guides/combat/first-week-combat-guide',
   'gold-masked-one': '/guides/bosses/gold-masked-one',
   'hua-deathly-betrothed': '/guides/bosses/hua-deathly-betrothed',
   'three-faced-puppet': '/guides/bosses/three-faced-puppet',
+  'the-hunt': '/guides/bosses/the-hunt',
+  'peng-meng': '/guides/bosses/peng-meng',
+  'hua-qianxiao': '/guides/bosses/hua-qianxiao',
+  'meng-hua': '/guides/bosses/meng-hua',
+  'mu-xiaokui': '/guides/bosses/mu-xiaokui',
+  'zuo-shang-true-long': '/guides/bosses/zuo-shang-true-long',
   'controller-and-display-options':
     '/guides/guide/controller-and-display-options',
   'key-art': '/guides/guide/key-art',

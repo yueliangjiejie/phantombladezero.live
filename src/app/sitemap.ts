@@ -54,29 +54,32 @@ function languageAlternates(pagePath: string) {
   return { languages };
 }
 
+// Precomputed at module load from constants ONLY: "locale:pagePath" → the
+// content file backing that route. Caller arguments are used purely as lookup
+// keys, so no caller value can steer the filesystem path.
+const LOCALIZED_FILES = new Map<string, string>(
+  NEWS_LOCALES.flatMap((locale) => [
+    ...NEWS_SLUGS.map((slug) => [
+      `${locale}:/guides/news/${slug}`,
+      `content/localized-news/${locale}/${slug}.mdx`,
+    ]),
+    ...Object.entries(LOCALIZED_GUIDE_PATHS).map(([slug, route]) => [
+      `${locale}:${route}`,
+      `content/localized-guides/${locale}/${slug}.mdx`,
+    ]),
+  ] as [string, string][])
+);
+
 function localizedLastModified(locale: string, pagePath: string): string {
   if (pagePath === '/about') return '2026-11-02';
   if (pagePath === '/contact') return '2026-11-02';
   if (pagePath === '/guides/news') return '2026-11-02';
   if (pagePath === '/' || pagePath === '/guides/bosses') return '2026-11-02';
-  const newsSlug = pagePath.match(/^\/guides\/news\/([^/]+)$/)?.[1];
-  const guideSlug = Object.entries(LOCALIZED_GUIDE_PATHS).find(
-    ([, route]) => route === pagePath
-  )?.[0];
-  const file = newsSlug
-    ? path.join(
-        process.cwd(),
-        'content/localized-news',
-        locale,
-        `${newsSlug}.mdx`
-      )
-    : path.join(
-        process.cwd(),
-        'content/localized-guides',
-        locale,
-        `${guideSlug}.mdx`
-      );
-  const { data } = matter(fs.readFileSync(file, 'utf8'));
+  const rel = LOCALIZED_FILES.get(`${locale}:${pagePath}`);
+  if (!rel) return '2026-11-02';
+  const { data } = matter(
+    fs.readFileSync(path.join(process.cwd(), rel), 'utf8')
+  );
   return data.lastModified ?? data.date;
 }
 
@@ -140,7 +143,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE}/support`,
-      lastModified: '2026-11-01',
+      lastModified: '2026-11-07',
       changeFrequency: 'monthly',
       priority: 0.7,
       alternates: languageAlternates('/support'),

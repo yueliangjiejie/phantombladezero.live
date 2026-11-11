@@ -11,7 +11,11 @@ import {
 
 import { source } from '@/core/docs/source';
 import { defaultLocale } from '@/config/locale';
-import { hreflangAlternates, localizedUrl } from '@/shared/lib/seo';
+import {
+  hreflangAlternates,
+  localizedUrl,
+  SHARE_IMAGE,
+} from '@/shared/lib/seo';
 
 // No `revalidate`: it would put the route in ISR mode. Cloudflare Workers has no
 // cache backend, so every request MISSes, falls back to a runtime render, and
@@ -76,6 +80,13 @@ export async function generateMetadata(props: {
       description: page.data.description,
       url: canonical,
       type: 'article',
+      images: SHARE_IMAGE,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: page.data.title,
+      description: page.data.description,
+      images: SHARE_IMAGE,
     },
   };
 }

@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 import { gameConfig } from '@/config/game';
 import { NEWS_COPY, type NewsLocale } from '@/config/news-locales';
-import { hreflangAlternates } from '@/shared/lib/seo';
+import { hreflangAlternates, SHARE_IMAGE } from '@/shared/lib/seo';
 
 const CONTACT_COPY: Record<
   NewsLocale,
@@ -94,7 +94,18 @@ export function localizedContactMetadata(locale: NewsLocale): Metadata {
       canonical: url,
       languages: hreflangAlternates('/contact'),
     },
-    openGraph: { title: copy.title, description: copy.description, url },
+    openGraph: {
+      title: copy.title,
+      description: copy.description,
+      url,
+      images: SHARE_IMAGE,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: copy.title,
+      description: copy.description,
+      images: SHARE_IMAGE,
+    },
   };
 }
 

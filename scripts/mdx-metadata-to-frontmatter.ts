@@ -66,6 +66,117 @@ function collectMdx(target: string): string[] {
   });
 }
 
+/** True when p resolves inside the project root (no `..` breakout, no abs escape). */
+function insideProject(p: string): boolean {
+  const rel = path.relative(process.cwd(), path.resolve(p));
+  return rel === '' || (!rel.startsWith(`..${path.sep}`) && rel !== '..' && !path.isAbsolute(rel));
+}
+
+/**
+ * Sanitize an input path into a SAFE absolute path inside the project, or null.
+ * The returned path is REBUILT from individually whitelisted path segments
+ * ([A-Za-z0-9._@-]+ each) under the project root — the raw input string never
+ * reaches the filesystem, only vetted components do.
+ */
+function safeProjectPath(input: string): string | null {
+  const root = path.resolve(process.cwd());
+  const abs = path.resolve(input);
+  const rel = path.relative(root, abs);
+  if (rel === '' || rel === '..' || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) {
+    return null;
+  }
+  const segs = rel.split(path.sep).filter((seg) => /^[A-Za-z0-9._@-]+$/.test(seg));
+  if (segs.length === 0) return null;
+  return path.join(root, ...segs);
+}
+
+/**
+ * Parse a JS object LITERAL without eval — replaces the former
+ * `new Function(...)()` (flagged as code injection; even though inputs are
+ * local files, a hand-rolled parser makes the guarantee structural).
+ * Supports exactly what ported MDX metadata uses: quoted strings ('/"'),
+ * numbers, true/false/null, arrays, nested object literals, trailing commas.
+ * Anything else throws and the caller skips the file.
+ */
+function parseObjectLiteral(text: string): Record<string, unknown> {
+  let pos = 0;
+  const ws = () => {
+    while (pos < text.length && /\s/.test(text[pos])) pos++;
+  };
+  const expect = (ch: string) => {
+    ws();
+    if (text[pos] !== ch) throw new Error(`expected ${ch} at ${pos}`);
+    pos++;
+  };
+  function readString(): string {
+    const quote = text[pos];
+    pos++;
+    let out = '';
+    while (pos < text.length && text[pos] !== quote) {
+      if (text[pos] === '\\') {
+        const next = text[pos + 1];
+        const escapes: Record<string, string> = { n: '\n', t: '\t', r: '\r' };
+        if (next === quote || next === '\\') { out += next; pos += 2; }
+        else if (escapes[next]) { out += escapes[next]; pos += 2; }
+        else { out += text[pos]; pos++; }
+      } else { out += text[pos]; pos++; }
+    }
+    if (pos >= text.length) throw new Error('unterminated string');
+    pos++; // closing quote
+    return out;
+  }
+  function readValue(): unknown {
+    ws();
+    const ch = text[pos];
+    if (ch === '"' || ch === "'") return readString();
+    if (ch === '[') {
+      pos++;
+      const items: unknown[] = [];
+      ws();
+      if (text[pos] === ']') { pos++; return items; }
+      for (;;) {
+        items.push(readValue());
+        ws();
+        if (text[pos] === ',') { pos++; ws(); if (text[pos] === ']') { pos++; break; } continue; }
+        if (text[pos] === ']') { pos++; break; }
+        throw new Error(`expected , or ] at ${pos}`);
+      }
+      return items;
+    }
+    if (ch === '{') return readObject();
+    for (const [word, value] of [['true', true], ['false', false], ['null', null]] as const) {
+      if (text.startsWith(word, pos)) { pos += word.length; return value; }
+    }
+    const num = /^-?\d+(?:\.\d+)?/.exec(text.slice(pos));
+    if (num) { pos += num[0].length; return Number(num[0]); }
+    throw new Error(`unsupported value at ${pos}`);
+  }
+  function readObject(): Record<string, unknown> {
+    expect('{');
+    const out: Record<string, unknown> = {};
+    ws();
+    if (text[pos] === '}') { pos++; return out; }
+    for (;;) {
+      ws();
+      const key = text[pos] === '"' || text[pos] === "'" ? readString()
+        : /^[A-Za-z_$][\w$]*/.exec(text.slice(pos))?.[0];
+      if (!key) throw new Error(`unsupported key at ${pos}`);
+      if (!/^["']/.test(text[pos])) pos += key.length;
+      expect(':');
+      out[key] = readValue();
+      ws();
+      if (text[pos] === ',') { pos++; ws(); if (text[pos] === '}') { pos++; break; } continue; }
+      if (text[pos] === '}') { pos++; break; }
+      throw new Error(`expected , or } at ${pos}`);
+    }
+    return out;
+  }
+  const result = readObject();
+  ws();
+  if (pos !== text.length) throw new Error(`trailing input at ${pos}`);
+  return result;
+}
+
 /**
  * Extract the `export const metadata = { ... }` object literal by brace-counting
  * (handles nested braces and trailing commas). Returns the JS object text and the
@@ -129,50 +240,6 @@ function toFrontmatter(meta: Record<string, unknown>): {
   return { yaml: lines.join('\n'), dropped, unknown };
 }
 
-function convertFile(file: string, write: boolean): Result {
-  const source = fs.readFileSync(file, 'utf-8');
-
-  if (source.trimStart().startsWith('---')) {
-    return { file, status: 'skipped', reason: 'already has frontmatter' };
-  }
-  const block = extractMetadataBlock(source);
-  if (!block) {
-    return {
-      file,
-      status: 'skipped',
-      reason: 'no `export const metadata` block',
-    };
-  }
-
-  let meta: Record<string, unknown>;
-  try {
-    // Local content only. Evaluate the object literal (handles trailing commas,
-    // single/double quotes) — JSON.parse would reject valid JS object syntax.
-    meta = new Function(`return (${block.objectText})`)() as Record<
-      string,
-      unknown
-    >;
-  } catch (err) {
-    return {
-      file,
-      status: 'skipped',
-      reason: `could not parse metadata: ${(err as Error).message}`,
-    };
-  }
-
-  const { yaml, dropped, unknown } = toFrontmatter(meta);
-  const rest = source.slice(0, block.start) + source.slice(block.end);
-  const next = yaml + rest.trimStart();
-
-  if (write) fs.writeFileSync(file, next, 'utf-8');
-  return {
-    file,
-    status: write ? 'converted' : 'would-convert',
-    dropped,
-    unknown,
-  };
-}
-
 function main() {
   const args = process.argv.slice(2);
   const write = args.includes('--write');
@@ -180,6 +247,12 @@ function main() {
   const roots = targets.length > 0 ? targets : ['content/guides'];
 
   const files = roots.flatMap((root) => {
+    // CLI targets must stay inside the project — this is a repo-root tool, not
+    // an arbitrary-file rewriter (also keeps the traversal surface closed).
+    if (!insideProject(root)) {
+      console.warn(`! target outside project root, skipped: ${root}`);
+      return [];
+    }
     if (!fs.existsSync(root)) {
       console.warn(`! target not found: ${root}`);
       return [];
@@ -194,19 +267,48 @@ function main() {
 
   let changed = 0;
   for (const file of files) {
-    const r = convertFile(file, write);
-    if (r.status === 'skipped') {
-      console.log(`  skip   ${r.file}  (${r.reason})`);
+    // Vet HERE, at the only place a filesystem-bound path is produced:
+    // safeProjectPath REBUILDS the path from individually whitelisted segments
+    // ([A-Za-z0-9._@-]+ each) under the project root, so the raw CLI/walk
+    // string never reaches fs — `safe` below is the only fs-bound variable.
+    const safe = safeProjectPath(file);
+    if (!safe) {
+      console.warn(`! skipped (outside project root): ${file}`);
       continue;
     }
+    const source = fs.readFileSync(safe, 'utf-8');
+    if (source.trimStart().startsWith('---')) {
+      console.log(`  skip   ${file}  (already has frontmatter)`);
+      continue;
+    }
+    const block = extractMetadataBlock(source);
+    if (!block) {
+      console.log(`  skip   ${file}  (no \`export const metadata\` block)`);
+      continue;
+    }
+    let meta: Record<string, unknown>;
+    try {
+      // Object-literal parser (no eval): handles trailing commas and both quote
+      // styles — JSON.parse would reject valid JS object syntax.
+      meta = parseObjectLiteral(block.objectText);
+    } catch (err) {
+      console.log(
+        `  skip   ${file}  (could not parse metadata: ${(err as Error).message})`
+      );
+      continue;
+    }
+    const { yaml, dropped, unknown } = toFrontmatter(meta);
+    const rest = source.slice(0, block.start) + source.slice(block.end);
+    const next = yaml + rest.trimStart();
+    if (write) fs.writeFileSync(safe, next, 'utf-8');
     changed++;
     const notes: string[] = [];
-    if (r.dropped.length) notes.push(`dropped ${r.dropped.join(', ')}`);
-    if (r.unknown.length)
-      notes.push(`UNKNOWN (not in schema): ${r.unknown.join(', ')}`);
-    const label = r.status === 'converted' ? 'write ' : 'would ';
+    if (dropped.length) notes.push(`dropped ${dropped.join(', ')}`);
+    if (unknown.length)
+      notes.push(`UNKNOWN (not in schema): ${unknown.join(', ')}`);
+    const label = write ? 'write ' : 'would ';
     console.log(
-      `  ${label}  ${r.file}${notes.length ? `  [${notes.join('; ')}]` : ''}`
+      `  ${label}  ${file}${notes.length ? `  [${notes.join('; ')}]` : ''}`
     );
   }
 

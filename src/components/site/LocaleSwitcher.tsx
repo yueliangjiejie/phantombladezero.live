@@ -1,9 +1,10 @@
 'use client';
 
+import NextLink from 'next/link';
 import { useLocale } from 'next-intl';
 
 import { Link, usePathname } from '@/core/i18n/navigation';
-import { localeNames, locales } from '@/config/locale';
+import { defaultLocale, localeNames, locales } from '@/config/locale';
 import {
   isPublishedInternationalPath,
   NEWS_COPY,
@@ -35,24 +36,42 @@ export function LocaleSwitcher() {
           <span>🌐</span>
           <span>{locale === 'zh' ? '语言' : 'Language'}</span>
         </summary>
-        <div className="border-site-outline bg-site-surface absolute top-full right-0 z-50 mt-1 min-w-[120px] border py-1 shadow-lg">
-          {locales.map((l) => (
-            <Link
-              key={l}
-              href={pathname}
-              locale={l}
-              className="text-site-on-surface-variant hover:bg-site-surface-container hover:text-site-primary block px-4 py-2 transition-colors"
-              style={{ fontFamily: 'var(--font-site-body)', fontSize: 13 }}
-            >
-              {localeNames[l] ?? l.toUpperCase()}
-            </Link>
-          ))}
+        <div className="border-site-outline bg-site-surface absolute top-full right-0 z-50 mt-1 min-w-[168px] border py-1 shadow-lg">
+          {locales.map((l) =>
+            // The default locale is unprefixed (`as-needed`), so an explicit
+            // `locale="en"` must NOT be handed to next-intl's Link: it renders
+            // `/en/guides/...`, which the middleware then 307s to `/guides/...`.
+            // Every page emitted one such link, so crawlers discovered an /en/
+            // twin of the whole site: Ahrefs reported 136 redirects and Google
+            // got a redirecting internal link on every URL. Plain next/link keeps
+            // it one hop.
+            l === defaultLocale ? (
+              <NextLink
+                key={l}
+                href={pathname}
+                className="text-site-on-surface-variant hover:bg-site-surface-container hover:text-site-primary block px-4 py-2 whitespace-nowrap transition-colors"
+                style={{ fontFamily: 'var(--font-site-body)', fontSize: 13 }}
+              >
+                {localeNames[l] ?? l.toUpperCase()}
+              </NextLink>
+            ) : (
+              <Link
+                key={l}
+                href={pathname}
+                locale={l}
+                className="text-site-on-surface-variant hover:bg-site-surface-container hover:text-site-primary block px-4 py-2 whitespace-nowrap transition-colors"
+                style={{ fontFamily: 'var(--font-site-body)', fontSize: 13 }}
+              >
+                {localeNames[l] ?? l.toUpperCase()}
+              </Link>
+            )
+          )}
           {isPublishedInternationalPath(pathname) &&
             NEWS_LOCALES.map((newsLocale) => (
               <a
                 key={newsLocale}
                 href={newsLocalePath(newsLocale, pathname)}
-                className="text-site-on-surface-variant hover:bg-site-surface-container hover:text-site-primary block px-4 py-2 transition-colors"
+                className="text-site-on-surface-variant hover:bg-site-surface-container hover:text-site-primary block px-4 py-2 whitespace-nowrap transition-colors"
                 style={{ fontFamily: 'var(--font-site-body)', fontSize: 13 }}
               >
                 {NEWS_COPY[newsLocale].language}

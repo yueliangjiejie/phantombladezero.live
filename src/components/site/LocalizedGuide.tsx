@@ -3,6 +3,7 @@ import path from 'path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShareActions } from '@/components/site/ShareActions';
+import { BreadcrumbJsonLd } from '@/components/site/ui';
 import matter from 'gray-matter';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import rehypeSlug from 'rehype-slug';
@@ -18,7 +19,7 @@ import {
   type LocalizedGuideSlug,
   type NewsLocale,
 } from '@/config/news-locales';
-import { hreflangAlternates } from '@/shared/lib/seo';
+import { hreflangAlternates, SHARE_IMAGE } from '@/shared/lib/seo';
 
 function guide(locale: NewsLocale, slug: LocalizedGuideSlug) {
   const file = path.join(
@@ -55,6 +56,13 @@ export function localizedGuideMetadata(
       description: data.description,
       url: url(locale, slug),
       type: 'article',
+      images: SHARE_IMAGE,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: data.title,
+      description: data.description,
+      images: SHARE_IMAGE,
     },
   };
 }
@@ -206,6 +214,11 @@ const bossSlugs = [
   'gold-masked-one',
   'hua-deathly-betrothed',
   'three-faced-puppet',
+  'the-hunt',
+  'peng-meng',
+  'hua-qianxiao',
+  'meng-hua',
+  'mu-xiaokui',
   'seven-star-sword-formation',
 ] as const;
 
@@ -216,28 +229,28 @@ const bossHubCopy: Record<
   de: {
     title: 'Phantom Blade Zero: Boss-Guides',
     description:
-      'Drei Guides zur veröffentlichten Version und eine klar datierte offizielle Vorschau. Jede Seite nennt ihre Quellen und Grenzen.',
+      'Guides zur veröffentlichten Version und eine klar datierte offizielle Vorschau. Jede Seite nennt ihre Quellen und Grenzen.',
     launch: 'Guides zur veröffentlichten Version',
     preview: 'Historische offizielle Vorschau von 2025',
   },
   es: {
     title: 'Phantom Blade Zero: guías de jefes',
     description:
-      'Tres guías de la versión de lanzamiento y un avance oficial histórico, separados por fecha y tipo de fuente.',
+      'Guías de la versión de lanzamiento y un avance oficial histórico, separados por fecha y tipo de fuente.',
     launch: 'Guías de la versión de lanzamiento',
     preview: 'Avance oficial histórico de 2025',
   },
   pt: {
     title: 'Phantom Blade Zero: guias de chefes',
     description:
-      'Três guias da versão de lançamento e uma prévia oficial histórica, com datas e fontes claramente separadas.',
+      'Guias da versão de lançamento e uma prévia oficial histórica, com datas e fontes claramente separadas.',
     launch: 'Guias da versão de lançamento',
     preview: 'Prévia oficial histórica de 2025',
   },
   ru: {
     title: 'Phantom Blade Zero: гиды по боссам',
     description:
-      'Три руководства для версии на выходе и одно датированное историческое официальное превью с указанием источников.',
+      'Руководства для версии на выходе и датированное историческое официальное превью с указанием источников.',
     launch: 'Руководства для версии на выходе',
     preview: 'Историческое официальное превью 2025 года',
   },
@@ -261,6 +274,15 @@ export function LocalizedBossHub({ locale }: { locale: NewsLocale }) {
   const copy = bossHubCopy[locale];
   return (
     <main className="pt-8 sm:pt-12">
+      {/* 本地化攻略页与新闻页都已带面包屑，唯独两个 hub 没有 —— 补齐同一类页面。 */}
+      <BreadcrumbJsonLd
+        site={gameConfig.origin}
+        locale={locale}
+        items={[
+          { label: NEWS_COPY[locale].home, href: '/' },
+          { label: copy.title, href: '/guides/bosses' },
+        ]}
+      />
       <nav
         aria-label={NEWS_COPY[locale].home}
         className="text-sm text-[#c7c0b2]"

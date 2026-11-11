@@ -9,6 +9,7 @@ import { fontVars } from '@/components/site/active-fonts';
 import { BackToTop } from '@/components/site/BackToTop';
 import { LocalizedSearchBox } from '@/components/site/LocalizedSearchBox';
 import { ShareActions } from '@/components/site/ShareActions';
+import { BreadcrumbJsonLd } from '@/components/site/ui';
 import matter from 'gray-matter';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import rehypeSlug from 'rehype-slug';
@@ -24,7 +25,7 @@ import {
   START_GUIDE_PATH,
   type NewsLocale,
 } from '@/config/news-locales';
-import { hreflangAlternates } from '@/shared/lib/seo';
+import { hreflangAlternates, SHARE_IMAGE } from '@/shared/lib/seo';
 
 const NEWS_ROOT = path.join(process.cwd(), 'content/localized-news');
 const NEWS_PUBLISHED = '2026-11-01';
@@ -71,6 +72,13 @@ export function newsHubMetadata(locale: NewsLocale): Metadata {
       title: copy.title,
       description: copy.description,
       url: url(locale),
+      images: SHARE_IMAGE,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: copy.title,
+      description: copy.description,
+      images: SHARE_IMAGE,
     },
   };
 }
@@ -89,6 +97,13 @@ export function newsArchiveMetadata(locale: NewsLocale): Metadata {
       title: copy.news,
       description: copy.newsDescription,
       url: archiveUrl,
+      images: SHARE_IMAGE,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: copy.news,
+      description: copy.newsDescription,
+      images: SHARE_IMAGE,
     },
   };
 }
@@ -111,6 +126,13 @@ export function newsArticleMetadata(
       description: data.description,
       url: pageUrl,
       type: 'article',
+      images: SHARE_IMAGE,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: data.title,
+      description: data.description,
+      images: SHARE_IMAGE,
     },
   };
 }
@@ -396,6 +418,16 @@ export function NewsArchive({ locale }: { locale: NewsLocale }) {
   }));
   return (
     <main className="pt-10 sm:pt-14">
+      {/* en/zh 的新闻归档页有面包屑结构化数据，de/es/pt/ru 一直没有 —— 同一类页面
+          因语言不同而输出不同，是本轮审计里唯一可复现的 schema 缺口。 */}
+      <BreadcrumbJsonLd
+        site={gameConfig.origin}
+        locale={locale}
+        items={[
+          { label: copy.home, href: '/' },
+          { label: copy.news, href: '/guides/news' },
+        ]}
+      />
       <nav aria-label={copy.home} className="text-sm text-[#c7c0b2]">
         <Link href={`/${locale}`} className="underline underline-offset-4">
           {copy.home}
@@ -484,6 +516,15 @@ export async function NewsArticle({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <BreadcrumbJsonLd
+        site={gameConfig.origin}
+        locale={locale}
+        items={[
+          { label: copy.home, href: '/' },
+          { label: copy.news, href: '/guides/news' },
+          { label: data.title, href: `/guides/news/${slug}` },
+        ]}
       />
       <nav aria-label={copy.home} className="text-sm text-[#c7c0b2]">
         <Link href={`/${locale}`} className="underline underline-offset-4">

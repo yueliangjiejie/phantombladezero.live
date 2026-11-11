@@ -1,2 +1,6 @@
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
+
+# Card pool updates ship with the site; short cache so players see new cards quickly.
+/gacha/data.js
+  Cache-Control: public,max-age=300

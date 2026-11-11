@@ -23,6 +23,7 @@ export const generatedGameConfig = {
   },
   nav: [
     { label: 'Guides', href: '/guides' },
+    { label: 'Cards', href: '/gacha/' },
     { label: 'FAQ', href: '/faq' },
     { label: 'About', href: '/about' },
   ],

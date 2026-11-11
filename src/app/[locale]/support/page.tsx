@@ -142,6 +142,11 @@ export default async function SupportPage({
             ? '账号、购买、平台故障或游戏运行问题，请使用 S-GAME 官方客服表单。本站为非官方玩家资料站，无法访问玩家账号或处理订单。'
             : 'For account, purchase, platform, or game issues, use the official S-GAME support form. This is an independent fan reference and cannot access player accounts or handle orders.'}
         </p>
+        <p className="site-body-md text-site-on-surface-variant mt-3">
+          {zh
+            ? '也常被搜作：phantom blade zero support、影之刃零 客服、PBZ support、S-GAME 客服表单、官方 bug 反馈入口。'
+            : 'Also searched as: phantom blade zero support, PBZ support, S-GAME support form, Phantom Blade Zero contact, report a bug.'}
+        </p>
         <p className="site-body-md mt-6">
           <a
             href={officialSupportUrl}
@@ -218,6 +223,41 @@ export default async function SupportPage({
           </nav>
           <FaqStatic items={zh ? faqItemsZh : faqItemsEn} />
         </section>
+        <section aria-labelledby="post-update-heading">
+          <h2
+            id="post-update-heading"
+            className="site-headline-md text-site-on-surface mt-12"
+          >
+            {zh
+              ? '更新之后才崩溃或卡顿？'
+              : 'Crashes only after a game update?'}
+          </h2>
+          <p className="site-body-md text-site-on-surface-variant mt-3">
+            {zh
+              ? 'S-GAME 在 11 月 4 日补丁说明里给了两步：先移除可能与本次更新不兼容的第三方 Mod；若仍崩溃或卡顿，清理游戏着色器缓存后重新启动。Steam 路径：'
+              : 'S-GAME’s November 4 patch notes give two steps: remove third-party mods that may be incompatible with the update, then clear the shader cache and relaunch if crashes or stuttering persist. Steam path: '}
+            <code className="site-data text-site-on-surface">
+              PBZ\ProjectPBZ\Saved\Cache
+            </code>
+            {zh
+              ? '（删除该文件夹内的文件）。未开启光追时，更新后首次启动重新编译一次着色器属于官方说明的正常现象。'
+              : ' (delete the files inside). With ray tracing off, a one-time shader recompile on the first launch after that patch is expected.'}
+          </p>
+          <p className="site-body-md text-site-on-surface-variant mt-3">
+            {zh ? '完整条目与出处见' : 'Full notes and the original source:'}{' '}
+            <Link
+              href={
+                zh
+                  ? '/zh/guides/news/patch-1-0302256'
+                  : '/guides/news/patch-1-0302256'
+              }
+              className="text-site-primary -my-1 inline-block py-1 underline underline-offset-4"
+            >
+              {zh ? '11 月 4 日补丁 1.0302256' : 'November 4 patch 1.0302256'}
+            </Link>
+            {zh ? '。' : '.'}
+          </p>
+        </section>
         <section aria-labelledby="related-support-heading">
           <h2
             id="related-support-heading"
@@ -246,6 +286,20 @@ export default async function SupportPage({
                 {zh
                   ? '查看首日补丁与 NVIDIA 驱动提醒'
                   : 'Read the day-one patch and NVIDIA driver notice'}
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={
+                  zh
+                    ? '/zh/guides/news/patch-1-0302256'
+                    : '/guides/news/patch-1-0302256'
+                }
+                className="text-site-primary underline underline-offset-4"
+              >
+                {zh
+                  ? '查看 11 月 4 日补丁与更新后崩溃处理'
+                  : 'Read the November 4 patch notes and post-update crash steps'}
               </Link>
             </li>
             <li>

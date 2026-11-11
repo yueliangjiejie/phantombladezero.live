@@ -90,6 +90,13 @@ gtag('config', '${gaId}');`}
             </Script>
           </>
         )}
+        {/* AdSense loader in <head>: site verification + ad serving. The pub
+         * ID is also declared in public/ads.txt; keep the two in sync. */}
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9996546501696954"
+          crossOrigin="anonymous"
+          strategy="beforeInteractive"
+        />
       </head>
       <body suppressHydrationWarning className="overflow-x-hidden">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>

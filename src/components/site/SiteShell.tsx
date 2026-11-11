@@ -10,6 +10,7 @@ import { defaultLocale, locales } from '@/config/locale';
 import { NEWS_COPY, NEWS_LOCALES } from '@/config/news-locales';
 import { uiDataAttributes } from '@/config/ui';
 
+import { AdsterraContainerBanner, AdsterraTopBanner } from './AdsterraAdSlots';
 import { LocaleSwitcher } from './LocaleSwitcher';
 import { MobileNav } from './MobileNav';
 import { activeNavHref } from './navActive';
@@ -52,13 +53,15 @@ function SiteHeader({
               ? '搜索'
               : item.href === '/guides'
                 ? '攻略'
-                : item.href === '/legends'
-                  ? '传奇'
-                  : item.href === '/faq'
-                    ? '常见问题'
-                    : item.href === '/about'
-                      ? '关于'
-                      : item.label,
+                : item.href === '/gacha/'
+                  ? '卡牌图鉴'
+                  : item.href === '/legends'
+                    ? '传奇'
+                    : item.href === '/faq'
+                      ? '常见问题'
+                      : item.href === '/about'
+                        ? '关于'
+                        : item.label,
         }))
       : navItems;
   // Categories for the mobile drawer (the desktop sidebar's equivalent on phones,
@@ -283,7 +286,7 @@ function SiteFooter({
                   {index > 0 && <span aria-hidden="true"> · </span>}
                   <NextLink
                     href={item.href}
-                    aria-current={item.locale === locale ? 'page' : undefined}
+                    aria-current={item.locale === locale ? 'true' : undefined}
                     className="text-site-on-surface hover:text-site-primary -my-1 inline-block py-1"
                   >
                     {item.label}
@@ -355,9 +358,14 @@ export function SiteShell({
       </a>
       <SiteHeader activeHref={activeHref} navItems={navItems} locale={locale} />
       <PatchBar locale={locale} />
+      {/* Third-party display ads: 320x50 top banner under the nav, banner
+       * container above the footer. Slot ads live in the shell so every page
+       * renders them; see AdsterraAdSlots.tsx for the embed technique. */}
+      <AdsterraTopBanner />
       <main id="main-content" tabIndex={-1}>
         {children}
       </main>
+      <AdsterraContainerBanner />
       <SiteFooter entityKinds={entityKinds} locale={locale} />
     </div>
   );

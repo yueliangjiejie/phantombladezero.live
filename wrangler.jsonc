@@ -4,6 +4,12 @@
   "name": "pbz-wiki",
   "compatibility_date": "2026-05-11",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Keep Worker exceptions queryable in the dashboard (Workers → Logs).
+  // Before this, the "Workers 错误" card only showed counts with no messages,
+  // so diagnosing the 2026-11-06 error spike required reproducing by hand.
+  "observability": {
+    "enabled": true,
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",

@@ -25,8 +25,8 @@
     "format:check": "prettier --check .",
     "postinstall": "fumadocs-mdx",
     "cf:preview": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare preview --config wrangler.jsonc",
-    "cf:deploy": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare deploy --config wrangler.jsonc",
-    "cf:upload": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare upload --config wrangler.jsonc",
+    "cf:deploy": "node scripts/preflight-deploy.mjs && opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare deploy --config wrangler.jsonc",
+    "cf:upload": "node scripts/preflight-deploy.mjs && opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare upload --config wrangler.jsonc",
     "cf:typegen": "wrangler types --config wrangler.jsonc --env-interface CloudflareEnv src/shared/types/cloudflare.d.ts"
   },
   "dependencies": {

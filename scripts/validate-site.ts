@@ -67,8 +67,15 @@ function read(relative: string): string {
   return fs.readFileSync(path.join(root, relative), 'utf8');
 }
 
-function publicFile(urlPath: string): string {
-  return path.join(root, 'public', urlPath.replace(/^\//, ''));
+function publicFile(urlPath: string): string | null {
+  // urlPath can originate from hrefs extracted out of MDX content — keep the
+  // resolved path inside public/ so a `../` style href can't walk out.
+  const full = path.join(root, 'public', urlPath.replace(/^\/+/, ''));
+  const rel = path.relative(path.join(root, 'public'), full);
+  if (rel.startsWith(`..${path.sep}`) || rel === '..' || path.isAbsolute(rel)) {
+    return null; // callers treat null as "asset missing"
+  }
+  return full;
 }
 
 function canonicalJson(value: unknown): string {
@@ -254,6 +261,9 @@ const knownRoutes = new Set([
   '/system-requirements',
   '/terms-of-service',
   '/troubleshooting',
+  // index,follow static pages outside content/guides (also listed in sitemap.ts)
+  '/support',
+  '/bug-report',
   ...GUIDE_CATEGORIES.map((category) => `/guides/${category.slug}`),
   ...defaultGuides.map((guide) => guide.href),
 ]);
@@ -745,7 +755,7 @@ for (const asset of [
   siteAssets.brand.ogImage,
 ]) {
   check(
-    fs.existsSync(publicFile(asset)),
+    fs.existsSync(publicFile(asset) ?? ''),
     `asset manifest file is missing: ${asset}`
   );
 }
@@ -774,7 +784,7 @@ if (gameConfig.heroStyle === 'cover-split') {
   check(Boolean(gameConfig.coverImage), 'cover-split hero requires coverImage');
   if (gameConfig.coverImage?.startsWith('/')) {
     check(
-      fs.existsSync(publicFile(gameConfig.coverImage)),
+      fs.existsSync(publicFile(gameConfig.coverImage) ?? ''),
       `cover image is missing: ${gameConfig.coverImage}`
     );
   }
@@ -786,7 +796,7 @@ if (gameConfig.heroStyle === 'gameplay-panel') {
   );
   if (gameConfig.gameplayImage?.startsWith('/')) {
     check(
-      fs.existsSync(publicFile(gameConfig.gameplayImage)),
+      fs.existsSync(publicFile(gameConfig.gameplayImage) ?? ''),
       `gameplay image is missing: ${gameConfig.gameplayImage}`
     );
   }
