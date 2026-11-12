@@ -219,6 +219,7 @@ const bossSlugs = [
   'hua-qianxiao',
   'meng-hua',
   'mu-xiaokui',
+  'mo-yuan',
   'seven-star-sword-formation',
 ] as const;
 

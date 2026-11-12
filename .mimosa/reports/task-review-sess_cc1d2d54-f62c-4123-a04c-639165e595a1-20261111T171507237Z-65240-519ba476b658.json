@@ -1,0 +1,419 @@
+{
+  "schema_version": "mimosa-task-review/v2",
+  "run_id": "20261111T171507237Z-65240-519ba476b658",
+  "run_status": "inconclusive",
+  "errors": [
+    {
+      "stage": "baseline-read",
+      "target": ".open-next/assets/_next/static/nghzPlCzxbRA3yLHrcWI_/_buildManifest.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": ".open-next/assets/_next/static/nghzPlCzxbRA3yLHrcWI_/_ssgManifest.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": ".open-next/assets/_next/static/chunks/9149-f53d9305d108767b.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": ".open-next/assets/_next/static/chunks/app/ru/legends/page-9f863295a4cf6aff.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": ".open-next/assets/_next/static/chunks/app/pt/legends/page-9f863295a4cf6aff.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": ".open-next/assets/_next/static/chunks/app/es/legends/page-9f863295a4cf6aff.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": ".open-next/assets/_next/static/chunks/app/de/legends/page-9f863295a4cf6aff.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    }
+  ],
+  "coverage": {
+    "schema_version": "mimosa-hook-coverage/v1",
+    "status": "partial",
+    "scope": "hook_observed_diff",
+    "baseline": {
+      "complete": true,
+      "captured_files": 323,
+      "candidate_limit": 5000,
+      "truncated": false,
+      "enumeration_error_count": 0,
+      "snapshot_error_count": 0,
+      "compensated_target_count": 6
+    },
+    "change_tracking": {
+      "touched_observed": 2,
+      "touched_retained": 2,
+      "truncated": false,
+      "bash_mutation": true,
+      "bash_discovered": 13,
+      "bash_discovery_limit": 80,
+      "bash_discovery_truncated": false
+    },
+    "candidates": {
+      "eligible_files": 13,
+      "selected_files": 13,
+      "limit": 20,
+      "truncated": false
+    },
+    "scanning": {
+      "required_files": 13,
+      "scanned_files": 13,
+      "skipped_files": 0,
+      "failed_files": 0,
+      "project_checks_required": 0,
+      "project_checks_completed": 0
+    },
+    "notification": {
+      "eligible_findings": 0,
+      "detailed_findings": 0,
+      "detail_limit": 3,
+      "truncated": false
+    },
+    "reason_counts": {
+      "baseline_snapshot_unreadable": 7,
+      "project_check_failed": 7
+    },
+    "reasons": [
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/nghzPlCzxbRA3yLHrcWI_/_buildManifest.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/nghzPlCzxbRA3yLHrcWI_/_ssgManifest.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/9149-f53d9305d108767b.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/ru/legends/page-9f863295a4cf6aff.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/pt/legends/page-9f863295a4cf6aff.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/es/legends/page-9f863295a4cf6aff.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/de/legends/page-9f863295a4cf6aff.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/nghzPlCzxbRA3yLHrcWI_/_buildManifest.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/nghzPlCzxbRA3yLHrcWI_/_ssgManifest.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/9149-f53d9305d108767b.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/ru/legends/page-9f863295a4cf6aff.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/pt/legends/page-9f863295a4cf6aff.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/es/legends/page-9f863295a4cf6aff.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/chunks/app/de/legends/page-9f863295a4cf6aff.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      }
+    ],
+    "reasons_truncated": false
+  },
+  "generated_at": "2026-11-11T17:15:07.237Z",
+  "session_id": "sess_cc1d2d54-f62c-4123-a04c-639165e595a1",
+  "target": ".",
+  "revision": "18b1e314a38cd53900ff8155e93e328015d15621",
+  "rules_version": "unavailable",
+  "diff_hash": "58c62d3c5ab96c55f90c97244a9ee5889546dcc2c5c07a76b7d33550d6d1331c",
+  "diff": {
+    "algorithm": "sha256",
+    "changed_file_count": 13,
+    "changed_files": [
+      {
+        "file": ".open-next/.build/durable-objects/queue.js",
+        "ranges": [
+          {
+            "start": 183,
+            "end": 183
+          },
+          {
+            "start": 235,
+            "end": 235
+          },
+          {
+            "start": 259,
+            "end": 260
+          }
+        ],
+        "before_hash": "e533392121b732ad241d8a280475d6904bd3617ad643a62755dc7d3769f6deb0",
+        "after_hash": "055eb3cf7fe608d3fb3fc3f4ed3bb52b9627f486167e6fe2e8ce950630d32a0b"
+      },
+      {
+        "file": ".open-next/assets/_next/static/chunks/9149-f53d9305d108767b.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "58d59590bd3f175209dfd7664c203334c82426fb9e00ccbaf7fb064f43f2c17f"
+      },
+      {
+        "file": ".open-next/assets/_next/static/chunks/app/de/legends/page-9f863295a4cf6aff.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "a55ae12cbdf2540c23ff8bfb5cd98650a12a8d97c2b91ca56eb8e67e877c78e1"
+      },
+      {
+        "file": ".open-next/assets/_next/static/chunks/app/es/legends/page-9f863295a4cf6aff.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "a55ae12cbdf2540c23ff8bfb5cd98650a12a8d97c2b91ca56eb8e67e877c78e1"
+      },
+      {
+        "file": ".open-next/assets/_next/static/chunks/app/pt/legends/page-9f863295a4cf6aff.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "a55ae12cbdf2540c23ff8bfb5cd98650a12a8d97c2b91ca56eb8e67e877c78e1"
+      },
+      {
+        "file": ".open-next/assets/_next/static/chunks/app/ru/legends/page-9f863295a4cf6aff.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "a55ae12cbdf2540c23ff8bfb5cd98650a12a8d97c2b91ca56eb8e67e877c78e1"
+      },
+      {
+        "file": ".open-next/assets/_next/static/nghzPlCzxbRA3yLHrcWI_/_buildManifest.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "5fcc10c942ca996bbb71c85bbd4d4ef775b7e0a3edd23527b897881aa4d266ef"
+      },
+      {
+        "file": ".open-next/assets/_next/static/nghzPlCzxbRA3yLHrcWI_/_ssgManifest.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "a3ec71609c1e596cfd5f919a8048bec4869fcd717e488fa91105afce42ceab03"
+      },
+      {
+        "file": ".open-next/assets/gacha/data.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "before_hash": "00040ead094bf68cf571a06164fc63e2ce57efdd732841a5c3b0483170cdd163",
+        "after_hash": "5e89a0b0b2c346dfc8f8c4c9429a1d3a2247f70247887fa298c4d600ff693241"
+      },
+      {
+        "file": ".open-next/cloudflare/init.js",
+        "ranges": [
+          {
+            "start": 50,
+            "end": 50
+          }
+        ],
+        "before_hash": "fe4960d32a0efdaed70ea3d4158edf68956faf9c68a80810196748fde9a491ae",
+        "after_hash": "35fc737d2e583021887e7f8832555d8ab4a7c46f66d38fb451a08c26151d1d7e"
+      },
+      {
+        "file": "public/gacha/data.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "before_hash": "00040ead094bf68cf571a06164fc63e2ce57efdd732841a5c3b0483170cdd163",
+        "after_hash": "5e89a0b0b2c346dfc8f8c4c9429a1d3a2247f70247887fa298c4d600ff693241"
+      },
+      {
+        "file": "scripts/mdx-metadata-to-frontmatter.ts",
+        "ranges": [
+          {
+            "start": 270,
+            "end": 275
+          },
+          {
+            "start": 279,
+            "end": 297
+          },
+          {
+            "start": 300,
+            "end": 303
+          },
+          {
+            "start": 306,
+            "end": 309
+          },
+          {
+            "start": 311,
+            "end": 311
+          }
+        ],
+        "before_hash": "00c7a7511fb4ad6c66d51696259a0568aea6c2275b8e2f7cecea4dc5c24f0741",
+        "after_hash": "aae748fcac652cf4c3168cc8736f109cae41adf033fc8d3d970bfd48e51e9f55"
+      },
+      {
+        "file": "src/config/news-locales.ts",
+        "ranges": [
+          {
+            "start": 34,
+            "end": 35
+          }
+        ],
+        "before_hash": "a094dc2c3531981c9135b8d19c797caab60b862b6242aa505344f3bbc4f63581",
+        "after_hash": "43f880ddd5ffebb91086ad0e13813ef617be48b03782d67f29d90a12fc15c2fd"
+      }
+    ]
+  },
+  "timing": {
+    "started_at": "2026-11-11T17:15:06.289Z",
+    "completed_at": "2026-11-11T17:15:07.237Z",
+    "duration_ms": 948,
+    "measurement": "hook_wall_clock"
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "model_calls": 0,
+    "measurement": "known-zero"
+  },
+  "telemetry": {
+    "schemaVersion": "mimosa-gate-telemetry/v1",
+    "profile": "gate",
+    "operation": "Stop",
+    "outcome": "partial/INCONCLUSIVE",
+    "latencyMs": 948,
+    "peakMemoryBytes": 203014144,
+    "memoryMeasurement": "max-observed-process-rss",
+    "scannedFiles": 13,
+    "cache": {
+      "hits": 0,
+      "misses": 0,
+      "measurement": "not-applicable"
+    },
+    "denyCount": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "total": 0,
+      "modelCalls": 0,
+      "measurement": "known-zero"
+    }
+  },
+  "finding_count": 0,
+  "rewake_finding_count": 0,
+  "evidence_boundary": {
+    "scan": "candidate",
+    "static_fix_verification": "observed_static_only",
+    "runtime_verification": "not_performed"
+  },
+  "finding_events": [],
+  "findings": [],
+  "artifacts": {
+    "immutable_report": ".mimosa/reports/task-review-sess_cc1d2d54-f62c-4123-a04c-639165e595a1-20261111T171507237Z-65240-519ba476b658.json",
+    "latest_report": ".mimosa/reports/task-review-sess_cc1d2d54-f62c-4123-a04c-639165e595a1.json",
+    "history_summary": ".mimosa/history/run-20261111T171507237Z-65240-519ba476b658.json"
+  }
+}
