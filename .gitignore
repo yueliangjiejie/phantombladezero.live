@@ -63,3 +63,6 @@ __pycache__/
 *.sql
 !migrations/*.sql
 .source
+
+# Mimosa scanner state (tool-local, never repo content)
+.mimosa/
