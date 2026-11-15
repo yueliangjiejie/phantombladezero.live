@@ -102,8 +102,16 @@ const nextConfig = {
       // next-intl prefixes its nav link with /zh on the Chinese locale. Send
       // those visits to the real static page (302: locale-neutral, not SEO-fixed;
       // destination is the exact file since html_handling "none" — see below).
-      { source: '/zh/gacha', destination: '/gacha/index.html', permanent: false },
-      { source: '/zh/gacha/:path*', destination: '/gacha/:path*', permanent: false },
+      {
+        source: '/zh/gacha',
+        destination: '/gacha/index.html',
+        permanent: false,
+      },
+      {
+        source: '/zh/gacha/:path*',
+        destination: '/gacha/:path*',
+        permanent: false,
+      },
       // wrangler's html_handling: "none" (added for the Baidu .html verify file)
       // stopped Workers Assets from serving /gacha/ → index.html, so the
       // directory path fell through to the Worker and 404'd. Route both forms

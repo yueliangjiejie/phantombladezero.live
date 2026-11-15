@@ -58,16 +58,19 @@ function languageAlternates(pagePath: string) {
 // content file backing that route. Caller arguments are used purely as lookup
 // keys, so no caller value can steer the filesystem path.
 const LOCALIZED_FILES = new Map<string, string>(
-  NEWS_LOCALES.flatMap((locale) => [
-    ...NEWS_SLUGS.map((slug) => [
-      `${locale}:/guides/news/${slug}`,
-      `content/localized-news/${locale}/${slug}.mdx`,
-    ]),
-    ...Object.entries(LOCALIZED_GUIDE_PATHS).map(([slug, route]) => [
-      `${locale}:${route}`,
-      `content/localized-guides/${locale}/${slug}.mdx`,
-    ]),
-  ] as [string, string][])
+  NEWS_LOCALES.flatMap(
+    (locale) =>
+      [
+        ...NEWS_SLUGS.map((slug) => [
+          `${locale}:/guides/news/${slug}`,
+          `content/localized-news/${locale}/${slug}.mdx`,
+        ]),
+        ...Object.entries(LOCALIZED_GUIDE_PATHS).map(([slug, route]) => [
+          `${locale}:${route}`,
+          `content/localized-guides/${locale}/${slug}.mdx`,
+        ]),
+      ] as [string, string][]
+  )
 );
 
 function localizedLastModified(locale: string, pagePath: string): string {

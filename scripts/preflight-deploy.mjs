@@ -29,11 +29,23 @@ const C = {
 };
 
 function git(args, opts = {}) {
-  return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], ...opts }).trim();
+  return execFileSync('git', args, {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+    ...opts,
+  }).trim();
 }
 
 function fail(lines) {
-  console.error([C.red('✗ 部署前置检查未通过'), '', ...lines, '', C.dim('修复后重跑；确认无误的紧急绕过见上面说明。')].join('\n'));
+  console.error(
+    [
+      C.red('✗ 部署前置检查未通过'),
+      '',
+      ...lines,
+      '',
+      C.dim('修复后重跑；确认无误的紧急绕过见上面说明。'),
+    ].join('\n')
+  );
   process.exit(1);
 }
 
@@ -70,13 +82,24 @@ for (const ref of ['main', 'origin/main']) {
   if (!contains) {
     let missing = [];
     try {
-      missing = git(['log', '--format=%h %ad %s', '--date=format:%m-%d %H:%M', `HEAD..${ref}`]).split('\n').filter(Boolean);
-    } catch { /* ref unreadable — the missing list stays empty */ }
+      missing = git([
+        'log',
+        '--format=%h %ad %s',
+        '--date=format:%m-%d %H:%M',
+        `HEAD..${ref}`,
+      ])
+        .split('\n')
+        .filter(Boolean);
+    } catch {
+      /* ref unreadable — the missing list stays empty */
+    }
     fail([
       `当前 ${branch} 落后于 ${ref}（${missing.length} 个提交未包含）：`,
       '',
       ...missing.slice(0, 10).map((l) => C.yellow('  ' + l)),
-      ...(missing.length > 10 ? [C.dim(`  … 还有 ${missing.length - 10} 个`)] : []),
+      ...(missing.length > 10
+        ? [C.dim(`  … 还有 ${missing.length - 10} 个`)]
+        : []),
       '',
       `先把 ${ref} 合并/rebase 进当前分支再部署，否则会把这些成果从线上抹掉。`,
     ]);
@@ -87,7 +110,11 @@ for (const ref of ['main', 'origin/main']) {
 const dirty = git(['status', '--porcelain']).split('\n').filter(Boolean);
 if (dirty.length > 0) {
   if (process.env.DEPLOY_ALLOW_DIRTY === '1') {
-    console.warn(C.yellow(`⚠ DEPLOY_ALLOW_DIRTY=1：携带 ${dirty.length} 个未提交变更强行部署（事后务必补提交）`));
+    console.warn(
+      C.yellow(
+        `⚠ DEPLOY_ALLOW_DIRTY=1：携带 ${dirty.length} 个未提交变更强行部署（事后务必补提交）`
+      )
+    );
   } else {
     fail([
       `工作区有 ${dirty.length} 个未提交变更——未提交的部署正是 11-07 事故的另一半根因：`,
@@ -103,4 +130,8 @@ if (dirty.length > 0) {
 }
 
 const aheadOfMain = git(['rev-list', '--count', 'origin/main..HEAD']);
-console.log(C.green(`✓ 部署前置检查通过：${branch} @ ${head.slice(0, 8)}（含 main 与 origin/main，领先 origin/main ${aheadOfMain} 个提交，未提交变更 ${process.env.DEPLOY_ALLOW_DIRTY === '1' ? dirty.length : 0} 个）`));
+console.log(
+  C.green(
+    `✓ 部署前置检查通过：${branch} @ ${head.slice(0, 8)}（含 main 与 origin/main，领先 origin/main ${aheadOfMain} 个提交，未提交变更 ${process.env.DEPLOY_ALLOW_DIRTY === '1' ? dirty.length : 0} 个）`
+  )
+);

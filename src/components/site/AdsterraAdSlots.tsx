@@ -6,7 +6,6 @@
 // Publisher keys are unit-specific; if a unit is recreated in the Adsterra
 // dashboard, update the key AND the matching container id below, plus the
 // ads.txt line in public/ads.txt stays network-level (no per-unit entries).
-
 import { useEffect, useRef } from 'react';
 
 /**

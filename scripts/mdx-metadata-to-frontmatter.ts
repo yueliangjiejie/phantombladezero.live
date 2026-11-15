@@ -69,7 +69,10 @@ function collectMdx(target: string): string[] {
 /** True when p resolves inside the project root (no `..` breakout, no abs escape). */
 function insideProject(p: string): boolean {
   const rel = path.relative(process.cwd(), path.resolve(p));
-  return rel === '' || (!rel.startsWith(`..${path.sep}`) && rel !== '..' && !path.isAbsolute(rel));
+  return (
+    rel === '' ||
+    (!rel.startsWith(`..${path.sep}`) && rel !== '..' && !path.isAbsolute(rel))
+  );
 }
 
 /**
@@ -82,10 +85,17 @@ function safeProjectPath(input: string): string | null {
   const root = path.resolve(process.cwd());
   const abs = path.resolve(input);
   const rel = path.relative(root, abs);
-  if (rel === '' || rel === '..' || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) {
+  if (
+    rel === '' ||
+    rel === '..' ||
+    rel.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(rel)
+  ) {
     return null;
   }
-  const segs = rel.split(path.sep).filter((seg) => /^[A-Za-z0-9._@-]+$/.test(seg));
+  const segs = rel
+    .split(path.sep)
+    .filter((seg) => /^[A-Za-z0-9._@-]+$/.test(seg));
   if (segs.length === 0) return null;
   return path.join(root, ...segs);
 }
@@ -116,10 +126,20 @@ function parseObjectLiteral(text: string): Record<string, unknown> {
       if (text[pos] === '\\') {
         const next = text[pos + 1];
         const escapes: Record<string, string> = { n: '\n', t: '\t', r: '\r' };
-        if (next === quote || next === '\\') { out += next; pos += 2; }
-        else if (escapes[next]) { out += escapes[next]; pos += 2; }
-        else { out += text[pos]; pos++; }
-      } else { out += text[pos]; pos++; }
+        if (next === quote || next === '\\') {
+          out += next;
+          pos += 2;
+        } else if (escapes[next]) {
+          out += escapes[next];
+          pos += 2;
+        } else {
+          out += text[pos];
+          pos++;
+        }
+      } else {
+        out += text[pos];
+        pos++;
+      }
     }
     if (pos >= text.length) throw new Error('unterminated string');
     pos++; // closing quote
@@ -133,40 +153,80 @@ function parseObjectLiteral(text: string): Record<string, unknown> {
       pos++;
       const items: unknown[] = [];
       ws();
-      if (text[pos] === ']') { pos++; return items; }
+      if (text[pos] === ']') {
+        pos++;
+        return items;
+      }
       for (;;) {
         items.push(readValue());
         ws();
-        if (text[pos] === ',') { pos++; ws(); if (text[pos] === ']') { pos++; break; } continue; }
-        if (text[pos] === ']') { pos++; break; }
+        if (text[pos] === ',') {
+          pos++;
+          ws();
+          if (text[pos] === ']') {
+            pos++;
+            break;
+          }
+          continue;
+        }
+        if (text[pos] === ']') {
+          pos++;
+          break;
+        }
         throw new Error(`expected , or ] at ${pos}`);
       }
       return items;
     }
     if (ch === '{') return readObject();
-    for (const [word, value] of [['true', true], ['false', false], ['null', null]] as const) {
-      if (text.startsWith(word, pos)) { pos += word.length; return value; }
+    for (const [word, value] of [
+      ['true', true],
+      ['false', false],
+      ['null', null],
+    ] as const) {
+      if (text.startsWith(word, pos)) {
+        pos += word.length;
+        return value;
+      }
     }
     const num = /^-?\d+(?:\.\d+)?/.exec(text.slice(pos));
-    if (num) { pos += num[0].length; return Number(num[0]); }
+    if (num) {
+      pos += num[0].length;
+      return Number(num[0]);
+    }
     throw new Error(`unsupported value at ${pos}`);
   }
   function readObject(): Record<string, unknown> {
     expect('{');
     const out: Record<string, unknown> = {};
     ws();
-    if (text[pos] === '}') { pos++; return out; }
+    if (text[pos] === '}') {
+      pos++;
+      return out;
+    }
     for (;;) {
       ws();
-      const key = text[pos] === '"' || text[pos] === "'" ? readString()
-        : /^[A-Za-z_$][\w$]*/.exec(text.slice(pos))?.[0];
+      const key =
+        text[pos] === '"' || text[pos] === "'"
+          ? readString()
+          : /^[A-Za-z_$][\w$]*/.exec(text.slice(pos))?.[0];
       if (!key) throw new Error(`unsupported key at ${pos}`);
       if (!/^["']/.test(text[pos])) pos += key.length;
       expect(':');
       out[key] = readValue();
       ws();
-      if (text[pos] === ',') { pos++; ws(); if (text[pos] === '}') { pos++; break; } continue; }
-      if (text[pos] === '}') { pos++; break; }
+      if (text[pos] === ',') {
+        pos++;
+        ws();
+        if (text[pos] === '}') {
+          pos++;
+          break;
+        }
+        continue;
+      }
+      if (text[pos] === '}') {
+        pos++;
+        break;
+      }
       throw new Error(`expected , or } at ${pos}`);
     }
     return out;

@@ -16,7 +16,7 @@ export const LOCALIZED_GUIDE_PATHS = {
   'complete-guide': COMPLETE_GUIDE_PATH,
   'game-overview': '/guides/guide/game-overview',
   'deluxe-edition-upgrade': '/guides/guide/deluxe-edition-upgrade',
-  'artbook': '/guides/guide/artbook',
+  artbook: '/guides/guide/artbook',
   'triple-threat-quest': '/guides/guide/triple-threat-quest',
   'weapons-and-shadow-armaments': '/guides/combat/weapons-and-shadow-armaments',
   'best-weapons': '/guides/combat/best-weapons',
