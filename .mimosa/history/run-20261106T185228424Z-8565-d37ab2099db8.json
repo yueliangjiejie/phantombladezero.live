@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "mimosa-finding-history/v1",
+  "runId": "20261106T185228424Z-8565-d37ab2099db8",
+  "runStatus": "inconclusive",
+  "errors": [
+    "baseline-read:.open-next/assets/_next/static/xxNeUeZi2_y0fxnIkSV7x/_buildManifest.js: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:.open-next/assets/_next/static/xxNeUeZi2_y0fxnIkSV7x/_ssgManifest.js: baseline_snapshot_unreadable: file is missing from task baseline"
+  ],
+  "target": ".",
+  "revision": "5e2b93b9923fb124c7d048b828e57c1d5d396865",
+  "diffHash": "707ae48e579335122c40f55eb47c992ec3668e6f22df237ddf37fcccd6954bff",
+  "rulesVersion": "unavailable",
+  "recordedAt": "2026-11-06T18:52:28.424Z",
+  "timing": {
+    "startedAt": "2026-11-06T18:52:27.570Z",
+    "completedAt": "2026-11-06T18:52:28.424Z",
+    "durationMs": 854
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "modelCalls": 0,
+    "measurement": "known-zero"
+  },
+  "findings": {
+    "total": 0,
+    "bySeverity": {},
+    "byStatus": {}
+  },
+  "coverage": {
+    "status": "partial",
+    "reasonCounts": {
+      "baseline_snapshot_unreadable": 2,
+      "project_check_failed": 2
+    }
+  },
+  "evidenceBoundary": "static_only",
+  "immutableReport": ".mimosa/reports/task-review-sess_363833cb-1390-4708-adad-df159d5fc33c-20261106T185228424Z-8565-d37ab2099db8.json"
+}

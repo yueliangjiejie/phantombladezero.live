@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "mimosa-finding-ledger-batch/v1",
+  "batchId": "stop-20261106T171853561Z-96663-b678b8300223",
+  "runId": "20261106T171853561Z-96663-b678b8300223",
+  "runStatus": "inconclusive",
+  "coverage": {
+    "status": "partial",
+    "reasons": [
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/MbDLP4ovdZBSyloAhznDf/_buildManifest.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/MbDLP4ovdZBSyloAhznDf/_ssgManifest.js",
+        "detail": "file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/MbDLP4ovdZBSyloAhznDf/_buildManifest.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/MbDLP4ovdZBSyloAhznDf/_ssgManifest.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affectsCompletion": true
+      }
+    ]
+  },
+  "source": {
+    "component": "zcode-hook",
+    "operationId": "Stop"
+  },
+  "revision": "5e2b93b9923fb124c7d048b828e57c1d5d396865",
+  "diffHash": "b2d48d10fcb65c9102f40574f2bb4f0d5c05a1d6a97dca8815dac0de52d08601",
+  "rulesVersion": "unavailable",
+  "sessionHash": "e4c572e2bdc3b137914fd46c37c57c5ea12747df9875c140a3c191377594d6cb",
+  "reportRef": ".mimosa/reports/task-review-sess_363833cb-1390-4708-adad-df159d5fc33c-20261106T171853561Z-96663-b678b8300223.json",
+  "events": [],
+  "observedFindingIds": [],
+  "verifiedFiles": [
+    {
+      "file": ".open-next/cloudflare/init.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/MbDLP4ovdZBSyloAhznDf/_buildManifest.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/assets/_next/static/MbDLP4ovdZBSyloAhznDf/_ssgManifest.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    },
+    {
+      "file": ".open-next/.build/durable-objects/queue.js",
+      "direct": "complete",
+      "projectContext": "partial"
+    }
+  ],
+  "recordedAt": "2026-11-06T17:18:53.754Z"
+}

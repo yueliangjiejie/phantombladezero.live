@@ -1,0 +1,209 @@
+{
+  "schema_version": "mimosa-task-review/v2",
+  "run_id": "20261111T163110022Z-62753-14cb19eb7eab",
+  "run_status": "inconclusive",
+  "errors": [
+    {
+      "stage": "baseline-read",
+      "target": ".open-next/assets/_next/static/EGeBgRZPXqerMOM8KxSXw/_buildManifest.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": ".open-next/assets/_next/static/EGeBgRZPXqerMOM8KxSXw/_ssgManifest.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    }
+  ],
+  "coverage": {
+    "schema_version": "mimosa-hook-coverage/v1",
+    "status": "partial",
+    "scope": "hook_observed_diff",
+    "baseline": {
+      "complete": true,
+      "captured_files": 323,
+      "candidate_limit": 5000,
+      "truncated": false,
+      "enumeration_error_count": 0,
+      "snapshot_error_count": 0,
+      "compensated_target_count": 2
+    },
+    "change_tracking": {
+      "touched_observed": 0,
+      "touched_retained": 0,
+      "truncated": false,
+      "bash_mutation": true,
+      "bash_discovered": 4,
+      "bash_discovery_limit": 80,
+      "bash_discovery_truncated": false
+    },
+    "candidates": {
+      "eligible_files": 4,
+      "selected_files": 4,
+      "limit": 20,
+      "truncated": false
+    },
+    "scanning": {
+      "required_files": 4,
+      "scanned_files": 4,
+      "skipped_files": 0,
+      "failed_files": 0,
+      "project_checks_required": 0,
+      "project_checks_completed": 0
+    },
+    "notification": {
+      "eligible_findings": 0,
+      "detailed_findings": 0,
+      "detail_limit": 3,
+      "truncated": false
+    },
+    "reason_counts": {
+      "baseline_snapshot_unreadable": 2,
+      "project_check_failed": 2
+    },
+    "reasons": [
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/EGeBgRZPXqerMOM8KxSXw/_buildManifest.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/EGeBgRZPXqerMOM8KxSXw/_ssgManifest.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/EGeBgRZPXqerMOM8KxSXw/_buildManifest.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": ".open-next/assets/_next/static/EGeBgRZPXqerMOM8KxSXw/_ssgManifest.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      }
+    ],
+    "reasons_truncated": false
+  },
+  "generated_at": "2026-11-11T16:31:10.022Z",
+  "session_id": "sess_cc1d2d54-f62c-4123-a04c-639165e595a1",
+  "target": ".",
+  "revision": "ba2585ee0b55e61e4c393ae017371066605ef100",
+  "rules_version": "unavailable",
+  "diff_hash": "67f0c0250d51585cd60aafe580aa0f873855b59dca6a0624f15e2a9d91cc3f6b",
+  "diff": {
+    "algorithm": "sha256",
+    "changed_file_count": 4,
+    "changed_files": [
+      {
+        "file": ".open-next/.build/durable-objects/queue.js",
+        "ranges": [
+          {
+            "start": 183,
+            "end": 183
+          },
+          {
+            "start": 235,
+            "end": 235
+          },
+          {
+            "start": 259,
+            "end": 260
+          }
+        ],
+        "before_hash": "11734a6a10aa96b3b79f76e3fe7ce19a18e734f6155446a291a7c3806c7ec7cc",
+        "after_hash": "e533392121b732ad241d8a280475d6904bd3617ad643a62755dc7d3769f6deb0"
+      },
+      {
+        "file": ".open-next/assets/_next/static/EGeBgRZPXqerMOM8KxSXw/_buildManifest.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "5fcc10c942ca996bbb71c85bbd4d4ef775b7e0a3edd23527b897881aa4d266ef"
+      },
+      {
+        "file": ".open-next/assets/_next/static/EGeBgRZPXqerMOM8KxSXw/_ssgManifest.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 1
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "a3ec71609c1e596cfd5f919a8048bec4869fcd717e488fa91105afce42ceab03"
+      },
+      {
+        "file": ".open-next/cloudflare/init.js",
+        "ranges": [
+          {
+            "start": 50,
+            "end": 50
+          }
+        ],
+        "before_hash": "604b2a14e051429180ea18cf2756c6d5dcfcc5fa17a747a3404d4c28728b2a7e",
+        "after_hash": "fe4960d32a0efdaed70ea3d4158edf68956faf9c68a80810196748fde9a491ae"
+      }
+    ]
+  },
+  "timing": {
+    "started_at": "2026-11-11T16:31:09.370Z",
+    "completed_at": "2026-11-11T16:31:10.022Z",
+    "duration_ms": 652,
+    "measurement": "hook_wall_clock"
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "model_calls": 0,
+    "measurement": "known-zero"
+  },
+  "telemetry": {
+    "schemaVersion": "mimosa-gate-telemetry/v1",
+    "profile": "gate",
+    "operation": "Stop",
+    "outcome": "partial/INCONCLUSIVE",
+    "latencyMs": 652,
+    "peakMemoryBytes": 189595648,
+    "memoryMeasurement": "max-observed-process-rss",
+    "scannedFiles": 4,
+    "cache": {
+      "hits": 0,
+      "misses": 0,
+      "measurement": "not-applicable"
+    },
+    "denyCount": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "total": 0,
+      "modelCalls": 0,
+      "measurement": "known-zero"
+    }
+  },
+  "finding_count": 0,
+  "rewake_finding_count": 0,
+  "evidence_boundary": {
+    "scan": "candidate",
+    "static_fix_verification": "observed_static_only",
+    "runtime_verification": "not_performed"
+  },
+  "finding_events": [],
+  "findings": [],
+  "artifacts": {
+    "immutable_report": ".mimosa/reports/task-review-sess_cc1d2d54-f62c-4123-a04c-639165e595a1-20261111T163110022Z-62753-14cb19eb7eab.json",
+    "latest_report": ".mimosa/reports/task-review-sess_cc1d2d54-f62c-4123-a04c-639165e595a1.json",
+    "history_summary": ".mimosa/history/run-20261111T163110022Z-62753-14cb19eb7eab.json"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "mimosa-finding-history/v1",
+  "runId": "20261103T145154627Z-50469-685d846b41b2",
+  "runStatus": "inconclusive",
+  "errors": [
+    "baseline-read:public/gacha/data.js: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:.open-next/assets/gacha/app.js: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:.open-next/assets/gacha/data.js: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:.open-next/assets/gacha/engine.js: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:.open-next/assets/gacha/scripts/simulate.js: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:.open-next/assets/_next/static/chunks/931-2da60f3b8223fe82.js: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:.open-next/assets/_next/static/chunks/app/[locale]/legends/page-f9fc0bc0b5a6d187.js: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:.open-next/assets/_next/static/MFTc_-_1bm8JodHT-nmDC/_buildManifest.js: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:.open-next/assets/_next/static/MFTc_-_1bm8JodHT-nmDC/_ssgManifest.js: baseline_snapshot_unreadable: file is missing from task baseline"
+  ],
+  "target": ".",
+  "revision": "868ab1ab4ccb0e118b098942cc3972b8fb5698e8",
+  "diffHash": "19c87cfdb45fc3a300bd76c8ca554e1e94353f14128f77cc34ea7bd5eba209d1",
+  "rulesVersion": "unavailable",
+  "recordedAt": "2026-11-03T14:51:54.627Z",
+  "timing": {
+    "startedAt": "2026-11-03T14:51:53.657Z",
+    "completedAt": "2026-11-03T14:51:54.627Z",
+    "durationMs": 970
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "modelCalls": 0,
+    "measurement": "known-zero"
+  },
+  "findings": {
+    "total": 1,
+    "bySeverity": {
+      "high": 1
+    },
+    "byStatus": {
+      "candidate": 1
+    }
+  },
+  "coverage": {
+    "status": "partial",
+    "reasonCounts": {
+      "baseline_snapshot_unreadable": 9,
+      "project_check_failed": 9
+    }
+  },
+  "evidenceBoundary": "static_only",
+  "immutableReport": ".mimosa/reports/task-review-sess_cc1d2d54-f62c-4123-a04c-639165e595a1-20261103T145154627Z-50469-685d846b41b2.json"
+}
