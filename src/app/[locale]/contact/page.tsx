@@ -32,6 +32,7 @@ export async function generateMetadata({
         : DESCRIPTION,
     path: '/contact',
     locale,
+    noIndex: true,
   });
 }
 
