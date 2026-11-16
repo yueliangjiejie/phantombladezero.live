@@ -90,6 +90,7 @@ export function localizedContactMetadata(locale: NewsLocale): Metadata {
   return {
     title: `${copy.title} | Phantom Blade Zero`,
     description: copy.description,
+    robots: { index: false, follow: true },
     alternates: {
       canonical: url,
       languages: hreflangAlternates('/contact'),

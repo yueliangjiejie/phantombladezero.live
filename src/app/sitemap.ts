@@ -75,7 +75,6 @@ const LOCALIZED_FILES = new Map<string, string>(
 
 function localizedLastModified(locale: string, pagePath: string): string {
   if (pagePath === '/about') return '2026-11-02';
-  if (pagePath === '/contact') return '2026-11-02';
   if (pagePath === '/guides/news') return '2026-11-02';
   if (pagePath === '/' || pagePath === '/guides/bosses') return '2026-11-02';
   const rel = LOCALIZED_FILES.get(`${locale}:${pagePath}`);
@@ -165,13 +164,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
       alternates: languageAlternates('/about'),
     },
-    {
-      url: `${SITE}/contact`,
-      lastModified: '2026-10-30',
-      changeFrequency: 'monthly',
-      priority: 0.4,
-      alternates: languageAlternates('/contact'),
-    },
   ];
 
   const categoryPages: MetadataRoute.Sitemap = categories.map((c) => ({
@@ -245,7 +237,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const internationalPaths = [
     '/',
     '/about',
-    '/contact',
     '/guides/news',
     '/guides/bosses',
     ...NEWS_SLUGS.map((slug) => `/guides/news/${slug}`),
