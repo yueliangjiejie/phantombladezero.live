@@ -22,6 +22,12 @@ import {
   START_GUIDE_PATH,
 } from '@/config/news-locales';
 
+// force-static: this route reads content files via fs at generation time.
+// Without it, Next may render the sitemap per-request on Cloudflare Workers,
+// where fs is unavailable — the route then throws and /sitemap.xml returns 500.
+// Dates are intentionally build-time snapshots; they refresh on each deploy.
+export const dynamic = 'force-static';
+
 const SITE =
   process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || gameConfig.origin;
 
