@@ -133,3 +133,34 @@
 - **症状：** 把 staticAssetsIncrementalCache 包一层静默 set() 后部署，错误日志确实归零，但 `/guides/**/*` 预渲染页 404。
 - **原因：** 部署时的 populate 步骤（populate-cache.js）按 override 的 `name` **精确匹配** `'cf-static-assets-incremental-cache'` 才把 `.open-next/cache` 拷进静态资产；改名后落进 default 分支（"does not need populating"），缓存资产没上传。
 - **修法：** 包装可以，`name` 必须原样保留（open-next.config.ts 有注释锁定）。验证要点：部署日志出现 `Successfully populated static assets cache`，且抽查一个 guide 内页 200。
+
+---
+
+## 部署（CI / Cloudflare Workers）
+
+### GHA 部署"看起来成功"但整站已坏（2026-11-22 事故）
+
+- **症状：** GitHub Actions 绿勾，`wrangler deploy` 退出码 0，版本号也更新了；但线上所有内容路由
+  404/500，`x-nextjs-cache: MISS` + `x-nextjs-prerender: 1`，要求 `sitemap.xml` 又回到 500。
+  「可用部署」显示新版本 100% 流量，线上却是坏的。
+- **原因：** wrangler 成功 ≠ 发出去的内容健康。OpenNext 部署时本应把 ~249 个预渲染 `.cache` 文件
+  作为静态资产上传（日志里是 `Successfully populated static assets cache` + `cdn-cgi/_next_cache/…`
+  清单）。GHA 干净 runner 上这套资产在构建产物里不完整/未全量上传，运行时拿不到成品缓存 →
+  回落运行时渲染 → Workers 运行时无文件系统 → 全灭。与"guides 全部 404"是同源问题。
+- **修法（三层保险，2026-11-22 起部署默认携带）：**
+  1. `scripts/postdeploy-smoke.mjs`：部署后探 7 项（sitemap 含 ≥100 URL、`/guides` 计数 >0、
+     三种语言的详情页、首页无 bauval/adsterra、contact 页 noindex）。任何一项连续 ~2 分钟不绿 →
+     CI 失败，不再是"静默成功"。
+  2. `.github/workflows/deploy.yml`：部署前快照当前活跃版本（`wrangler versions list`），
+     探针失败时自动 `wrangler versions deploy <上一版本> --percentage 100` 回滚；抓不到上一版本
+     就在日志里打印手动回滚命令。CI 仍旧红——红是有意的。
+  3. 本条目。下次会话读到这里就知道：GHA 绿勾不等于线上健康，看 smoke 结果才算数。
+- **手动回滚命令（已验证可用）：**
+  ```bash
+  npx wrangler versions list
+  npx wrangler versions deploy <上一版本完整ID> --percentage 100
+  ```
+  （注意：配置里没有 `[env.production]`，Worker 名就是默认的 `pbz-wiki`，不要加 `--env production`，
+  否则会请求不存在的 `pbz-wiki-production`。）
+- **教训的教训：** 这次事故是"护栏在错误的一侧"——守卫（preflight-deploy）只检查分支/工作树干不干净，
+  管不了部署产物本身是否健康。以后评估任何"守卫"都要问：它检查的是输入，还是输出？

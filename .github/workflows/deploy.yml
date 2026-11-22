@@ -1,10 +1,8 @@
-# Deploy pbz-wiki to Cloudflare Workers on every push to main.
-# Secrets needed in GitHub repo settings (Settings → Secrets and variables → Actions):
-#   CLOUDFLARE_API_TOKEN  — dash → My Profile → API Tokens → Create Custom Token
-#                           → permission "Cloudflare Workers Scripts: Edit" (Account level)
-#   CLOUDFLARE_ACCOUNT_ID — the hex id in your dash.cloudflare.com URL
-# After merging: push to main = production deploy. Same build as pnpm cf:deploy,
-# same preflight guard runs inside it.
+# Post-deploy smoke gate — see docs/PITFALLS.md → "GHA deploy is green but the site is broken".
+# Deploys used to be silent on failure: wrangler exits 0 while the published
+# build lacks its prerendered page caches, so every content route 404/500'd.
+# Now: deploy → probe → if the probe is red, CI goes red AND we try to roll
+# back to the version that was live before this deploy.
 name: Deploy to Cloudflare Workers
 
 on:
@@ -26,8 +24,42 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Snapshot current active version (audit + rollback source)
+        id: prev
+        run: |
+          npx wrangler versions list > prev-versions.txt 2>&1 || true
+          PREV=$(grep -oE '\(100%\)\s+[0-9a-f-]{36}' prev-versions.txt | head -1 | grep -oE '[0-9a-f-]{36}' || true)
+          echo "PREV=$PREV" >> "$GITHUB_OUTPUT"
+          cat prev-versions.txt
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
       - name: Deploy to Cloudflare
         run: pnpm cf:deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Post-deploy smoke probe
+        id: smoke
+        run: node scripts/postdeploy-smoke.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Best-effort auto-rollback when the probe fails
+        if: failure()
+        run: |
+          PREV="${{ steps.prev.outputs.PREV }}"
+          if [ -z "$PREV" ]; then
+            echo "::error ::Smoke probe failed and no previous version was captured. Roll back manually:"
+            echo "  npx wrangler versions list"
+            echo "  npx wrangler versions deploy <previous-version-id> --percentage 100"
+            exit 1
+          fi
+          echo "Probe failed — rolling traffic back to $PREV"
+          npx wrangler versions deploy "$PREV" --percentage 100
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
