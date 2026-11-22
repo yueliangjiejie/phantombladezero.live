@@ -8,27 +8,44 @@
  * Exposes the same CSS variables the token preset reads (--font-site-display /
  * -body / -mono). Re-exported from ../../active-fonts.ts and applied once on the
  * SiteShell/frame root via `fontVars`. Swap families here to restyle the theme.
+ *
+ * Fonts are vendored as local .woff2 files (@fontsource packages): builds
+ * never call fonts.googleapis.com, so offline or proxy-restricted CI runs
+ * compile identically.
  */
-import { IBM_Plex_Mono, Inter, Sora } from 'next/font/google';
+import localFont from 'next/font/local';
 
-export const fontDisplay = Sora({
-  subsets: ['latin'],
+export const fontDisplay = localFont({
+  src: './fonts/sora-latin-wght-normal.woff2',
   variable: '--font-site-display',
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
+  weight: '100 800',
 });
 
-export const fontBody = Inter({
-  subsets: ['latin'],
+export const fontBody = localFont({
+  src: './fonts/inter-latin-wght-normal.woff2',
   variable: '--font-site-body',
   display: 'swap',
+  weight: '100 900',
 });
 
-export const fontMono = IBM_Plex_Mono({
-  subsets: ['latin'],
+export const fontMono = localFont({
+  src: [
+    {
+      path: './fonts/ibm-plex-mono-latin-400-normal.woff2',
+      weight: '400',
+    },
+    {
+      path: './fonts/ibm-plex-mono-latin-500-normal.woff2',
+      weight: '500',
+    },
+    {
+      path: './fonts/ibm-plex-mono-latin-600-normal.woff2',
+      weight: '600',
+    },
+  ],
   variable: '--font-site-mono',
   display: 'swap',
-  weight: ['400', '500', '600'],
 });
 
 /** Apply on a wrapping element to expose every --font-site-* CSS variable. */

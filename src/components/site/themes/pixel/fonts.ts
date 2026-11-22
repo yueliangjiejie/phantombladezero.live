@@ -14,27 +14,32 @@
  * the SiteShell root so header + footer get it too. Only wired up when the
  * pixel theme is active — see docs/THEMES.md. Swap the families here to use a
  * different display/body font with the same machinery.
+ *
+ * Fonts are vendored as local .woff2 files (@fontsource packages): builds
+ * never call fonts.googleapis.com, so offline or proxy-restricted CI runs
+ * compile identically.
  */
-import { Fredoka, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 
-export const fontDisplay = Fredoka({
-  subsets: ['latin'],
+export const fontDisplay = localFont({
+  src: './fonts/fredoka-latin-wght-normal.woff2',
   variable: '--font-site-display',
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
+  weight: '300 700',
 });
 
-export const fontBody = Fredoka({
-  subsets: ['latin'],
+export const fontBody = localFont({
+  src: './fonts/fredoka-latin-wght-normal.woff2',
   variable: '--font-site-body',
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
+  weight: '300 700',
 });
 
-export const fontMono = JetBrains_Mono({
-  subsets: ['latin'],
+export const fontMono = localFont({
+  src: './fonts/jetbrains-mono-latin-wght-normal.woff2',
   variable: '--font-site-mono',
   display: 'swap',
+  weight: '100 800',
 });
 
 /** Apply on a wrapping element to expose every --font-site-* CSS variable. */
