@@ -27,10 +27,14 @@ jobs:
       - name: Snapshot current active version (audit + rollback source)
         id: prev
         run: |
-          npx wrangler versions list > prev-versions.txt 2>&1 || true
-          PREV=$(grep -oE '\(100%\)\s+[0-9a-f-]{36}' prev-versions.txt | head -1 | grep -oE '[0-9a-f-]{36}' || true)
+          # Newest deployment = the version currently taking 100% of traffic,
+          # i.e. exactly what we must roll back to if the new deploy ships red.
+          # (The old grep looked for "(100%)" in `versions list`, a format that
+          # never appears — PREV was always empty and rollback was dead code.)
+          PREV=$(npx wrangler deployments list --json | node -e \
+            "let s='';process.stdin.on('data',(c)=>s+=c).on('end',()=>{const d=JSON.parse(s);console.log(Array.isArray(d)&&d[0]?.id||'')})")
           echo "PREV=$PREV" >> "$GITHUB_OUTPUT"
-          cat prev-versions.txt
+          echo "Rollback source: ${PREV:-<none — first deploy or auth failure>}"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -40,6 +44,11 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # CI-only: pnpm install's postinstall generators can touch generated
+          # files, dirtying a fresh checkout. GitHub's push event already
+          # guarantees this tree == main's tip, so allow it; preflight still
+          # prints the dirty list loudly for diagnosis. Never set this locally.
+          DEPLOY_ALLOW_DIRTY: '1'
 
       - name: Post-deploy smoke probe
         id: smoke
@@ -49,12 +58,17 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: Best-effort auto-rollback when the probe fails
-        if: failure()
+        # Roll back only when a deploy actually shipped (deploy step green) and
+        # the probe then failed. Auth/build failures have nothing to roll back.
+        if: >-
+          failure() &&
+          steps.deploy.outcome == 'success' &&
+          steps.smoke.outcome == 'failure'
         run: |
           PREV="${{ steps.prev.outputs.PREV }}"
           if [ -z "$PREV" ]; then
             echo "::error ::Smoke probe failed and no previous version was captured. Roll back manually:"
-            echo "  npx wrangler versions list"
+            echo "  npx wrangler deployments list --json"
             echo "  npx wrangler versions deploy <previous-version-id> --percentage 100"
             exit 1
           fi

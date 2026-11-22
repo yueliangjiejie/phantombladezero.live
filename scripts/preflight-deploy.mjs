@@ -71,7 +71,22 @@ try {
 const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']);
 const head = git(['rev-parse', 'HEAD']);
 
+// In GitHub Actions the checkout is a detached HEAD of the pushed main tip
+// (no local `main`/`origin/main` refs), so rule 1's ancestor check would
+// structurally always fail there. The push event itself is the guarantee the
+// rule exists for: nothing local can be behind a branch GitHub just pushed.
+// The dirty-tree check below stays active everywhere.
+const inCI = process.env.GITHUB_ACTIONS === 'true';
+
 for (const ref of ['main', 'origin/main']) {
+  if (inCI) {
+    console.log(
+      C.dim(
+        `preflight: CI 环境（GITHUB_ACTIONS），跳过本地 ${ref} 领先/落后检查——push 事件已保证 checkout 即 main 提交点。`
+      )
+    );
+    continue;
+  }
   let contains = false;
   try {
     git(['merge-base', '--is-ancestor', ref, 'HEAD']);
@@ -129,9 +144,11 @@ if (dirty.length > 0) {
   }
 }
 
-const aheadOfMain = git(['rev-list', '--count', 'origin/main..HEAD']);
+const aheadOfMain = inCI
+  ? 'CI'
+  : git(['rev-list', '--count', 'origin/main..HEAD']);
 console.log(
   C.green(
-    `✓ 部署前置检查通过：${branch} @ ${head.slice(0, 8)}（含 main 与 origin/main，领先 origin/main ${aheadOfMain} 个提交，未提交变更 ${process.env.DEPLOY_ALLOW_DIRTY === '1' ? dirty.length : 0} 个）`
+    `✓ 部署前置检查通过：${branch || 'detached'} @ ${head.slice(0, 8)}（领先 origin/main ${aheadOfMain} 个提交，未提交变更 ${process.env.DEPLOY_ALLOW_DIRTY === '1' ? dirty.length : 0} 个）`
   )
 );

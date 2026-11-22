@@ -15,10 +15,11 @@
  */
 import { setTimeout as delay } from 'node:timers/promises';
 
-const BASE =
-  (process.env.SMOKE_BASE_URL ||
-    process.env.NEXT_PUBLIC_APP_URL ||
-    'https://phantombladezero.live').replace(/\/$/, '');
+const BASE = (
+  process.env.SMOKE_BASE_URL ||
+  process.env.NEXT_PUBLIC_APP_URL ||
+  'https://phantombladezero.live'
+).replace(/\/$/, '');
 
 const MAX_ROUNDS = 24; // ~2 minutes of tolerance for deploy propagation
 const ROUND_WAIT_MS = 5000;
@@ -110,7 +111,9 @@ async function main() {
       if (!ok) failures.push(check);
     }
     if (failures.length === 0) {
-      console.log(`[smoke] PASS — all ${CHECKS.length} checks green (round ${round})`);
+      console.log(
+        `[smoke] PASS — all ${CHECKS.length} checks green (round ${round})`
+      );
       return;
     }
     if (round < MAX_ROUNDS) {
