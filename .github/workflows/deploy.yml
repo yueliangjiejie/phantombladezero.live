@@ -1,0 +1,33 @@
+# Deploy pbz-wiki to Cloudflare Workers on every push to main.
+# Secrets needed in GitHub repo settings (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN  — dash → My Profile → API Tokens → Create Custom Token
+#                           → permission "Cloudflare Workers Scripts: Edit" (Account level)
+#   CLOUDFLARE_ACCOUNT_ID — the hex id in your dash.cloudflare.com URL
+# After merging: push to main = production deploy. Same build as pnpm cf:deploy,
+# same preflight guard runs inside it.
+name: Deploy to Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm i -g pnpm@10
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Deploy to Cloudflare
+        run: pnpm cf:deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
