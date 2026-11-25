@@ -21,6 +21,8 @@ import { localeOfFile, stripLocaleSuffix } from '@/config/locale/wiring';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content/guides');
 
+export type GuideFaqEntry = { q: string; a: string };
+
 export type GuideFrontmatter = {
   title: string;
   description: string;
@@ -30,6 +32,8 @@ export type GuideFrontmatter = {
   summary?: string;
   image?: string;
   relatedGuides?: string[];
+  /** Rendered as an accordion with FAQPage JSON-LD below the article body. */
+  faq?: GuideFaqEntry[];
   [key: string]: unknown;
 };
 

@@ -1,6 +1,6 @@
 # Content inventory
 
-Last updated: **2026-11-01**
+Last updated: **2026-11-25**
 
 This is the editorial source of truth for published guide pages. Search demand and difficulty are marked `unknown` until first-party Search Console or a dated keyword export is available; they must not be invented from intuition.
 
@@ -22,6 +22,24 @@ This is the editorial source of truth for published guide pages. Search demand a
 | `/guides/news/preload-and-launch` | News | preload space and time zones / 预载容量与解锁时间 | Informational, archival | S-GAME October 26 Steam announcement | 2026-10-31 | 2026-10-31 | 3 | Historical notice |
 | `/guides/news/preorder-trailer` | News | preorder trailer and Mó Yuan / 预购预告片与魔渊 | Informational, archival | S-GAME August 12 announcement | 2026-10-31 | 2026-10-31 | 3 | Historical notice |
 | `/guides/news/release-date-letter` | News | release-date change / 发售日期改期 | Informational, archival | S-GAME June 2 letter | 2026-10-31 | 2026-10-31 | 3 | Historical notice |
+| `/guides/news/patch-1-0302256` | Version | November 4 patch notes / 11 月 4 日补丁 | Informational, time-sensitive | S-GAME November 4 Steam announcement | 2026-11-07 | 2026-11-07 | 3 | Published; add rows for future patches |
+| `/guides/bosses/hua-qianxiao` | Boss | Hua Qianxiao guide / 华千笑攻略 | Problem-solving | Dated launch coverage | 2026-11-03 | 2026-11-03 | 1 | Published; verify after patches |
+| `/guides/bosses/peng-meng` | Boss | Peng Meng guide / 彭孟攻略 | Problem-solving | Dated launch coverage | 2026-11-03 | 2026-11-03 | 1 | Published; verify after patches |
+| `/guides/bosses/the-hunt` | Boss | The Hunt guide / 猎手攻略 | Problem-solving | Dated launch coverage | 2026-11-03 | 2026-11-03 | 1 | Published; verify after patches |
+| `/guides/bosses/zuo-shang-true-long` | Boss | true-ending final boss / 真结局最终战 | Problem-solving | Maxroll, QuestDuo, GamingBolt, OSLink; PowerPyx cross-check | 2026-11-07 | 2026-11-25 | 9 | Published; FAQ schema added 11-25 |
+| `/guides/bosses/mu-xiaokui` | Boss | Mu Xiaokui guide / Mu Xiaokui 攻略 | Problem-solving | Dated launch coverage | 2026-11-11 | 2026-11-11 | 1 | Published; verify after patches |
+| `/guides/bosses/meng-hua` | Boss | Meng Hua final-boss guide / 孟华最终战攻略 | Problem-solving | Dated launch coverage | 2026-11-11 | 2026-11-11 | 1 | Published; verify after patches |
+| `/guides/bosses/mo-yuan` | Boss | Mo Yuan guide / 魔渊攻略 | Problem-solving | Dated launch coverage | 2026-11-12 | 2026-11-12 | 1 | Published; verify after patches |
+| `/guides/bosses/leng-tu` | Boss | Leng Tu guide / 冷图攻略 | Problem-solving | Dated launch coverage | 2026-11-12 | 2026-11-12 | 1 | Published; verify after patches |
+| `/guides/combat/best-weapons` | Combat | weapon tier list / 武器梯队 | Informational, comparison | Game8, Mobalytics, Reddit consensus, Push Square | 2026-11-11 | 2026-11-25 | 8 | Published; FAQ schema added 11-25 |
+| `/guides/guide/artbook` | Version | digital artbook facts / 数字画集 | Informational | Official edition listings | 2026-11-11 | 2026-11-11 | 2 | Published |
+| `/guides/guide/triple-threat-quest` | Quest | Triple Threat walkthrough / 三重威胁任务 | Problem-solving | Dated launch coverage | 2026-11-11 | 2026-11-11 | 3 | Published; verify after patches |
+| `/guides/bosses/boss-order` | Boss | all 61 bosses in order / 全 BOSS 顺序表 | Informational, navigational | Rock Paper Shotgun list; PowerPyx cross-check | 2026-11-25 | 2026-11-25 | 28 | Published; hub for the remaining boss deep-dives |
+| `/guides/guide/trophies-and-achievements` | Completion | all 36 trophies and platinum / 奖杯与白金 | Informational, problem-solving | PowerPyx; PSNProfiles | 2026-11-25 | 2026-11-25 | 9 | Published; re-check after trophy-list patches |
+| `/guides/guide/endings` | Story | endings and true-ending checklist / 结局与真结局 | Informational | G2A, IGN Wiki, PowerPyx; Maxroll via Zuo Shang page | 2026-11-25 | 2026-11-25 | 9 | Published; contested counts labelled |
+| `/guides/guide/how-long-to-beat` | Beginner | hours for story and 100% / 游戏时长 | Informational | HowLongToBeat; director estimate; PowerPyx | 2026-11-25 | 2026-11-25 | 5 | Published; averages drift, recheck quarterly |
+| `/guides/guide/new-game-plus` | Completion | New Game+ and 66 Days / 二周目与 66 天 | Informational | Dated guides; player reports (marked); Maxroll | 2026-11-25 | 2026-11-25 | 5 | Published; carry-over list is player-reported |
+| `/guides/combat/best-builds` | Combat | builds: weapons, Edges, accessories / 最佳配装 | Informational, comparison | Five Best Builds roundup (2026-10-30); Maxroll accessories (2026-11-17) | 2026-11-25 | 2026-11-25 | 8 | Published; refresh after balance patches |
 
 German, Spanish, Brazilian Portuguese, and Russian each have all 16 of these guide and news topics plus three localized utility pages: PC requirements, FAQ, and support. Their portal pages also search translated titles, bosses, and section headings. The newly released translations were checked against their cited sources on 2026-11-02. Translation publication dates are not the original announcement dates. This is content coverage, not a claim that UGC, legal pages, or the shared template are fully localized; see [multilingual status](MULTILINGUAL-STATUS.md).
 
@@ -31,7 +49,8 @@ German, Spanish, Brazilian Portuguese, and Russian each have all 16 of these gui
 | --- | --- | --- |
 | Beginner | graphics settings by performance target | Current-version screenshots or a reliable benchmark source |
 | Combat | parry, dodge, and counter reference | Verified current controls and move behavior by platform |
-| Boss | one page per additional real boss | Official name plus reliable current-version encounter source |
+| Boss | one page per additional real boss (about 49 fights remain unlinked in the boss-order list; pick by measurable search demand, e.g. Jagged Steel, Zhu Yuan, Bi Feng) | Official name plus reliable current-version encounter source |
+| Completion | individual missable-tale walkthroughs (Baishan chain, Journey Home) | Named guide with steps this site can attribute |
 | Version | post-launch update history beyond the day-one notice | Dated official patch notes with version identifiers |
 | News | each new important announcement or interview | Original source, publication date, and a distinct reader question |
 | Characters | one profile per officially named character | Official name, role, and cited current-version source; mark speculation clearly |

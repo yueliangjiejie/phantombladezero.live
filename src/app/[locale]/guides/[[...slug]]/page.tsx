@@ -23,6 +23,7 @@ import {
 import { ShareActions } from '@/components/site/ShareActions';
 import {
   ArticleHeader,
+  FaqAccordion,
   GuideCard,
   RelatedGuides,
   SectionTitle,
@@ -370,6 +371,13 @@ async function ArticleDetail({
     badge: data.badge,
   };
   const related = getRelatedGuides(item, locale, 3, data.relatedGuides);
+  // Frontmatter `faq: [{ q, a }]` → visible accordion + FAQPage JSON-LD.
+  const faq = Array.isArray(data.faq)
+    ? (data.faq as { q?: unknown; a?: unknown }[]).filter(
+        (it): it is { q: string; a: string } =>
+          typeof it?.q === 'string' && typeof it?.a === 'string'
+      )
+    : [];
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -426,6 +434,14 @@ async function ArticleDetail({
         />
         {toc.length > 0 && <OnThisPage items={toc} locale={locale} />}
         <div className="prose prose-lg mt-8">{MDXContent}</div>
+        {faq.length > 0 && (
+          <section className="mt-12">
+            <h2 className="site-label-md text-site-on-surface mb-4">
+              {zh ? '常见问题' : 'Frequently asked questions'}
+            </h2>
+            <FaqAccordion items={faq} />
+          </section>
+        )}
         <ArticleFeedback articleSlug={item.slug} locale={locale} />
         {related.length > 0 && (
           <RelatedGuides
