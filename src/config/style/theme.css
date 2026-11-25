@@ -43,7 +43,7 @@
   color-scheme: dark;
   --font-sans: Noto Sans Mono, ui-sans-serif, sans-serif, system-ui;
   --font-serif: Merriweather, serif;
-  --font-mono: JetBrains Mono, monospace;
+  --font-mono: 'JetBrains_Mono', monospace;
   --radius: 0.5rem;
   --shadow-x: 0px;
   --shadow-y: 4px;
@@ -107,7 +107,7 @@
   color-scheme: dark;
   --font-sans: Noto Sans Mono, ui-sans-serif, sans-serif, system-ui;
   --font-serif: Merriweather, serif;
-  --font-mono: JetBrains Mono, monospace;
+  --font-mono: 'JetBrains_Mono', monospace;
   --radius: 0.5rem;
   --shadow-x: 0px;
   --shadow-y: 4px;

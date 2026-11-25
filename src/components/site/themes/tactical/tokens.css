@@ -105,35 +105,38 @@
  * properties on the PageRoot wrapper. A custom property set on an element beats
  * one inherited from <html>, so an html-only override LOSES to fontVars and the
  * Chinese stack silently collapses to the Latin family's metric fallback
- * ("Space Grotesk Fallback") — 楷体/宋体 never apply.
+ * ("Space_Grotesk Fallback") — 楷体/宋体 never apply.
  * .site-theme sits BELOW fontVars, so redeclaring there wins. The <html> scope
  * is still needed for pages with no .site-theme wrapper (404).
+ *
+ * The Latin family names below are the constants in ./fonts.ts (next/font/local
+ * derives the @font-face name from them); they must stay in sync.
  */
 html[lang='zh'],
 html[lang='zh'] .site-theme {
   --font-site-display:
-    'Space Grotesk', 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai',
+    'Space_Grotesk', 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai',
     'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun',
     serif;
   --font-site-body:
-    'DM Sans', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
+    'DM_Sans', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
     'Noto Serif SC', 'Source Han Serif SC', 'KaiTi', serif;
   --font-site-mono:
-    'JetBrains Mono', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
+    'JetBrains_Mono', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
     'Source Han Serif SC', monospace;
 
   /* Portalled UI (shadcn Sheet / Dialog / Tooltip render into <body>, outside
    * .site-theme) still falls back to these global tokens. Give them the same
    * CJK serif fallback so no Chinese escapes to the system 黑体. */
   --font-sans:
-    'DM Sans', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
+    'DM_Sans', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
     'Source Han Serif SC', serif;
   --font-serif: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif;
   /* Tailwind's `font-mono` utility reads THIS token (theme.css), not
    * --font-site-mono. Without a CJK fallback every `font-mono` label containing
    * Chinese (全球快讯, 基础/战斗, 从这里开始) rendered in the system 黑体. */
   --font-mono:
-    'JetBrains Mono', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
+    'JetBrains_Mono', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC',
     'Source Han Serif SC', monospace;
 }
 
@@ -191,9 +194,9 @@ html[lang='zh'] .site-theme .site-chip {
   --color-site-error-container: #8c2020;
   --color-site-on-error: #e8ecf1;
 
-  --font-site-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-site-body: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-site-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-site-display: 'Space_Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-site-body: 'DM_Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-site-mono: 'JetBrains_Mono', ui-monospace, monospace;
 }
 
 /* --- Typography helpers (scoped to .site-theme to avoid shadcn clashes) - */

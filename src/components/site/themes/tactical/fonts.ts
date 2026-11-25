@@ -17,26 +17,34 @@
  */
 import localFont from 'next/font/local';
 
-export const fontDisplay = localFont({
+// next/font/local derives the @font-face family name from the constant it is
+// assigned to (there is no `family` option), and tokens.css / global.css /
+// theme.css reference these exact names. Renaming a constant here — e.g. to
+// `fontDisplay` — silently drops the theme to system fonts on zh pages.
+const Space_Grotesk = localFont({
   src: './fonts/space-grotesk-latin-wght-normal.woff2',
   variable: '--font-site-display',
   display: 'swap',
   weight: '300 700',
 });
 
-export const fontBody = localFont({
+const DM_Sans = localFont({
   src: './fonts/dm-sans-latin-wght-normal.woff2',
   variable: '--font-site-body',
   display: 'swap',
   weight: '100 1000',
 });
 
-export const fontMono = localFont({
+const JetBrains_Mono = localFont({
   src: './fonts/jetbrains-mono-latin-wght-normal.woff2',
   variable: '--font-site-mono',
   display: 'swap',
   weight: '100 800',
 });
+
+export const fontDisplay = Space_Grotesk;
+export const fontBody = DM_Sans;
+export const fontMono = JetBrains_Mono;
 
 /** Apply on a wrapping element to expose every --font-site-* CSS variable. */
 export const fontVars = `${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable}`;
