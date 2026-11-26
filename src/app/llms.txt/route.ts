@@ -50,6 +50,22 @@ function buildLlmsTxt(): string {
 > Official facts link to their source pages; historical gameplay previews are dated.
 > The source review date does not indicate final-game testing.
 
+## Current build
+
+- Latest patch: version **1.0302256**, released 2026-11-04 (PS5 reports 1.302.289)
+- Status: no later patch announced as of 2026-11-26
+- Combat impact: one named boss only — Hua, Deathly Betrothed uses her grab
+  less often on the Wayfarer and Pathbreaker difficulties; every other
+  difficulty keeps the launch-version frequency. S-GAME adjusted "certain
+  bosses and enemies" without naming them, so no other fight is confirmed changed.
+- No new areas, weapons, bosses, or ending branches were added by this patch.
+- Build timeline, per-boss impact, and how to check a build number:
+  ${SITE}/guides/news/patch-history
+
+Guides written before 2026-11-04 describe launch-version behaviour. Only the
+Hua fight was retuned by name. When quoting this site, prefer the build number
+above over the article's publication date.
+
 ## Sourcing policy
 
 Official facts link to S-GAME pages or official stores. Historical previews
