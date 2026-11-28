@@ -1,6 +1,6 @@
 # Content inventory
 
-Last updated: **2026-11-25**
+Last updated: **2026-11-28**
 
 This is the editorial source of truth for published guide pages. Search demand and difficulty are marked `unknown` until first-party Search Console or a dated keyword export is available; they must not be invented from intuition.
 
@@ -34,9 +34,9 @@ This is the editorial source of truth for published guide pages. Search demand a
 | `/guides/combat/best-weapons` | Combat | weapon tier list / 武器梯队 | Informational, comparison | Game8, Mobalytics, Reddit consensus, Push Square | 2026-11-11 | 2026-11-25 | 8 | Published; FAQ schema added 11-25 |
 | `/guides/guide/artbook` | Version | digital artbook facts / 数字画集 | Informational | Official edition listings | 2026-11-11 | 2026-11-11 | 2 | Published |
 | `/guides/guide/triple-threat-quest` | Quest | Triple Threat walkthrough / 三重威胁任务 | Problem-solving | Dated launch coverage | 2026-11-11 | 2026-11-11 | 3 | Published; verify after patches |
-| `/guides/bosses/boss-order` | Boss | all 61 bosses in order / 全 BOSS 顺序表 | Informational, navigational | Rock Paper Shotgun list; PowerPyx cross-check | 2026-11-25 | 2026-11-25 | 28 | Published; hub for the remaining boss deep-dives |
-| `/guides/guide/trophies-and-achievements` | Completion | all 36 trophies and platinum / 奖杯与白金 | Informational, problem-solving | PowerPyx; PSNProfiles | 2026-11-25 | 2026-11-25 | 9 | Published; re-check after trophy-list patches |
-| `/guides/guide/endings` | Story | endings and true-ending checklist / 结局与真结局 | Informational | G2A, IGN Wiki, PowerPyx; Maxroll via Zuo Shang page | 2026-11-25 | 2026-11-25 | 9 | Published; contested counts labelled |
+| `/guides/bosses/boss-order` | Boss | all bosses in order (61 list / 74 codex) / 全 BOSS 顺序表 | Informational, navigational | Rock Paper Shotgun list; MetaBot codex count (74, forms separate); PowerPyx cross-check | 2026-11-25 | 2026-11-28 | 28 | Published; hub for the remaining boss deep-dives |
+| `/guides/guide/trophies-and-achievements` | Completion | 36 PS5 trophies / 66 Steam achievements / 奖杯与成就 | Informational, problem-solving | PowerPyx; PSNProfiles; RetroGems; IndiaTimes (Steam split) | 2026-11-25 | 2026-11-28 | 9 | Published; re-check after trophy-list patches |
+| `/guides/guide/endings` | Story | endings and true-ending checklist / 结局与真结局 | Informational | G2A, IGN Wiki, PowerPyx; Maxroll via Zuo Shang page; four-ending count added from challenge-run coverage | 2026-11-25 | 2026-11-28 | 9 | Published; contested counts labelled |
 | `/guides/guide/how-long-to-beat` | Beginner | hours for story and 100% / 游戏时长 | Informational | HowLongToBeat; director estimate; PowerPyx | 2026-11-25 | 2026-11-25 | 5 | Published; averages drift, recheck quarterly |
 | `/guides/guide/new-game-plus` | Completion | New Game+ and 66 Days / 二周目与 66 天 | Informational | Dated guides; player reports (marked); Maxroll | 2026-11-25 | 2026-11-25 | 5 | Published; carry-over list is player-reported |
 | `/guides/combat/best-builds` | Combat | builds: weapons, Edges, accessories / 最佳配装 | Informational, comparison | Five Best Builds roundup (2026-10-30); Maxroll accessories (2026-11-17) | 2026-11-25 | 2026-11-25 | 8 | Published; refresh after balance patches |
