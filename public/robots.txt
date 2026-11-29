@@ -77,8 +77,11 @@ Disallow: /
 User-agent: Google-Extended
 Disallow: /
 
-User-agent: GoogleOther
-Disallow: /
+# GoogleOther deliberately NOT blocked (2026-11-30): it is Google's general
+# crawler for non-training fetches — NOT an AI-training crawler (that is
+# Google-Extended above). AdSense's review instruction is "do not block our
+# crawler"; keeping Google's own fetchers reachable removes a review-window
+# variable at zero cost. Googlebot / Mediapartners-Google were never blocked.
 
 User-agent: Google-CloudVertexBot
 Disallow: /
