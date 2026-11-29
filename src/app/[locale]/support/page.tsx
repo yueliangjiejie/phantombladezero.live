@@ -139,8 +139,8 @@ export default async function SupportPage({
         />
         <p className="site-body-lg text-site-on-surface-variant mt-4 max-w-[70ch]">
           {zh
-            ? '账号、购买、平台故障或游戏运行问题，请使用 S-GAME 官方客服表单。本站为非官方玩家资料站，无法访问玩家账号或处理订单。'
-            : 'For account, purchase, platform, or game issues, use the official S-GAME support form. This is an independent fan reference and cannot access player accounts or handle orders.'}
+            ? '先从五类最常见问题的排查开始：崩溃、存档、退款、豪华版奖励、更新后崩溃；需要人工时，直达 S-GAME 官方客服表单。'
+            : 'Start with fixes for the five most common issues: crashes, lost saves, refunds, Deluxe rewards, and post-update crashes. When you need a human, reach the official S-GAME support form.'}
         </p>
         <p className="site-body-md text-site-on-surface-variant mt-3">
           {zh
@@ -333,8 +333,8 @@ export default async function SupportPage({
         </h2>
         <p className="site-body-md text-site-on-surface-variant mt-3">
           {zh
-            ? '上面的排查没解决，就用官方表单。'
-            : 'If none of that worked, use the official form.'}
+            ? '上面的排查没解决，就用官方表单。本站为非官方玩家资料站，无法访问玩家账号，也查不到订单与存档，不能代提交或跟进工单。'
+            : 'If none of that worked, use the official form. This site is an independent fan reference: it cannot access player accounts, view orders or saves, or submit tickets on your behalf.'}
         </p>
         <a
           id="official-form"
