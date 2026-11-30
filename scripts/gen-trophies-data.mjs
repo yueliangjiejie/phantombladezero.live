@@ -181,14 +181,20 @@ ${lines}
 
 export const TROPHY_TOTAL = TROPHIES.length;
 
-export const TROPHY_TIER_ORDER: TrophyTier[] = ['Platinum', 'Gold', 'Silver', 'Bronze'];
+export const TROPHY_TIER_ORDER: TrophyTier[] = [
+  'Platinum',
+  'Gold',
+  'Silver',
+  'Bronze',
+];
 
-export const TROPHY_TIER_LABEL: Record<TrophyTier, { en: string; zh: string }> = {
-  Platinum: { en: 'Platinum', zh: '白金' },
-  Gold: { en: 'Gold', zh: '金' },
-  Silver: { en: 'Silver', zh: '银' },
-  Bronze: { en: 'Bronze', zh: '铜' },
-};
+export const TROPHY_TIER_LABEL: Record<TrophyTier, { en: string; zh: string }> =
+  {
+    Platinum: { en: 'Platinum', zh: '白金' },
+    Gold: { en: 'Gold', zh: '金' },
+    Silver: { en: 'Silver', zh: '银' },
+    Bronze: { en: 'Bronze', zh: '铜' },
+  };
 `;
 
 fs.writeFileSync(path.join(ROOT, OUT), output);
