@@ -46,15 +46,6 @@ const KNOWN_FIELDS = [
   'image',
 ] as const;
 
-type Result =
-  | {
-      file: string;
-      status: 'converted' | 'would-convert';
-      dropped: string[];
-      unknown: string[];
-    }
-  | { file: string; status: 'skipped'; reason: string };
-
 /** Collect .mdx files under a path (file or directory, recursive). */
 function collectMdx(target: string): string[] {
   const stat = fs.statSync(target);

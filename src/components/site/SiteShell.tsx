@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import NextLink from 'next/link';
 
 import { Link } from '@/core/i18n/navigation';
@@ -10,6 +11,7 @@ import { defaultLocale, locales } from '@/config/locale';
 import { NEWS_COPY, NEWS_LOCALES } from '@/config/news-locales';
 import { uiDataAttributes } from '@/config/ui';
 
+import { AdsterraContainerBanner, AdsterraTopBanner } from './AdsterraAdSlots';
 import { LocaleSwitcher } from './LocaleSwitcher';
 import { MobileNav } from './MobileNav';
 import { activeNavHref } from './navActive';
@@ -24,8 +26,9 @@ function BrandMark({
   height?: number;
 }) {
   return (
-    <img
+    <Image
       src={envConfigs.app_logo}
+      unoptimized
       alt={gameConfig.siteName}
       width={width}
       height={height}
@@ -357,9 +360,12 @@ export function SiteShell({
       </a>
       <SiteHeader activeHref={activeHref} navItems={navItems} locale={locale} />
       <PatchBar locale={locale} />
+      {/* Adsterra display units only. Do not add popunder or Social Bar formats. */}
+      <AdsterraTopBanner />
       <main id="main-content" tabIndex={-1}>
         {children}
       </main>
+      <AdsterraContainerBanner />
       <SiteFooter entityKinds={entityKinds} locale={locale} />
     </div>
   );

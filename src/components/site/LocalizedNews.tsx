@@ -163,17 +163,17 @@ export function NewsLayout({
   ];
   return (
     <html lang={copy.langTag}>
-      <head>
-        <Script id="plausible-queue" strategy="beforeInteractive">
+      <>
+        <Script id="plausible-queue" strategy="afterInteractive">
           {`window.plausible = window.plausible || function(){(window.plausible.q = window.plausible.q || []).push(arguments);};`}
         </Script>
         <Script
           src="https://plausible.shipsolo.io/js/script.js"
           data-domain="phantombladezero.live"
           defer
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
-      </head>
+      </>
       <body className={`${fontVars} min-h-screen bg-[#090c0d] text-[#e9e4d8]`}>
         <header className="border-b border-[#9b824c]/40 bg-[#0e1213]/90">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">

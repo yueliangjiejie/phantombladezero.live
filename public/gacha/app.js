@@ -7,7 +7,6 @@
 import {
   Pool,
   TIERS,
-  SAVE_VERSION,
   mulberry32,
   openPack,
   regenPacks,
@@ -163,7 +162,7 @@ let lang = "en";
 try {
   const saved = localStorage.getItem(LANG_KEY);
   if (saved === "zh" || saved === "en") lang = saved;
-} catch (e) { /* private mode */ }
+} catch { /* private mode */ }
 let T = I18N[lang];
 
 let save = loadSave();
@@ -177,7 +176,7 @@ function loadSave() {
       if (v.ok) return v.save;
       console.warn("save invalid, starting fresh:", v.error);
     }
-  } catch (e) {
+  } catch {
     console.warn("save unreadable", e);
   }
   return newSave(Date.now());
@@ -185,7 +184,7 @@ function loadSave() {
 function persist() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(save));
-  } catch (e) {
+  } catch {
     toast("Could not save progress: " + e.message);
   }
 }
@@ -197,7 +196,7 @@ function siteHref(u) { return lang === "zh" ? "/zh" + u : u; }
 function setLang(l) {
   lang = l;
   T = I18N[l];
-  try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* ignore */ }
+  try { localStorage.setItem(LANG_KEY, l); } catch { /* ignore */ }
   document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
   applyStaticI18n();
   buildTierFilter();
@@ -396,7 +395,6 @@ function showReveal(type, results) {
   const root = $("#reveal-root");
   root.innerHTML = "";
   const overlay = el("div", "reveal-back");
-  const strip = el("div", "reveal-strip pack-" + type);
   const label = el("div", "reveal-label", type === "rainbow" ? T.packRainbow : type === "gold" ? T.packGold : type === "daily" ? T.packDaily : T.pack);
   const row = el("div", "reveal-row");
   results.forEach((r, i) => {

@@ -528,8 +528,9 @@ function HeroBlock({
           ) : null}
         </div>
         <div className="bg-site-surface-container relative min-h-[320px] overflow-hidden lg:min-h-0">
-          <img
+          <Image
             src={gameConfig.gameplayImage}
+            unoptimized
             alt={
               locale === 'zh'
                 ? '影之刃零实机画面'

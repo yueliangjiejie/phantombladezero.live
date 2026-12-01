@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { FaqStatic } from '@/components/site/FaqStatic';
 import {
   buildPageMetadata,
@@ -8,6 +7,7 @@ import {
 import { SectionTitle } from '@/components/site/ui';
 import { setRequestLocale } from 'next-intl/server';
 
+import { Link } from '@/core/i18n/navigation';
 import { gameConfig } from '@/config/game';
 import { locales } from '@/config/locale';
 import { NEWS_COPY, NEWS_LOCALES } from '@/config/news-locales';
@@ -146,6 +146,14 @@ export default async function SupportPage({
           {zh
             ? '也常被搜作：phantom blade zero support、影之刃零 客服、PBZ support、S-GAME 客服表单、官方 bug 反馈入口。'
             : 'Also searched as: phantom blade zero support, PBZ support, S-GAME support form, Phantom Blade Zero contact, report a bug.'}
+        </p>
+        <p className="site-body-md mt-3">
+          <Link
+            href="/bug-report"
+            className="text-site-primary underline underline-offset-4"
+          >
+            {zh ? '准备并提交 Bug 报告 →' : 'Prepare a bug report →'}
+          </Link>
         </p>
         <p className="site-body-md mt-6">
           <a

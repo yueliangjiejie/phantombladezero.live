@@ -1,1 +1,2 @@
 google.com, pub-9996546501696954, DIRECT, f08c47fec0942fa0
+adsterra.com, 3547294, DIRECT

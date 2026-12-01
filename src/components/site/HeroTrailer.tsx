@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 
 function extractVideoId(trailerUrl: string): string {
   // Accept full YouTube URLs or bare video IDs
@@ -29,8 +30,10 @@ export function HeroTrailer({ trailerUrl, gameTitle }: HeroTrailerProps) {
         onClick={() => setOpen(true)}
       >
         <div className="relative aspect-video w-full">
-          <img
+          <Image
             src={thumb}
+            fill
+            unoptimized
             alt={`${gameTitle} official trailer`}
             className="size-full object-cover transition-all duration-200 group-hover:brightness-75"
           />
