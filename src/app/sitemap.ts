@@ -91,6 +91,26 @@ function localizedLastModified(locale: string, pagePath: string): string {
   return data.lastModified ?? data.date;
 }
 
+// The Russian triple-threat guide is served from content/localized-guides/ru
+// but is not part of LOCALIZED_GUIDE_PATHS (that map only covers the shared
+// start/complete guide routes), so the internationalPaths loop below never
+// emits it. The entry is added explicitly for ru only — other locales have no
+// such page, and the branch is skipped if the path is registered later.
+const RU_TRIPLE_THREAT_PATH = '/guides/triple-threat';
+const RU_TRIPLE_THREAT_FILE =
+  'content/localized-guides/ru/triple-threat.mdx';
+
+function ruTripleThreatLastModified(): string {
+  try {
+    const { data } = matter(
+      fs.readFileSync(path.join(process.cwd(), RU_TRIPLE_THREAT_FILE), 'utf8')
+    );
+    return data.lastModified ?? data.date ?? '2026-12-01';
+  } catch {
+    return '2026-12-01';
+  }
+}
+
 // Bump manually when the home hub gains aggregated content or layout changes.
 // Detail + category pages keep their own dates so they stay honest.
 const SITE_LAST_UPDATED = '2026-01-01';
@@ -262,5 +282,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: languageAlternates(pagePath),
     }))
   );
-  return [...published, ...localizedPages];
+
+  const ruTripleThreatPages: MetadataRoute.Sitemap = localizedPages.some(
+    (page) => page.url === localeUrl(RU_TRIPLE_THREAT_PATH, 'ru')
+  )
+    ? []
+    : [
+        {
+          url: localeUrl(RU_TRIPLE_THREAT_PATH, 'ru'),
+          lastModified: ruTripleThreatLastModified(),
+          changeFrequency: 'monthly',
+          priority: 0.6,
+          alternates: languageAlternates(RU_TRIPLE_THREAT_PATH),
+        },
+      ];
+
+  return [...published, ...localizedPages, ...ruTripleThreatPages];
 }
