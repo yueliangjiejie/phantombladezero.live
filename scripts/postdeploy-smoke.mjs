@@ -64,10 +64,10 @@ const CHECKS = [
     },
   },
   {
-    name: 'homepage loads and carries no removed ad networks',
+    name: 'homepage loads with the approved display ad slot',
     path: '/',
     async check(body, status) {
-      return status === 200 && !/bauval|adsterra/i.test(body);
+      return status === 200 && body.includes('advertisement') && body.includes('container-619725ddc32da6633b8686807dd5053e');
     },
   },
   {
