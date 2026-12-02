@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { fontVars } from '@/components/site/active-fonts';
 import { HomeBlocks } from '@/components/site/HomeBlocks';
+import { HomepageUseEvent } from '@/components/site/HomepageUseEvent';
 import { NewsTicker } from '@/components/site/NewsTicker';
 import { PatchStatus } from '@/components/site/PatchStatus';
 import { SiteShell } from '@/components/site/SiteShell';
@@ -106,6 +107,9 @@ export default async function HomePage({
   return (
     <div className={fontVars}>
       <SiteShell activeHref="/" locale={locale}>
+        {/* Homepage-only funnel probe: one `use` event on first real
+            interaction with the main content area. Renders nothing. */}
+        <HomepageUseEvent locale={locale} />
         <div className="mx-auto max-w-[1440px] px-6 pt-8 md:px-14 md:pt-12">
           <HomeBlocks blocks={heroBlocks} ctx={ctx} />
           <NewsTicker locale={locale} />
