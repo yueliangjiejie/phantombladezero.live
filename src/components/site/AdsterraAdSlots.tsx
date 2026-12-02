@@ -36,7 +36,7 @@ export function AdsterraContainerBanner() {
   return (
     <div
       aria-hidden
-      className="border-site-outline-variant bg-site-surface-low border-t py-6"
+      className="border-site-outline-variant bg-site-surface-low hidden border-t py-6 md:block"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-14">
         {/* Reserve height so the async fill doesn't shift the footer. */}
@@ -81,7 +81,7 @@ export function AdsterraTopBanner() {
   return (
     <div
       aria-hidden
-      className="border-site-outline-variant bg-site-surface-low flex justify-center border-b py-2"
+      className="border-site-outline-variant bg-site-surface-low hidden justify-center border-b py-2 md:flex"
     >
       <iframe
         title="advertisement"
