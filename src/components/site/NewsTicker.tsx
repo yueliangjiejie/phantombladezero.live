@@ -121,7 +121,7 @@ export function NewsTicker({ locale }: { locale: string }) {
               ))}
             </div>
           </div>
-        ) : (
+        ) : loaded ? null : (
           <p className="text-site-on-surface-variant min-w-0 flex-1 px-5 text-sm">
             {loaded
               ? chinese

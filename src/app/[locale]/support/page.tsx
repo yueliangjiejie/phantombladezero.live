@@ -126,6 +126,37 @@ export default async function SupportPage({
           { label: zh ? '官方客服' : 'Official support', href: '/support' },
         ]}
       >
+        <nav
+          aria-label={
+            zh ? '常见问题快速入口' : 'Jump to common support answers'
+          }
+          className="border-site-outline-variant bg-site-surface-container mt-5 grid gap-2 border p-4 sm:grid-cols-2"
+        >
+          <a
+            className="text-site-primary min-h-11 underline underline-offset-4"
+            href="#support-faq-1"
+          >
+            {zh ? '崩溃、黑屏与卡加载' : 'Crashes, black screens, and loading'}
+          </a>
+          <a
+            className="text-site-primary min-h-11 underline underline-offset-4"
+            href="#support-faq-2"
+          >
+            {zh ? '存档损坏或丢失' : 'Lost or corrupted saves'}
+          </a>
+          <a
+            className="text-site-primary min-h-11 underline underline-offset-4"
+            href="#support-faq-3"
+          >
+            {zh ? '退款该找谁' : 'Where to request a refund'}
+          </a>
+          <a
+            className="text-site-primary min-h-11 underline underline-offset-4"
+            href="#support-faq-4"
+          >
+            {zh ? '豪华版奖励未到账' : 'Missing Deluxe rewards'}
+          </a>
+        </nav>
         <SectionTitle
           as="h1"
           eyebrow={

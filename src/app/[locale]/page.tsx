@@ -108,8 +108,8 @@ export default async function HomePage({
       <SiteShell activeHref="/" locale={locale}>
         <div className="mx-auto max-w-[1440px] px-6 pt-8 md:px-14 md:pt-12">
           <HomeBlocks blocks={heroBlocks} ctx={ctx} />
-          <NewsTicker locale={locale} />
           <PatchStatus locale={locale} />
+          <NewsTicker locale={locale} />
           <Link
             href="/legends"
             className="border-site-outline-variant text-site-on-surface hover:border-site-primary my-4 flex min-h-11 items-center justify-between gap-3 border px-4 py-2 text-sm"
