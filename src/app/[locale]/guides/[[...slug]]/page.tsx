@@ -12,6 +12,7 @@
  * which run at build time under force-static — safe on Cloudflare Workers.
  */
 import { notFound } from 'next/navigation';
+import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { ArticleFeedback } from '@/components/site/ArticleFeedback';
 import { EntityLink } from '@/components/site/entities/EntityLink';
 import { OnThisPage } from '@/components/site/OnThisPage';
@@ -433,6 +434,7 @@ async function ArticleDetail({
           locale={locale}
         />
         {toc.length > 0 && <OnThisPage items={toc} locale={locale} />}
+        <AdsterraTopBanner />
         <div className="prose prose-lg mt-8">{MDXContent}</div>
         {faq.length > 0 && (
           <section className="mt-12">

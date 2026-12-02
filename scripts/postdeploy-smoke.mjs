@@ -50,10 +50,14 @@ const CHECKS = [
     },
   },
   {
-    name: 'guide detail page renders (en boss page)',
+    name: 'guide detail page renders with the display banner (en boss page)',
     path: '/guides/bosses/gold-masked-one',
     async check(body, status) {
-      return status === 200 && body.includes('<h1');
+      return (
+        status === 200 &&
+        body.includes('<h1') &&
+        body.includes('6c46523c21c215901cfe4737ceb7af30')
+      );
     },
   },
   {
@@ -64,10 +68,12 @@ const CHECKS = [
     },
   },
   {
-    name: 'homepage loads with the approved display ad slot',
+    name: 'homepage loads with the 320x50 display banner',
     path: '/',
     async check(body, status) {
-      return status === 200 && body.includes('advertisement') && body.includes('container-619725ddc32da6633b8686807dd5053e');
+      return (
+        status === 200 && body.includes('6c46523c21c215901cfe4737ceb7af30')
+      );
     },
   },
   {

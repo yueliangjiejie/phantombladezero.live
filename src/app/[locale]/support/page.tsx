@@ -1,3 +1,4 @@
+import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { FaqStatic } from '@/components/site/FaqStatic';
 import {
   buildPageMetadata,
@@ -198,6 +199,7 @@ export default async function SupportPage({
               : 'Open the S-GAME support form ↗'}
           </a>
         </p>
+        <AdsterraTopBanner />
         <nav
           aria-label={zh ? '客服页面语言' : 'Support page languages'}
           className="border-site-outline-variant mt-7 border-t pt-5"

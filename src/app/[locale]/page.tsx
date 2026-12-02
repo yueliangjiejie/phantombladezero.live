@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { fontVars } from '@/components/site/active-fonts';
+import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { HomeBlocks } from '@/components/site/HomeBlocks';
 import { NewsTicker } from '@/components/site/NewsTicker';
 import { PatchStatus } from '@/components/site/PatchStatus';
@@ -110,6 +111,7 @@ export default async function HomePage({
           <HomeBlocks blocks={heroBlocks} ctx={ctx} />
           <PatchStatus locale={locale} />
           <NewsTicker locale={locale} />
+          <AdsterraTopBanner />
           <Link
             href="/legends"
             className="border-site-outline-variant text-site-on-surface hover:border-site-primary my-4 flex min-h-11 items-center justify-between gap-3 border px-4 py-2 text-sm"
