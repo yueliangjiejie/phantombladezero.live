@@ -262,5 +262,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: languageAlternates(pagePath),
     }))
   );
-  return [...published, ...localizedPages];
+  // Three-segment Russian guide: /ru/guides/triple-threat. The localized-guide
+  // registry in config/news-locales only addresses [category]/[slug] routes, so
+  // this page keeps its own entry rather than widening that registry. Only
+  // Russian has content for it, so no hreflang alternates are advertised (the
+  // other locale URLs would 404). lastModified mirrors the MDX frontmatter of
+  // content/localized-guides/ru/triple-threat.mdx.
+  const tripleThreatPages: MetadataRoute.Sitemap = [
+    {
+      url: `${SITE}/ru/guides/triple-threat`,
+      lastModified: '2026-12-02',
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+  ];
+  return [...published, ...localizedPages, ...tripleThreatPages];
 }
