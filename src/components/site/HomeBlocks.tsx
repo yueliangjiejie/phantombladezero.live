@@ -4,6 +4,7 @@ import { DragScrollRow } from '@/components/site/DragScrollRow';
 import { EntityFieldValue } from '@/components/site/entities/EntityFieldValue';
 import { HeroCarousel } from '@/components/site/HeroCarousel';
 import { HeroTrailer } from '@/components/site/HeroTrailer';
+import { HomeUseTracker } from '@/components/site/HomeUseTracker';
 import {
   Chip,
   CtaPrimary,
@@ -81,6 +82,7 @@ export function HomeBlocks({
   let secNum = 0;
   return (
     <div className="ui-home-stack">
+      <HomeUseTracker />
       {blocks.map((block, i) => {
         if (
           (block.type === 'database-stats' || block.type === 'entity-index') &&
