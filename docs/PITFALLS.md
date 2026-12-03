@@ -66,7 +66,11 @@
 ### Analytics ID 没文档化，于是没人去配
 - **修法：** `.env.example` 已记录 `NEXT_PUBLIC_GOOGLE_ANALYTICS_ID`、
   `NEXT_PUBLIC_PLAUSIBLE_ID`、`NEXT_PUBLIC_CLARITY_ID`。每个脚本只在对应 ID 设置时才加载，
-  所以留空是安全的。生产环境在 Cloudflare 面板里设（它们是公开的 `NEXT_PUBLIC_*` 值，可以暴露）。
+  所以留空是安全的。这些值是公开的。页面是 `force-static`，Next 在 `next build` 时把
+  `NEXT_PUBLIC_*` 写进预渲染 HTML。Cloudflare 面板或 wrangler `vars` 只在 Worker
+  运行时生效，改它们不会让已经生成的页面带上脚本。生产构建从 `.env.production`
+  读取，部署工作流 `.github/workflows/deploy.yml` 也显式传入同一个
+  `NEXT_PUBLIC_CLARITY_ID`。两处要保持一致。
 
 ---
 

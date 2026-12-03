@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { BackToTop } from '@/components/site/BackToTop';
+import { ClarityScript } from '@/components/site/ClarityScript';
 import { SiteJsonLd } from '@/components/site/SiteJsonLd';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
@@ -19,8 +20,9 @@ export async function generateMetadata({
 
 // <html lang> + <body> live here (not the root layout) so the lang attribute
 // reflects the actual route locale during static generation — the root layout
-// sits above the [locale] segment and can't read params.locale. All page
-// routes are nested under [locale], so this covers every rendered page.
+// sits above the [locale] segment and can't read params.locale. Publication
+// locales render through this shell. The news-only locales (de, es, pt, ru)
+// use NewsLayout, which has to include the same document-level tags.
 export default async function LocaleLayout({
   children,
   params,
@@ -36,7 +38,6 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID || '';
-  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID || '';
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -97,16 +98,11 @@ gtag('config', '${gaId}');`}
           crossOrigin="anonymous"
           strategy="beforeInteractive"
         />
+        <ClarityScript />
       </head>
       <body suppressHydrationWarning className="overflow-x-hidden">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
         <BackToTop label={locale === 'zh' ? '回到顶部' : 'Back to top'} />
-
-        {clarityId && (
-          <Script id="clarity" strategy="afterInteractive">
-            {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${clarityId}");`}
-          </Script>
-        )}
       </body>
     </html>
   );

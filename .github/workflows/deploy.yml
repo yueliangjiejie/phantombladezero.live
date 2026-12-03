@@ -49,6 +49,12 @@ jobs:
           # guarantees this tree == main's tip, so allow it; preflight still
           # prints the dirty list loudly for diagnosis. Never set this locally.
           DEPLOY_ALLOW_DIRTY: '1'
+          # Public Clarity project id (the path of clarity.ms/tag/<id>, also
+          # in .env.production). Next inlines NEXT_PUBLIC_* while prerendering
+          # force-static pages inside `pnpm cf:deploy`. A wrangler `vars`
+          # binding is applied on the Worker after that build and never
+          # reaches the layout, so the live HTML would ship without the tag.
+          NEXT_PUBLIC_CLARITY_ID: zl4gjvpclc
 
       - name: Post-deploy smoke probe
         id: smoke

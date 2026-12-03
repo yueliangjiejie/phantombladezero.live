@@ -77,6 +77,28 @@ const CHECKS = [
     },
   },
   {
+    name: 'homepage includes the Clarity tag (project zl4gjvpclc)',
+    path: '/',
+    async check(body, status) {
+      return (
+        status === 200 &&
+        body.includes('https://www.clarity.ms/tag/') &&
+        body.includes('zl4gjvpclc')
+      );
+    },
+  },
+  {
+    name: 'localized news page includes the Clarity tag',
+    path: '/pt/guides/news/patch-1-0302256',
+    async check(body, status) {
+      return (
+        status === 200 &&
+        body.includes('https://www.clarity.ms/tag/') &&
+        body.includes('zl4gjvpclc')
+      );
+    },
+  },
+  {
     name: 'contact page sends robots noindex (incident 2026-11-20)',
     path: '/contact',
     async check(body, status) {
