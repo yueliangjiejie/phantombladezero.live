@@ -91,6 +91,32 @@ function localizedLastModified(locale: string, pagePath: string): string {
   return data.lastModified ?? data.date;
 }
 
+/**
+ * Localized guide routes that exist in exactly one locale — currently the
+ * Russian-only /ru/guides/triple-threat. They cannot ride LOCALIZED_GUIDE_PATHS,
+ * whose fan-out assumes a de/es/pt file for every slug, so they are listed here
+ * and their date is read from the MDX they point at.
+ */
+const SINGLE_LOCALE_GUIDE_ROUTES = [
+  { locale: 'ru', pagePath: '/guides/triple-threat' },
+] as const;
+
+/**
+ * Frontmatter date of one localized guide file, e.g.
+ * content/localized-guides/ru/triple-threat.mdx. The file path is derived from
+ * the constants above only — no caller value ever reaches the filesystem — and
+ * the date is read rather than copied so the sitemap cannot claim a date the
+ * article does not carry.
+ */
+function localizedGuideDate(locale: string, pagePath: string): string {
+  const slug = pagePath.replace(/^\/+|\/+$/g, '').split('/').at(-1) ?? '';
+  const rel = `content/localized-guides/${locale}/${slug}.mdx`;
+  const { data } = matter(
+    fs.readFileSync(path.join(process.cwd(), rel), 'utf8')
+  );
+  return data.lastModified ?? data.date;
+}
+
 // Bump manually when the home hub gains aggregated content or layout changes.
 // Detail + category pages keep their own dates so they stay honest.
 const SITE_LAST_UPDATED = '2026-01-01';
@@ -262,5 +288,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: languageAlternates(pagePath),
     }))
   );
-  return [...published, ...localizedPages];
+
+  // Single-locale guides are appended last and skipped when the path is already
+  // covered above, so listing one here can never emit a duplicate <loc> — if
+  // LOCALIZED_GUIDE_PATHS ever registers the slug, that entry wins unchanged.
+  // They carry no hreflang alternates: the de/es/pt versions do not exist, and
+  // pointing at 404s is worse than staying silent.
+  const coveredPaths = new Set(internationalPaths);
+  const singleLocalePages: MetadataRoute.Sitemap = [];
+  for (const route of SINGLE_LOCALE_GUIDE_ROUTES) {
+    if (coveredPaths.has(route.pagePath)) continue;
+    singleLocalePages.push({
+      url: localeUrl(route.pagePath, route.locale),
+      lastModified: localizedGuideDate(route.locale, route.pagePath),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    });
+  }
+
+  return [...published, ...localizedPages, ...singleLocalePages];
 }
