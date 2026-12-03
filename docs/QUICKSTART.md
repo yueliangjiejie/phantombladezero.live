@@ -39,7 +39,7 @@ pnpm dev
 NEXTJS_ENV=development
 ```
 
-不要往 `.env` / `.dev.vars` 里写真实密钥。分析 ID 配在 Cloudflare 面板或 `.env` 的 `NEXT_PUBLIC_*`，空着脚本不会加载。
+不要往 `.env` / `.dev.vars` 里写真实密钥。分析 ID 是公开的 `NEXT_PUBLIC_*`，留空则脚本不加载。它们在 `next build` 时写进页面，所以要放在构建环境里（本站见 `.env.production` 和 `.github/workflows/deploy.yml`）。只写在 Cloudflare 面板里不会进预渲染 HTML。
 
 ## 2. 换成你的站点身份
 

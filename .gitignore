@@ -34,9 +34,12 @@ wrangler.toml
 src/shared/types/cloudflare.d.ts
 
 # env — never commit secrets. Copy `.env.example` locally.
+# .env.production is the exception: it holds public NEXT_PUBLIC_* ids that
+# Next inlines at `next build`. Clarity's project id is not a secret.
 .env
 .env.*
 !.env.example
+!.env.production
 .dev.vars
 
 # logs / OS

@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { fontVars } from '@/components/site/active-fonts';
 import { BackToTop } from '@/components/site/BackToTop';
+import { ClarityScript } from '@/components/site/ClarityScript';
 import { LocalizedSearchBox } from '@/components/site/LocalizedSearchBox';
 import { ShareActions } from '@/components/site/ShareActions';
 import { BreadcrumbJsonLd } from '@/components/site/ui';
@@ -163,6 +164,12 @@ export function NewsLayout({
   ];
   return (
     <html lang={copy.langTag}>
+      {/* This shell is outside app/[locale]/layout, so the document head lives here.
+          The lint rule only allows <head> under app/. */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
+      <head>
+        <ClarityScript />
+      </head>
       <>
         <Script id="plausible-queue" strategy="afterInteractive">
           {`window.plausible = window.plausible || function(){(window.plausible.q = window.plausible.q || []).push(arguments);};`}
