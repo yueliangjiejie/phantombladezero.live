@@ -2,6 +2,7 @@ import '@/config/style/global.css';
 
 import type { Metadata, Viewport } from 'next';
 
+import { ClarityScript } from '@/components/site/ClarityScript';
 import { envConfigs } from '@/config';
 
 export const metadata: Metadata = {
@@ -38,10 +39,17 @@ export const viewport: Viewport = {
 // so the lang attribute can use the route locale during static generation.
 // The four news-only locales provide their own layout; root-level handlers
 // (sitemap, robots, llms.txt) need no <html>.
+// Clarity is emitted here, once, so every route (prefixed locales, the
+// news-only locales and the pass-through routes) carries the same loader.
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return children;
+  return (
+    <>
+      <ClarityScript />
+      {children}
+    </>
+  );
 }
