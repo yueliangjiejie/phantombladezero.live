@@ -29,10 +29,10 @@ export async function generateMetadata({
   return buildPageMetadata({
     titleAbsolute: zh
       ? '《影之刃零》客服入口与故障排查'
-      : 'Phantom Blade Zero support: official help and troubleshooting',
+      : 'Phantom Blade Zero Support: Official Help & Patch Notes',
     description: zh
       ? '《影之刃零》崩溃、存档、退款与豪华版问题的排查入口，附 S-GAME 官方客服表单。本站为独立玩家资料站。'
-      : 'Find the official S-GAME support form and practical help for Phantom Blade Zero crashes, saves, refunds, and Deluxe content.',
+      : 'Phantom Blade Zero support: the official S-GAME form, patch notes, and step-by-step fixes for crashes, lost saves, refunds, Deluxe rewards, and update crashes.',
     path: '/support',
     locale,
   });
