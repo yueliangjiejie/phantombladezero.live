@@ -3,7 +3,7 @@ import path from 'path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShareActions } from '@/components/site/ShareActions';
-import { BreadcrumbJsonLd } from '@/components/site/ui';
+import { BreadcrumbJsonLd, FaqAccordion } from '@/components/site/ui';
 import matter from 'gray-matter';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import rehypeSlug from 'rehype-slug';
@@ -125,6 +125,15 @@ export async function LocalizedGuide({
       ],
     },
   ];
+  // Frontmatter `faq: [{ q, a }]` → visible accordion. FaqAccordion emits the
+  // FAQPage JSON-LD itself, same as the [locale] guide route, so it is not
+  // duplicated here. Answers must be written in the page's own language.
+  const faq = Array.isArray(data.faq)
+    ? (data.faq as { q?: unknown; a?: unknown }[]).filter(
+        (it): it is { q: string; a: string } =>
+          typeof it?.q === 'string' && typeof it?.a === 'string'
+      )
+    : [];
   return (
     <main className="pt-8 sm:pt-12">
       <script
@@ -188,6 +197,14 @@ export async function LocalizedGuide({
           {body}
         </div>
       </article>
+      {faq.length > 0 && (
+        <section className="mt-12">
+          <h2 className="site-label-md text-site-on-surface mb-4">
+            {copy.faq}
+          </h2>
+          <FaqAccordion items={faq} />
+        </section>
+      )}
       <section className="mt-12 border-t border-[#9b824c]/40 pt-7">
         <Link
           href={`/${locale}${slug === 'complete-guide' ? START_GUIDE_PATH : COMPLETE_GUIDE_PATH}`}
