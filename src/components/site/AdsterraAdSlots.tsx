@@ -16,6 +16,19 @@
  * background (var works: element sits inside .site-theme scope) and the
  * srcdoc document background (literal color — separate document can't read
  * the site's CSS vars). A served creative covers both.
+ *
+ * Sandbox: the frame runs third-party ad code, so it must not share this
+ * site's origin. A srcdoc iframe inherits the parent's origin by default,
+ * which would let the ad script read cookies and touch the DOM of the page
+ * it is embedded in. `allow-scripts` alone is what the loader needs: it
+ * writes its creative with createElement/appendChild (no document.write),
+ * never navigates the top window, and its one localStorage call is wrapped
+ * in try/catch, so losing storage access only disables that check.
+ *
+ * Do NOT add `allow-same-origin`. Verified in a real browser: with it the
+ * frame can read the parent's document.cookie, i.e. the sandbox isolates
+ * nothing. Do NOT add `allow-top-navigation` either — the banner is a click
+ * target, not a route for the ad network to redirect the site.
  */
 const TOP_BANNER_SRCDOC = `<!DOCTYPE html><html><head><style>html,body{margin:0;padding:0;overflow:hidden;background:#0e0b09}</style></head><body>
 <script type="text/javascript">
@@ -40,6 +53,7 @@ export function AdsterraTopBanner() {
         <iframe
           title="advertisement"
           srcDoc={TOP_BANNER_SRCDOC}
+          sandbox="allow-scripts"
           width={320}
           height={50}
           scrolling="no"

@@ -19,7 +19,11 @@ import {
   type LocalizedGuideSlug,
   type NewsLocale,
 } from '@/config/news-locales';
-import { hreflangAlternates, SHARE_IMAGE } from '@/shared/lib/seo';
+import {
+  hreflangAlternates,
+  serializeJsonLd,
+  SHARE_IMAGE,
+} from '@/shared/lib/seo';
 
 function guide(locale: NewsLocale, slug: LocalizedGuideSlug) {
   const file = path.join(
@@ -138,7 +142,7 @@ export async function LocalizedGuide({
     <main className="pt-8 sm:pt-12">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
       />
       <nav aria-label={copy.home} className="text-sm text-[#c7c0b2]">
         <Link href={`/${locale}`} className="underline underline-offset-4">
