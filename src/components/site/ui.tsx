@@ -12,6 +12,7 @@ import * as Accordion from '@radix-ui/react-accordion';
 import { ChevronRight, Plus, Square, XCircle } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
+import { serializeJsonLd } from '@/shared/lib/seo';
 
 /* =============================================================================
  * "Tactical Console" UI primitives — chips, stats, section heads, cards.
@@ -875,7 +876,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <Accordion.Root
         type="single"
@@ -1099,7 +1100,7 @@ export function BreadcrumbJsonLd({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
     />
   );
 }

@@ -28,6 +28,7 @@ import { gameConfig } from '@/config/game';
 import { getAllGuides } from '@/config/guides-content';
 import { locales } from '@/config/locale';
 import { siteProfile } from '@/config/site-profile';
+import { serializeJsonLd } from '@/shared/lib/seo';
 
 // No `revalidate`: it puts the route in ISR mode. Cloudflare Workers has no
 // cache backend, so every request MISSes, falls back to a runtime render, and
@@ -326,7 +327,7 @@ function JsonLd({ data }: { data: unknown }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}
     />
   );
 }

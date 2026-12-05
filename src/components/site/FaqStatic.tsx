@@ -1,3 +1,5 @@
+import { serializeJsonLd } from '@/shared/lib/seo';
+
 /**
  * 静态问答块 —— 答案始终可见。
  *
@@ -42,7 +44,7 @@ export function FaqStatic({ items }: { items: FaqStaticItem[] }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <div className="divide-site-outline-variant mt-6 divide-y">
         {items.map((it, i) => (

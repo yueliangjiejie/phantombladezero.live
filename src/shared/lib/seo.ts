@@ -22,6 +22,24 @@ import {
  */
 export const SHARE_IMAGE = [envConfigs.app_preview_image];
 
+/**
+ * Serialize a value for an inline `<script type="application/ld+json">`.
+ *
+ * `JSON.stringify` alone leaves `<` untouched, so a string containing
+ * `</script>` closes the tag early and whatever follows is parsed as markup
+ * and run. Escaping `<` as `\u003C` neutralises `</script>`, `<!--` and
+ * `<script` at once; inside a JSON string `\u003C` is still a `<`, so the
+ * parsed structured data is byte-for-byte what was passed in.
+ *
+ * Today the values come from MDX frontmatter and config, none of it
+ * user-supplied, so this is defence in depth rather than a live hole — but
+ * every JSON-LD block on the site goes through here so a future field that
+ * does carry user text is covered from day one.
+ */
+export function serializeJsonLd(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, '\\u003C');
+}
+
 /** Route root is '', everything else keeps a single leading slash. */
 function normalizePath(path: string): string {
   if (!path || path === '/') return '';
