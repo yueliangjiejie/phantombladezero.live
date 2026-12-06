@@ -3,6 +3,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 
+import { trackFunnelEvent } from '@/shared/lib/analytics/funnel';
+
 const slides = [
   {
     src: '/media/phantom-blade-zero-key-art.jpg',
@@ -69,8 +71,21 @@ export function HeroCarousel({
     };
   }, [paused]);
 
+  // Funnel instrumentation: an explicit click on the hero carousel controls
+  // is a genuine engagement with the home page's main preview element, so it
+  // emits the funnel's 'use' step. The autoplay effect above never calls
+  // trackUse — only the user-driven handlers below do.
+  const trackUse = (detail: string) => {
+    trackFunnelEvent('use', {
+      locale,
+      element: immersive ? 'hero-carousel-immersive' : 'hero-carousel',
+      detail,
+    });
+  };
+
   const move = (direction: number) => {
     setActive((index) => (index + direction + slides.length) % slides.length);
+    trackUse(direction > 0 ? 'next' : 'prev');
   };
 
   const localizedAlt = zh
@@ -139,7 +154,10 @@ export function HeroCarousel({
                   : `Show artwork ${index + 1} of ${slides.length}`
               }
               aria-current={active === index ? 'true' : undefined}
-              onClick={() => setActive(index)}
+              onClick={() => {
+                setActive(index);
+                trackUse(`slide ${index + 1}`);
+              }}
               className={`relative aspect-[16/7] min-h-11 overflow-hidden border bg-black/50 transition md:aspect-video ${
                 active === index
                   ? 'border-site-primary shadow-[0_0_0_1px_var(--site-primary)]'
