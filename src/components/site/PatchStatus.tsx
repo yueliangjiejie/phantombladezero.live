@@ -43,9 +43,7 @@ export function PatchStatus({ locale = 'en' }: { locale?: string }) {
             </span>
           </p>
           <p className="text-site-outline mt-1 text-xs">
-            {zh
-              ? `核验于 ${verified}。PS5 端同一更新编号为 ${PATCH_STATUS.buildPS5}。`
-              : `Checked ${verified}. PS5 stores number the same update ${PATCH_STATUS.buildPS5}.`}
+            {zh ? `核验于 ${verified}。` : `Checked ${verified}.`}
           </p>
         </div>
         <Link
