@@ -444,7 +444,10 @@ export function NewsArchive({ locale }: { locale: NewsLocale }) {
           { label: copy.news, href: '/guides/news' },
         ]}
       />
-      <nav aria-label={copy.home} className="text-sm text-[#c7c0b2]">
+      <nav
+        aria-label={copy.home}
+        className="text-sm break-words text-[#c7c0b2]"
+      >
         <Link href={`/${locale}`} className="underline underline-offset-4">
           {copy.home}
         </Link>
@@ -579,7 +582,7 @@ export async function NewsArticle({
         <p className="text-xs font-semibold tracking-wider text-[#d0ab61] uppercase">
           {data.badge}
         </p>
-        <h1 className="mt-3 max-w-4xl text-3xl leading-tight font-semibold sm:text-5xl">
+        <h1 className="mt-3 max-w-4xl text-3xl leading-tight font-semibold break-words sm:text-5xl">
           {data.title}
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-7 text-[#c7c0b2]">
