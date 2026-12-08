@@ -4,3 +4,12 @@
 # Card pool updates ship with the site; short cache so players see new cards quickly.
 /gacha/data.js
   Cache-Control: public,max-age=300
+
+# Analytics the owner turns on from Shipsite settings must stay reachable, or
+# the measurement silently stops: GA4/GTM (googletagmanager.com,
+# *.google-analytics.com), Clarity (*.clarity.ms), Cloudflare Web Analytics
+# (static.cloudflareinsights.com, cloudflareinsights.com) and Plausible
+# (plausible.shipsolo.io). The bare https: source keeps every other host the
+# pages already use (AdSense, remote art, fonts) working as it does today.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://static.cloudflareinsights.com https://cloudflareinsights.com https://plausible.shipsolo.io; connect-src 'self' https: wss: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://cloudflareinsights.com https://plausible.shipsolo.io; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' data: https:; media-src 'self' data: blob: https:; frame-src https:; worker-src 'self' blob:; base-uri 'self'

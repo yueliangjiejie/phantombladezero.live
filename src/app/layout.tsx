@@ -2,6 +2,7 @@ import '@/config/style/global.css';
 
 import type { Metadata, Viewport } from 'next';
 
+import { AnalyticsTags } from '@/components/site/AnalyticsTags';
 import { envConfigs } from '@/config';
 
 export const metadata: Metadata = {
@@ -43,5 +44,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return children;
+  return (
+    <>
+      {children}
+      {/* Owner analytics: appended from lib/site-config.json on production
+       * builds only, so previews never count as live traffic. */}
+      <AnalyticsTags />
+    </>
+  );
 }
