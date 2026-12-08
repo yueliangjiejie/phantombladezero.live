@@ -40,7 +40,9 @@ export function ArticleFeedback({
       className="border-site-outline-strong bg-site-surface-container mt-14 border p-6 backdrop-blur-md sm:p-7"
       aria-labelledby="article-feedback-heading"
     >
-      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+      <div
+        className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center"
+      >
         <div>
           <p className="site-mono text-site-primary">
             {zh ? '内容反馈' : 'CONTENT FEEDBACK'}
