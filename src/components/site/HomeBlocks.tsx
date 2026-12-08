@@ -578,6 +578,32 @@ function HeroBlock({
       <h1 className="site-display-lg text-site-on-surface">{block.title}</h1>
       <p className="site-body-lg mt-7 max-w-[560px]">{block.description}</p>
       <div className="mt-6 flex flex-wrap gap-2.5">{chips}</div>
+      <form
+        action={locale === 'zh' ? '/zh/search' : '/search'}
+        method="get"
+        role="search"
+        className="mt-5 flex max-w-[560px] flex-col gap-2 sm:flex-row"
+      >
+        <label htmlFor="home-guide-search" className="sr-only">
+          {locale === 'zh' ? '搜索攻略' : 'Search guides'}
+        </label>
+        <input
+          id="home-guide-search"
+          name="q"
+          type="search"
+          required
+          placeholder={
+            locale === 'zh' ? '搜索首领或攻略' : 'Search bosses or guides'
+          }
+          className="border-site-outline-strong bg-site-surface-container text-site-on-surface placeholder:text-site-on-surface-variant focus:border-site-primary min-h-12 min-w-0 flex-1 border px-4 outline-none"
+        />
+        <button
+          type="submit"
+          className="bg-site-primary text-site-on-primary min-h-12 px-6 font-semibold transition hover:brightness-110"
+        >
+          {locale === 'zh' ? '搜索' : 'Search'}
+        </button>
+      </form>
       <Ctas ctas={block.ctas} />
     </section>
   );
