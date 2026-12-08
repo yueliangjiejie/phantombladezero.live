@@ -1,7 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Check, ThumbsDown, ThumbsUp } from 'lucide-react';
+
+import { trackEvent, trackPageView } from '@/shared/lib/events';
 
 type Vote = 'helpful' | 'not-helpful';
 
@@ -24,6 +27,13 @@ export function ArticleFeedback({
   const submit = (nextVote: Vote) => {
     setVote(nextVote);
     window.localStorage.setItem(storageKey, nextVote);
+    // Key action: report through the shared helper at the moment the vote
+    // happens (this handler runs on click; nothing batches it elsewhere).
+    trackEvent('article_feedback_vote', {
+      article: articleSlug,
+      locale,
+      vote: nextVote,
+    });
     const analyticsWindow = window as Window & {
       plausible?: (
         event: string,
@@ -98,4 +108,22 @@ export function ArticleFeedback({
       </div>
     </section>
   );
+}
+
+/**
+ * Site-wide page-view reporting, mounted once from the locale layout.
+ *
+ * usePathname re-renders this component whenever client navigation lands on a
+ * new pathname, so the effect below runs exactly when a path is entered — on
+ * first load and on every subsequent navigation — and posts one page_view per
+ * entered path. It renders nothing and queues nothing.
+ */
+export function PageViewTracker() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    trackPageView();
+  }, [pathname]);
+
+  return null;
 }
