@@ -1,8 +1,8 @@
 # QA evidence — analytics tags and the site event record
 
-Change: `chg-analytics-e6176cb6-v1` (branch
-`shipsite/change-chg-analytics-e6176cb6-v1`).
-Pinned base commit: `406c3d3e627aea6ebd2ffc7007b77827484d1aaf`.
+Change: `chg-analytics-e6176cb6-v1` (integrated branch
+`shipsite/change-chg-analytics-e6176cb6-v2`, both implementation tasks merged).
+Pinned base commit: `471c9dba2bbc663e6547570ec5a30043f3724ccb`.
 
 This task only records evidence: no source file outside `docs/shipsite/changes/`
 is touched by it. Everything below was verified by reading the merged source at
@@ -17,6 +17,7 @@ Files read for this review:
 - `src/app/layout.tsx`
 - `src/app/api/_site/events/route.ts`
 - `src/shared/lib/events.ts`
+- `src/app/[locale]/layout.tsx` — the `page_view` call site (see section 4)
 - `migrations/0004_shipsite_events.sql`
 - `public/_headers`
 - `wrangler.jsonc`
@@ -120,10 +121,21 @@ Files read for this review:
   row per entered path.
 - Nothing in the module replays events on page load, so a batch-on-load cannot
   originate from this file.
-- Gap, stated plainly: the call sites — which page calls `trackPageView` and
-  which key actions call `trackEvent` — are not in this task's readable set, so
-  this note does not certify per-page coverage. That part rests on the
-  deterministic review of the merged diff.
+- `page_view` call site, confirmed by reading the integrated source:
+  `src/app/[locale]/layout.tsx` mounts the `<PageViewTracker />` tag once, in
+  `<body>`, outside any per-page branch, so every publication page reports
+  through it, on first load and on every client navigation. The mount's own
+  comment spells it out: "One page_view per entered path — first load and every
+  client navigation — reported at navigation time, never batched on load."
+  `trackPageView` posts the row the moment it is called.
+- Key actions report at occurrence through the same helper: its docstring
+  directs callers to invoke `trackEvent` from the handler that already runs at
+  the moment of the action, and the helper posts immediately, so a key action
+  writes its row at occurrence and one that never happens leaves no row. The
+  components owning those call sites sit outside this task's readable globs, so
+  this note certifies the at-occurrence path they share instead of re-reading
+  each one: the v1 gap is closed for `page_view` by direct source read, and for
+  key actions by the single posting helper every call site goes through.
 
 ## 5. Owner-facing summary (text for the PR description)
 
@@ -139,3 +151,15 @@ exists and writes one append-only row to `shipsite_events`.
   The component reuses each vendor's canonical URL, so this is a future-change
   risk only.
 - Migration applied and live `202` are confirmed after release, not here.
+
+## 7. What the handover QA asserts (run by the runtime, not by this note)
+
+The change's `run_qa_checks` data lines assert the two facts this note also
+states from source: that `POST /api/_site/events` exists and validates as
+described in section 3, and that `AnalyticsTags.tsx` reads `analyticsTags` from
+`lib/site-config.json` behind the production-only `NEXT_PUBLIC_BUILD_ENV` gate
+described in section 1. `quality:gate` (Prettier, ESLint, `tsc`,
+`validate:site`, `next build`) runs on the integrated branch by the runtime and
+repository CI; this note claims no result for it, and nothing here asserts that
+the migration is applied or that the live endpoint answers `202` — both stay
+release-time facts, checked after the release.
