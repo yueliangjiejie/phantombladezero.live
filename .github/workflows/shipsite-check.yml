@@ -21,7 +21,7 @@ on:
         description: Set by ShipSite when one of its agents needs a working copy to run commands in ("read" for one that never pushes)
         required: false
         type: string
-        default: ''
+        default: ""
 
 permissions:
   contents: read
@@ -40,7 +40,7 @@ jobs:
     steps:
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
       # Only the lockfile, to name the package cache after it. The check
       # itself builds the sealed source it downloads, not this checkout.
       - name: Read the lockfile the package cache is keyed on
@@ -66,12 +66,12 @@ jobs:
           path: |
             ~/.shipsite/qa
             ~/.cache/ms-playwright
-          key: shipsite-qa-${{ runner.os }}-${{ runner.arch }}-1.8.61
+          key: shipsite-qa-${{ runner.os }}-${{ runner.arch }}-1.8.71
       - name: Run the ShipSite build check
         env:
           SHIPSITE_CHECK_ID: ${{ inputs.check_id }}
           SHIPSITE_VERSION_ID: ${{ inputs.version_id }}
-        run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.61.tgz shipsite-link --ci-check
+        run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.71.tgz shipsite-link --ci-check
       - name: See what is worth keeping
         id: keep
         if: ${{ always() && runner.environment == 'github-hosted' }}
@@ -119,7 +119,7 @@ jobs:
           fetch-depth: 50
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
       - name: Restore downloaded packages
         id: npm-cache
         if: ${{ runner.environment == 'github-hosted' }}
@@ -136,7 +136,7 @@ jobs:
           path: |
             ~/.shipsite/qa
             ~/.cache/ms-playwright
-          key: shipsite-qa-${{ runner.os }}-${{ runner.arch }}-1.8.61
+          key: shipsite-qa-${{ runner.os }}-${{ runner.arch }}-1.8.71
       - name: Name this week's cache entry
         id: cache-week
         shell: bash
@@ -158,7 +158,7 @@ jobs:
           SHIPSITE_REPO_DIR: ${{ github.workspace }}/repo
           SHIPSITE_CHECK_ID: ${{ inputs.check_id }}
           SHIPSITE_VERSION_ID: ${{ inputs.version_id }}
-        run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.61.tgz shipsite-link --agent-session
+        run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.71.tgz shipsite-link --agent-session
       - name: See what is worth keeping
         id: keep
         if: ${{ always() && runner.environment == 'github-hosted' }}
@@ -211,7 +211,7 @@ jobs:
           fetch-depth: 50
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
       - name: Restore downloaded packages
         id: npm-cache
         if: ${{ runner.environment == 'github-hosted' }}
@@ -228,14 +228,14 @@ jobs:
           path: |
             ~/.shipsite/qa
             ~/.cache/ms-playwright
-          key: shipsite-qa-${{ runner.os }}-${{ runner.arch }}-1.8.61
+          key: shipsite-qa-${{ runner.os }}-${{ runner.arch }}-1.8.71
       - name: Run the ShipSite read-only session
         env:
           SHIPSITE_REPO_DIR: ${{ github.workspace }}/repo
           SHIPSITE_CHECK_ID: ${{ inputs.check_id }}
           SHIPSITE_VERSION_ID: ${{ inputs.version_id }}
           SHIPSITE_SESSION_REPOSITORY_ACCESS: read
-        run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.61.tgz shipsite-link --agent-session
+        run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.71.tgz shipsite-link --agent-session
       - name: See what is worth keeping
         id: keep
         if: ${{ always() && runner.environment == 'github-hosted' }}
