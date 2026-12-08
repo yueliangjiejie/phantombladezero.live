@@ -56,6 +56,16 @@ jobs:
           # reaches the layout, so the live HTML would ship without the tag.
           NEXT_PUBLIC_CLARITY_ID: zl4gjvpclc
 
+      - name: Apply D1 migrations (0004 shipsite_events)
+        # Nothing else in the pipeline applied migrations, so shipsite_events
+        # never existed remotely and POST /api/_site/events answered 503.
+        # Idempotent: wrangler records applied migrations in the database's
+        # d1_migrations table and applies only unapplied files from migrations/.
+        run: npx wrangler d1 migrations apply pbz-wiki-community --remote --config wrangler.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
       - name: Post-deploy smoke probe
         id: smoke
         run: node scripts/postdeploy-smoke.mjs

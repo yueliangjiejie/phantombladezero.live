@@ -105,6 +105,20 @@ const CHECKS = [
       return status === 200 && /name="robots"[^>]*noindex/i.test(body);
     },
   },
+  {
+    name: 'POST /api/_site/events answers 400 for an empty body (route reachable, no row written)',
+    path: '/api/_site/events',
+    method: 'POST',
+    body: '{}',
+    async check(body, status) {
+      // The route validates before writing: an empty object is rejected with
+      // 400 without inserting a row. 400 proves the Worker owns the path —
+      // the live site used to 404 here. A valid POST would write an event,
+      // so the probe stops at reachability; Shipsite reads the table after
+      // the release.
+      return status === 400;
+    },
+  },
 ];
 
 async function tryOnce(check) {
@@ -112,6 +126,8 @@ async function tryOnce(check) {
   const timer = setTimeout(() => controller.abort(), 15000);
   try {
     const res = await fetch(BASE + check.path, {
+      method: check.method || 'GET',
+      body: check.body,
       signal: controller.signal,
       redirect: 'manual',
     });
