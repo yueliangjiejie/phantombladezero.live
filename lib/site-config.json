@@ -1,0 +1,11 @@
+{
+  "analyticsTags": {
+    "ga4": "G-H6VKQZWJPT",
+    "clarity": "zl4gjvpclc",
+    "cloudflare": "ee281aa282e140359b7d8048c7dcbd97",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "phantombladezero.live"
+    }
+  }
+}
