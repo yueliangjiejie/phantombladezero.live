@@ -4,10 +4,7 @@ import { useEffect } from 'react';
 
 import siteConfig from '../../../lib/site-config.json';
 
-type PlausibleTags = {
-  src?: string;
-  domain?: string;
-};
+type PlausibleTags = { src?: string; domain?: string };
 
 type AnalyticsTagsConfig = {
   ga4?: string;
@@ -25,11 +22,11 @@ type AnalyticsWindow = Window & {
   clarity?: ClarityStub;
 };
 
-// Shipsite keeps lib/site-config.json current from the owner's settings, so the
-// ids come from the config and never from the build environment.
-const analyticsTags = (
-  siteConfig as unknown as { analyticsTags?: AnalyticsTagsConfig }
-).analyticsTags;
+type SiteConfig = { analyticsTags?: AnalyticsTagsConfig };
+
+// Shipsite keeps lib/site-config.json current from the owner's settings, so
+// the ids come from the config and never from the build environment.
+const analyticsTags = (siteConfig as unknown as SiteConfig).analyticsTags;
 
 const GA4_SRC = 'https://www.googletagmanager.com/gtag/js?id=';
 const CLARITY_SRC = 'https://www.clarity.ms/tag/';
@@ -37,13 +34,10 @@ const GTM_SRC = 'https://www.googletagmanager.com/gtm.js?id=';
 const CLOUDFLARE_SRC = 'https://static.cloudflareinsights.com/beacon.min.js';
 
 function appendScript(src: string, attributes: Record<string, string> = {}) {
-  const scripts = Array.from(document.head.querySelectorAll('script'));
-  const duplicate = scripts.some(
-    (script) => script.getAttribute('src') === src
-  );
+  const loaded = Array.from(document.head.querySelectorAll('script'));
   // The locale layout still ships its own Clarity and Plausible tags; skip a
   // vendor that is already on the page so traffic is not counted twice.
-  if (duplicate) return;
+  if (loaded.some((script) => script.getAttribute('src') === src)) return;
 
   const script = document.createElement('script');
   script.src = src;
@@ -64,6 +58,8 @@ function appendScript(src: string, attributes: Record<string, string> = {}) {
  */
 export function AnalyticsTags(): null {
   useEffect(() => {
+    // Production gate first, before any DOM access: preview bundles must not
+    // ship an analytics script or push a dataLayer entry.
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== 'production') return;
     if (!analyticsTags) return;
 
@@ -102,17 +98,17 @@ export function AnalyticsTags(): null {
     }
 
     if (tags.cloudflare) {
-      appendScript(CLOUDFLARE_SRC, {
-        'data-cf-beacon': JSON.stringify({ token: tags.cloudflare }),
-      });
+      const beacon = JSON.stringify({ token: tags.cloudflare });
+      appendScript(CLOUDFLARE_SRC, { 'data-cf-beacon': beacon });
     }
 
     const plausible = tags.plausible;
     if (plausible?.src) {
-      appendScript(
-        plausible.src,
-        plausible.domain ? { 'data-domain': plausible.domain } : {}
-      );
+      const attrs: Record<string, string> = {};
+      if (plausible.domain) {
+        attrs['data-domain'] = plausible.domain;
+      }
+      appendScript(plausible.src, attrs);
     }
   }, []);
 
