@@ -40,6 +40,20 @@
       "database_name": "pbz-wiki-community",
       "database_id": "0dba0511-0d9b-46c9-b625-79abded38704",
     },
+    {
+      // Shipsite's event record (see migrations/0004_shipsite_events.sql and
+      // docs/shipsite/read-plans/owner-accounts.md → "Events"). POST
+      // /api/_site/events writes one append-only row per visit/key action, so
+      // the Worker needs a D1 binding named DB.
+      // The dedicated shipsite_events database id is not recorded anywhere in
+      // this repository yet, so DB reuses the site's D1, where the 0004
+      // migration creates shipsite_events. When Shipsite provisions a separate
+      // events database, replace database_name/database_id here only — no code
+      // change is needed, the binding name stays DB.
+      "binding": "DB",
+      "database_name": "pbz-wiki-community",
+      "database_id": "0dba0511-0d9b-46c9-b625-79abded38704",
+    },
   ],
   "routes": [
     // Serve the wiki on the apex domain via a Workers custom domain
