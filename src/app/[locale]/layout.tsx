@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
+import { PageViewTracker } from '@/components/site/ArticleFeedback';
 import { BackToTop } from '@/components/site/BackToTop';
 import { ClarityScript } from '@/components/site/ClarityScript';
 import { SiteJsonLd } from '@/components/site/SiteJsonLd';
@@ -101,6 +102,10 @@ gtag('config', '${gaId}');`}
         <ClarityScript />
       </head>
       <body suppressHydrationWarning className="overflow-x-hidden">
+        {/* One page_view per entered path — first load and every client
+         * navigation — reported at navigation time, never batched on load.
+         * See PageViewTracker in components/site/ArticleFeedback.tsx. */}
+        <PageViewTracker />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
         <BackToTop label={locale === 'zh' ? '回到顶部' : 'Back to top'} />
       </body>
