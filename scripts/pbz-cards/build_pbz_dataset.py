@@ -60,11 +60,9 @@ def main() -> None:
         # Guide-available rule (explained in About): the card links to a specific
         # guide article (three or more path segments), not a hub page.
         guide_available = u.count("/") >= 3 and not u.endswith(("/guides/bosses", "/guides/guide/complete-guide"))
-        img = c.get("img") or ""
-        th = f"assets/{img}" if img else ""
         cards_out.append({
             "i": cid, "t": c["en"], "t2": c.get("zh") or "", "e": c["e"], "e2": c.get("e2") or "",
-            "th": th, "tag": tag, "r": ra, "atk": atk, "def": dfn,
+            "th": "", "tag": tag, "r": ra, "atk": atk, "def": dfn,
             "u": u, "ga": guide_available, "src": c.get("src", []),
             "region": c.get("region") or "",
         })
@@ -88,9 +86,8 @@ def main() -> None:
             "license": (
                 "Unofficial fan feature on an independent fan site; not affiliated with, endorsed by, or sponsored by S-GAME. "
                 "Phantom Blade Zero and all related marks are the property of PARAWULIN PRODUCTION LIMITED. "
-                "Card names and descriptions reference publicly released game information; card art (where present) is official "
-                "press/media material used for non-commercial fan reference, credited per card. No sale, no ads, no gacha monetization. "
-                "Taken down promptly on request from the rights holder."
+                "Card names and descriptions reference linked public game information. No game artwork is hosted here. "
+                "This ad-supported fan site is not affiliated with S-GAME."
             ),
             "sources": meta_src,
         },
@@ -103,7 +100,7 @@ def main() -> None:
     print(f"tiers {dict(zip(TIER_NAMES, tier_counts))}")
     print(f"tags {tag_counts}")
     zh_titled = sum(1 for c in cards_out if c["t2"])
-    print(f"zh titled {zh_titled}, with art {sum(1 for c in cards_out if c['th'])}, guide-linked {sum(1 for c in cards_out if c['ga'])}")
+    print(f"zh titled {zh_titled}, guide-linked {sum(1 for c in cards_out if c['ga'])}")
 
 
 if __name__ == "__main__":

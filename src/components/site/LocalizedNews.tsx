@@ -172,6 +172,11 @@ export function NewsLayout({
           The lint rule only allows <head> under app/. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
+        <script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9996546501696954"
+          crossOrigin="anonymous"
+          async
+        />
         <ClarityScript />
       </head>
       <>

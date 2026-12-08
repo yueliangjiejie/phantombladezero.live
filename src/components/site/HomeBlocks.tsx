@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { DragScrollRow } from '@/components/site/DragScrollRow';
 import { EntityFieldValue } from '@/components/site/entities/EntityFieldValue';
-import { HeroCarousel } from '@/components/site/HeroCarousel';
 import { HeroTrailer } from '@/components/site/HeroTrailer';
 import {
   Chip,
@@ -551,20 +550,24 @@ function HeroBlock({
 
   if (style === 'cover-split' && gameConfig.coverImage) {
     return (
-      <section>
-        <HeroCarousel locale={locale} immersive>
-          <div className="max-w-[700px]">
-            {eyebrow}
-            <h1 className="site-display-lg text-site-on-surface">
-              {block.title}
-            </h1>
-            <p className="site-body-lg mt-7 max-w-[560px]">
-              {block.description}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2.5">{chips}</div>
-            <Ctas ctas={block.ctas} />
-          </div>
-        </HeroCarousel>
+      <section className="border-site-outline-strong bg-site-surface-container relative min-h-[610px] overflow-hidden border">
+        <Image
+          src={gameConfig.coverImage}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-black/75" />
+        <div className="relative flex min-h-[610px] max-w-[700px] flex-col justify-center p-6 md:p-12">
+          {eyebrow}
+          <h1 className="site-display-lg text-site-on-surface">
+            {block.title}
+          </h1>
+          <p className="site-body-lg mt-7 max-w-[560px]">{block.description}</p>
+          <div className="mt-6 flex flex-wrap gap-2.5">{chips}</div>
+          <Ctas ctas={block.ctas} />
+        </div>
       </section>
     );
   }

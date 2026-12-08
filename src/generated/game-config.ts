@@ -13,9 +13,9 @@ export const generatedGameConfig = {
   playLabel: 'View on Steam',
   social: {},
   contactEmail: 'contact@phantombladezero.live',
-  coverImage: '/media/phantom-blade-zero-key-art.jpg',
+  coverImage: '',
   gameplayImage: '',
-  heroStyle: 'cover-split',
+  heroStyle: 'text-only',
   trailerUrl: 'https://www.youtube.com/watch?v=pueXBkFMK7Q',
   game: {
     genre: ['Action-adventure RPG', 'Wuxia'],

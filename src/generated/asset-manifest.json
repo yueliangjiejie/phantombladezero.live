@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "hero": {
-    "type": "image",
-    "source": "/media/phantom-blade-zero-key-art.jpg",
-    "official": true,
-    "title": "Phantom Blade Zero official key art",
+    "type": "none",
+    "source": "",
+    "official": false,
+    "title": "Text-only original site hero",
     "fallback": "",
     "desktopFocus": "50% 50%",
     "mobileFocus": "50% 50%"
@@ -15,7 +15,7 @@
     "ogImage": "/og-image.png"
   },
   "source": {
-    "path": "https://pbz.s-game.com/zh-CN/",
-    "generationMode": "approved-image"
+    "path": "",
+    "generationMode": "existing"
   }
 }
