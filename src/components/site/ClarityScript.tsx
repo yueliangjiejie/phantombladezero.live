@@ -12,6 +12,10 @@ import Script from 'next/script';
  * (`self.__next_s`) and runs it before hydration, the same path as the
  * other head tags. afterInteractive would leave only an inert flight-payload
  * copy until the client effect runs.
+ *
+ * The !window.clarity guard keeps the bootstrap idempotent: every shared
+ * document layout renders this same component, and a document that renders
+ * it twice must load Clarity exactly once, with no duplicate-init errors.
  */
 export function ClarityScript() {
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID || '';
@@ -23,7 +27,7 @@ export function ClarityScript() {
     // rendered only from the root document layouts.
     // eslint-disable-next-line @next/next/no-before-interactive-script-outside-document
     <Script id="clarity" strategy="beforeInteractive">
-      {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${clarityId}");`}
+      {`if(!window.clarity){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${clarityId}");}`}
     </Script>
   );
 }
