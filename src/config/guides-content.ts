@@ -153,6 +153,15 @@ export function getAllGuides(locale = 'en'): GuideItem[] {
     items.push(toItem(file, slugs, data));
   }
 
+  // English surfaces recently updated references first: lastModified when
+  // frontmatter declares one, publish date otherwise, so refreshed guides
+  // (e.g. combat/best-weapons, guide/bug-report) lead data-driven English
+  // surfaces such as the homepage Latest references block. Other locales
+  // keep strict publish-date order so their pages stay unchanged.
+  if (locale === 'en') {
+    const updated = (item: GuideItem) => item.lastModified ?? item.date;
+    return items.sort((a, b) => updated(b).localeCompare(updated(a)));
+  }
   return items.sort((a, b) => b.date.localeCompare(a.date));
 }
 
