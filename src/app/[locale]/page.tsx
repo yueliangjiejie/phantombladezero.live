@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { fontVars } from '@/components/site/active-fonts';
 import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
-import { HomeBlocks } from '@/components/site/HomeBlocks';
+import { HomeBlocks, HomeUseTracker } from '@/components/site/HomeBlocks';
 import { NewsTicker } from '@/components/site/NewsTicker';
 import { PatchStatus } from '@/components/site/PatchStatus';
 import { SiteShell } from '@/components/site/SiteShell';
@@ -107,6 +107,10 @@ export default async function HomePage({
   return (
     <div className={fontVars}>
       <SiteShell activeHref="/" locale={locale}>
+        {/* Funnel step 1: a delegated listener fires a `use` event (Clarity
+            custom event + window CustomEvent, tagged with the tool id) each
+            time a homepage tool is actually used. */}
+        <HomeUseTracker />
         <div className="mx-auto max-w-[1440px] px-6 pt-8 md:px-14 md:pt-12">
           <HomeBlocks blocks={heroBlocks} ctx={ctx} />
           <PatchStatus locale={locale} />
