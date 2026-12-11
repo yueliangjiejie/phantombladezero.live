@@ -25,7 +25,19 @@ import {
   SHARE_IMAGE,
 } from '@/shared/lib/seo';
 
-function guide(locale: NewsLocale, slug: LocalizedGuideSlug) {
+/**
+ * Slugs the shared renderer accepts beyond LOCALIZED_GUIDE_PATHS. The
+ * Russian-only guide at /ru/guides/triple-threat is served by its own static
+ * route (src/app/ru/guides/triple-threat/page.tsx) and is deliberately NOT
+ * registered in LOCALIZED_GUIDE_PATHS: that registry feeds locale-agnostic
+ * machinery — localizedGuideStaticParams() and the every-locale sitemap and
+ * hreflang generation — which would emit routes and alternates for locales
+ * whose MDX does not exist. Accepting the slug here keeps one rendering path
+ * for all Russian guides; the path mapping below stays renderer-local.
+ */
+type GuideSlug = LocalizedGuideSlug | 'triple-threat';
+
+function guide(locale: NewsLocale, slug: GuideSlug) {
   const file = path.join(
     process.cwd(),
     'content/localized-guides',
@@ -35,11 +47,12 @@ function guide(locale: NewsLocale, slug: LocalizedGuideSlug) {
   return matter(fs.readFileSync(file, 'utf8'));
 }
 
-function guidePath(slug: LocalizedGuideSlug) {
+function guidePath(slug: GuideSlug): string {
+  if (slug === 'triple-threat') return '/guides/triple-threat';
   return LOCALIZED_GUIDE_PATHS[slug];
 }
 
-function url(locale: NewsLocale, slug: LocalizedGuideSlug) {
+function url(locale: NewsLocale, slug: GuideSlug) {
   return `${gameConfig.origin}/${locale}${guidePath(slug)}`;
 }
 
@@ -76,12 +89,16 @@ export async function LocalizedGuide({
   slug,
 }: {
   locale: NewsLocale;
-  slug: LocalizedGuideSlug;
+  slug: GuideSlug;
 }) {
   const copy = NEWS_COPY[locale];
   const { data, content } = guide(locale, slug);
   const pageUrl = url(locale, slug);
   const pagePath = guidePath(slug);
+  // Slugs outside LOCALIZED_GUIDE_PATHS (currently only the Russian-only
+  // /ru/guides/triple-threat) have no English/zh/de/es/pt equivalents, so
+  // the language switcher below would link to URLs that do not exist.
+  const hasLanguageSwitcher = slug !== 'triple-threat';
   const { content: body } = await compileMDX({
     source: content,
     options: {
@@ -151,32 +168,34 @@ export async function LocalizedGuide({
         <span aria-hidden="true"> / </span>
         <span>{data.title}</span>
       </nav>
-      <nav
-        aria-label={copy.languages}
-        className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#d6c8aa]"
-      >
-        <Link
-          href={pagePath}
-          className="min-h-11 py-2 underline underline-offset-4"
+      {hasLanguageSwitcher && (
+        <nav
+          aria-label={copy.languages}
+          className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#d6c8aa]"
         >
-          English
-        </Link>
-        <Link
-          href={`/zh${pagePath}`}
-          className="min-h-11 py-2 underline underline-offset-4"
-        >
-          简体中文
-        </Link>
-        {NEWS_LOCALES.map((other) => (
           <Link
-            key={other}
-            href={`/${other}${pagePath}`}
+            href={pagePath}
             className="min-h-11 py-2 underline underline-offset-4"
           >
-            {NEWS_COPY[other].language}
+            English
           </Link>
-        ))}
-      </nav>
+          <Link
+            href={`/zh${pagePath}`}
+            className="min-h-11 py-2 underline underline-offset-4"
+          >
+            简体中文
+          </Link>
+          {NEWS_LOCALES.map((other) => (
+            <Link
+              key={other}
+              href={`/${other}${pagePath}`}
+              className="min-h-11 py-2 underline underline-offset-4"
+            >
+              {NEWS_COPY[other].language}
+            </Link>
+          ))}
+        </nav>
+      )}
       <article className="mt-7 min-w-0">
         <p className="text-xs font-semibold tracking-wider text-[#d0ab61] uppercase">
           {data.badge}

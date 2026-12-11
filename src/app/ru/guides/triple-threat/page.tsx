@@ -6,7 +6,7 @@ import matter from 'gray-matter';
 import { LocalizedGuide } from '@/components/site/LocalizedGuide';
 
 import { gameConfig } from '@/config/game';
-import { SHARE_IMAGE, localizedUrl, serializeJsonLd } from '@/shared/lib/seo';
+import { SHARE_IMAGE, serializeJsonLd } from '@/shared/lib/seo';
 
 /**
  * /ru/guides/triple-threat is three path segments, so the existing
@@ -20,6 +20,16 @@ import { SHARE_IMAGE, localizedUrl, serializeJsonLd } from '@/shared/lib/seo';
 const LOCALE = 'ru';
 const PAGE_PATH = '/guides/triple-threat';
 const MDX_REL = 'content/localized-guides/ru/triple-threat.mdx';
+
+/**
+ * Canonical URL, built with the exact formula the shared renderer uses for
+ * the same slug (LocalizedGuide.url(): origin + locale + guidePath), so page
+ * metadata, JSON-LD, the renderer's share link and the sitemap entry can
+ * never disagree about this page's address.
+ */
+function pageUrl() {
+  return `${gameConfig.origin}/${LOCALE}${PAGE_PATH}`;
+}
 
 /** Frontmatter of the MDX file this page renders. Build-time only. */
 function readGuideFrontmatter() {
@@ -38,7 +48,7 @@ export const dynamic = 'force-static';
 
 export function generateMetadata(): Metadata {
   const { title, description, date, lastModified } = readGuideFrontmatter();
-  const url = localizedUrl(PAGE_PATH, LOCALE);
+  const url = pageUrl();
 
   return {
     title,
@@ -66,7 +76,7 @@ export function generateMetadata(): Metadata {
 
 export default function Page() {
   const { title, description, date, lastModified } = readGuideFrontmatter();
-  const url = localizedUrl(PAGE_PATH, LOCALE);
+  const url = pageUrl();
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
