@@ -196,6 +196,9 @@ export default async function HomePage({
           <PatchStatus locale={locale} />
           <NewsTicker locale={locale} />
           <AdsterraTopBanner />
+          <Link href="/guides" className="my-4 block text-sm">
+            phantom blade zero guides
+          </Link>
           <Link
             href="/legends"
             className="border-site-outline-variant text-site-on-surface hover:border-site-primary my-4 flex min-h-11 items-center justify-between gap-3 border px-4 py-2 text-sm"
