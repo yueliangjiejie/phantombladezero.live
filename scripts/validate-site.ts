@@ -280,6 +280,13 @@ function isPublishedInternationalRoute(locale: string, href: string): boolean {
     Object.values(LOCALIZED_GUIDE_PATHS).some(
       (guidePath) => href === `/${locale}${guidePath}`
     ) ||
+    // Russian-only static route (src/app/ru/guides/triple-threat): it is
+    // deliberately NOT in LOCALIZED_GUIDE_PATHS — that registry feeds the
+    // locale-agnostic sitemap/hreflang machinery for every NEWS_LOCALE and
+    // would emit routes for locales whose MDX does not exist. Recognize the
+    // published page here so cross-links from other localized guides pass
+    // instead of failing as "unavailable or unlabelled".
+    (locale === 'ru' && href === '/ru/guides/triple-threat') ||
     NEWS_SLUGS.some((slug) => href === `/${locale}/guides/news/${slug}`)
   );
 }
