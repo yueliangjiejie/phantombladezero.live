@@ -91,6 +91,24 @@ function localizedLastModified(locale: string, pagePath: string): string {
   return data.lastModified ?? data.date;
 }
 
+// /ru/guides/triple-threat is served by its own static route
+// (src/app/ru/guides/triple-threat/page.tsx) and its content file is not
+// registered in LOCALIZED_GUIDE_PATHS, so localizedPages() cannot discover
+// it — the entry is added explicitly below. Its lastModified is read from
+// the same MDX frontmatter the page renders, the way localizedLastModified()
+// reads registered pages. No alternates are emitted: the route exists only
+// in Russian, and languageAlternates() would additionally claim English and
+// other-locale URLs that do not exist.
+const TRIPLE_THREAT_PATH = '/ru/guides/triple-threat';
+const TRIPLE_THREAT_MDX = 'content/localized-guides/ru/triple-threat.mdx';
+
+function tripleThreatLastModified(): string {
+  const { data } = matter(
+    fs.readFileSync(path.join(process.cwd(), TRIPLE_THREAT_MDX), 'utf8')
+  );
+  return data.lastModified ?? data.date;
+}
+
 // Bump manually when the home hub gains aggregated content or layout changes.
 // Detail + category pages keep their own dates so they stay honest.
 const SITE_LAST_UPDATED = '2026-01-01';
@@ -262,5 +280,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: languageAlternates(pagePath),
     }))
   );
-  return [...published, ...localizedPages];
+
+  const tripleThreatPages: MetadataRoute.Sitemap = [
+    {
+      url: `${SITE}${TRIPLE_THREAT_PATH}`,
+      lastModified: tripleThreatLastModified(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+  ];
+
+  return [...published, ...localizedPages, ...tripleThreatPages];
 }
