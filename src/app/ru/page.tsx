@@ -19,8 +19,8 @@ export default function Page() {
         </h2>
         <p className="mt-2 text-sm leading-relaxed">
           «Тройная угроза» (Triple Threat) — побочная цепочка из трёх этапов
-          вокруг трёхликой марионетки: первая встреча у колокола Леди
-          Раскола, сбор цветов памяти в Мираж-Поместье и повторный бой.{' '}
+          вокруг трёхликой марионетки: первая встреча у колокола Леди Раскола,
+          сбор цветов памяти в Мираж-Поместье и повторный бой.{' '}
           <Link
             href="/ru/guides/triple-threat"
             className="font-medium underline underline-offset-4"
