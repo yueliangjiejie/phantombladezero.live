@@ -235,9 +235,14 @@ function Hub({ locale }: { locale: string }) {
           }
         />
         <p className="site-body-lg text-site-on-surface-variant mb-10 max-w-[70ch]">
-          {zh
-            ? `共 ${total} 篇资料，分为 ${categories.length} 个主题。选择主题查看。`
-            : `${total} guide${total === 1 ? '' : 's'} across ${categories.length} categor${categories.length === 1 ? 'y' : 'ies'}. Pick a type to dive in.`}
+          {zh ? (
+            <>
+              共 {total} 篇资料，分为 {categories.length} 个主题。选择主题查看，也可以阅读{' '}
+              <a href="/guides">phantom blade zero</a> 英文版攻略汇总。
+            </>
+          ) : (
+            `${total} guide${total === 1 ? '' : 's'} across ${categories.length} categor${categories.length === 1 ? 'y' : 'ies'}. Pick a type to dive in.`
+          )}
         </p>
         {categories.length === 0 ? (
           <p className="text-site-on-surface-variant">
