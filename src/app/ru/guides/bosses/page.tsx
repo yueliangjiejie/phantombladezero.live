@@ -1,8 +1,8 @@
+import Link from 'next/link';
 import {
   LocalizedBossHub,
   localizedBossHubMetadata,
 } from '@/components/site/LocalizedGuide';
-import Link from 'next/link';
 
 export const dynamic = 'force-static';
 export function generateMetadata() {
@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
       <LocalizedBossHub locale="ru" />
-      <div className="mx-auto w-full max-w-3xl px-4 pb-12 pt-2">
+      <div className="mx-auto w-full max-w-3xl px-4 pt-2 pb-12">
         <Link
           className="text-sm font-medium underline underline-offset-4"
           href="/ru/guides/triple-threat"
