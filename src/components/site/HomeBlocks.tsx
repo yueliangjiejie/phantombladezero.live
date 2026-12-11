@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { DragScrollRow } from '@/components/site/DragScrollRow';
 import { EntityFieldValue } from '@/components/site/entities/EntityFieldValue';
 import { HeroTrailer } from '@/components/site/HeroTrailer';
+import { HomeUseTracker as HomeFunnel } from '@/components/site/HomeUseTracker';
 import {
   Chip,
   CtaPrimary,
@@ -138,6 +139,8 @@ export function HomeBlocks({
   let secNum = 0;
   return (
     <div className="ui-home-stack">
+      {/* One-time Plausible "use" funnel tracker; renders nothing. */}
+      <HomeFunnel />
       {blocks.map((block, i) => {
         if (
           (block.type === 'database-stats' || block.type === 'entity-index') &&
