@@ -28,11 +28,11 @@ export async function generateMetadata({
   const zh = locale === 'zh';
   return buildPageMetadata({
     titleAbsolute: zh
-      ? '《影之刃零》客服入口与故障排查'
-      : 'Phantom Blade Zero support: official help and troubleshooting',
+      ? 'Phantom Blade Zero support · 影之刃零官方客服与故障排查'
+      : 'Phantom Blade Zero support: contact S-GAME and fix crashes, saves, refunds',
     description: zh
-      ? '《影之刃零》崩溃、存档、退款与豪华版问题的排查入口，附 S-GAME 官方客服表单。本站为独立玩家资料站。'
-      : 'Find the official S-GAME support form and practical help for Phantom Blade Zero crashes, saves, refunds, and Deluxe content.',
+      ? '《影之刃零》客服支持：账号、订单、崩溃、存档与退款问题排查，直达 S-GAME 官方客服表单。本站为独立玩家资料站。'
+      : 'Phantom Blade Zero support for account, order, and technical issues: reach the official S-GAME customer service form, plus fixes for crashes, saves, and refunds. Independent fan site.',
     path: '/support',
     locale,
   });
@@ -107,6 +107,123 @@ const faqItemsEn = [
   },
 ];
 
+// 追加板块：标题与正文常量（zh/en 双语，渲染顺序即页面顺序）。
+const extraTitlesZh = {
+  quickAnswers: '常见问题速答',
+  channels: '官方支持与社区渠道汇总',
+  purchase: '购买、退款与预购问题',
+  crashCheck: '启动崩溃与性能自查',
+  ask: '仍未解决时如何有效提问',
+};
+
+const extraTitlesEn = {
+  quickAnswers: 'Phantom Blade Zero support: quick answers',
+  channels: 'Official support and community channels',
+  purchase: 'Purchases, refunds, and preorder questions',
+  crashCheck: 'Startup crashes and performance self-check',
+  ask: 'Still stuck? How to ask for help effectively',
+};
+
+const quickAnswersZh = [
+  '崩溃、黑屏或卡加载：先等着色器编译完成，再校验游戏文件、核对配置与驱动。',
+  '存档损坏或丢失：先备份现有文件，再查云存档与本地副本，切勿覆盖原存档。',
+  '退款：找购买平台（Steam、PlayStation Store、Epic），不经过客服表单。',
+  '豪华版或预购奖励未到账：核对版本与升级包，缺失时附订单信息联系官方客服。',
+  '需要人工支持：用上方 S-GAME 官方客服表单，本站不代提交工单。',
+];
+
+const quickAnswersEn = [
+  'Crash, black screen, or stuck loading: let shader compilation finish, then verify game files and check specs and drivers.',
+  'Corrupted or lost save: back up the current files first, then check cloud and local copies — never overwrite the original save.',
+  'Refunds: go to the store you bought from (Steam, PlayStation Store, or Epic), not the customer service form.',
+  'Missing Deluxe or preorder rewards: check your edition and upgrade, then contact official support with your order details.',
+  'Need a human: use the official S-GAME support form above — this site cannot submit tickets for you.',
+];
+
+const channelsZh = [
+  {
+    label: 'S-GAME 官方客服表单',
+    href: 'https://pbz.s-game.com/support/zh-CN/',
+    desc: '账号、订单与崩溃报告的正式客服渠道',
+  },
+  {
+    label: '官方 X（Twitter）',
+    href: 'https://x.com/pbzero_official',
+    desc: '发售与补丁的第一手公告',
+  },
+  {
+    label: 'Steam 社区讨论',
+    href: 'https://steamcommunity.com/app/4115450/discussions/',
+    desc: '玩家互助与已知问题汇总（非官方）',
+  },
+];
+
+const channelsEn = [
+  {
+    label: 'S-GAME support form',
+    href: 'https://pbz.s-game.com/support/en-US/',
+    desc: 'the official customer service contact for accounts, orders, and bug reports',
+  },
+  {
+    label: 'Official X (Twitter)',
+    href: 'https://x.com/pbzero_official',
+    desc: 'first-hand release and patch announcements',
+  },
+  {
+    label: 'Steam community discussions',
+    href: 'https://steamcommunity.com/app/4115450/discussions/',
+    desc: 'player help and known-issue threads (unofficial)',
+  },
+];
+
+const purchaseItemsZh = [
+  '本站为免费独立资料站：不出售任何游戏、内容或服务，没有付费墙，也不经手订单；购买行为只发生在你下单的官方商店。',
+  '退款找平台：Steam、PlayStation Store、Epic 各有政策与时限，以平台页面为准，本站查不到订单状态。',
+  '预购奖励未到账：先核对购买记录与已安装内容，再用官方客服表单反馈并附订单信息。',
+  '版本选择疑问：豪华版与标准版的内容差异以官方商店与升级包页面说明为准。',
+];
+
+const purchaseItemsEn = [
+  'This site is a free, independent reference: nothing is for sale here, there is no paywall, and no order ever passes through us — purchases happen only in official stores.',
+  'Refunds go to your store: Steam, PlayStation Store, and Epic each set their own policy and window, and this site cannot look up orders.',
+  'Missing preorder bonuses: check your purchase record and installed content first, then report via the official support form with your order details.',
+  'Edition questions: the content difference between Standard and Deluxe is defined on the official store and upgrade pages.',
+];
+
+const crashStepsZh = [
+  '确认首日更新已安装，游戏文件完整（在平台客户端校验），游戏安装在 SSD 上。',
+  '核对机器是否达到最低配置；未达标时先降低画质预设，再谈其他优化。',
+  '显卡驱动按 S-GAME 官方当前建议核对，不一味升到最新版。',
+  '关闭可能与游戏冲突的第三方工具与 Mod，尤其是更新前后新装的。',
+  '仍崩溃：清理着色器缓存后重启（Steam 路径 PBZ\\ProjectPBZ\\Saved\\Cache）。',
+  '卡顿优先排查：关光追、降预设验证是否为配置瓶颈，并记录帧数与场景，便于客服定位。',
+];
+
+const crashStepsEn = [
+  'Confirm the day-one update is installed, verify game files in your launcher, and keep the game on an SSD.',
+  'Check that your PC meets the minimum requirements; if not, lower presets before anything else.',
+  'Compare your GPU driver against S-GAME’s current advice instead of assuming the newest version is best.',
+  'Disable third-party tools and mods that may conflict with the game, especially anything installed around a recent update.',
+  'Still crashing: clear the shader cache and relaunch (Steam path PBZ\\ProjectPBZ\\Saved\\Cache).',
+  'For stuttering: turn off ray tracing and lower presets to rule out a hardware bottleneck, and note the frame rate and scene for support.',
+];
+
+const askTipsZh = [
+  '一次说清环境：平台（PlayStation / Steam / Epic）、游戏版本号、系统、CPU、GPU 与驱动版本、是否使用 Mod。',
+  '描述复现步骤：做了什么、期望什么、实际发生什么，能否稳定复现。',
+  '列出已尝试的措施：对照上方自查清单逐条说明，避免客服让你重走一遍。',
+  '附上材料：截图、错误文件或日志；官方表单支持图片与 TXT，总大小 10 MB 以内。',
+  '选对求助渠道：账号、订单、退款走官方客服表单；经验交流与临时变通可以问社区，但结论以官方回复为准。',
+];
+
+const askTipsEn = [
+  'Describe your setup in one go: platform (PlayStation / Steam / Epic), game version, OS, CPU, GPU, driver version, and whether mods are involved.',
+  'Give reproduction steps: what you did, what you expected, what actually happened, and whether it happens every time.',
+  'List what you already tried, against the self-check above, so customer service does not ask you to repeat it.',
+  'Attach materials: screenshots, error files, or logs — the official form accepts images and TXT files up to 10 MB in total.',
+  'Choose the right channel: accounts, orders, and refunds go to the official customer service form; community spaces are fine for tips and workarounds, but official replies are the authority.',
+];
+
 export default async function SupportPage({
   params,
 }: {
@@ -116,6 +233,12 @@ export default async function SupportPage({
   setRequestLocale(locale);
   const zh = locale === 'zh';
   const officialSupportUrl = `https://pbz.s-game.com/support/${zh ? 'zh-CN' : 'en-US'}/`;
+  const extraTitles = zh ? extraTitlesZh : extraTitlesEn;
+  const quickAnswers = zh ? quickAnswersZh : quickAnswersEn;
+  const supportChannels = zh ? channelsZh : channelsEn;
+  const purchaseItems = zh ? purchaseItemsZh : purchaseItemsEn;
+  const crashSteps = zh ? crashStepsZh : crashStepsEn;
+  const askTips = zh ? askTipsZh : askTipsEn;
 
   return (
     <PageRoot>
@@ -171,8 +294,8 @@ export default async function SupportPage({
         />
         <p className="site-body-lg text-site-on-surface-variant mt-4 max-w-[70ch]">
           {zh
-            ? '先从五类最常见问题的排查开始：崩溃、存档、退款、豪华版奖励、更新后崩溃；需要人工时，直达 S-GAME 官方客服表单。'
-            : 'Start with fixes for the five most common issues: crashes, lost saves, refunds, Deluxe rewards, and post-update crashes. When you need a human, reach the official S-GAME support form.'}
+            ? '《影之刃零》（Phantom Blade Zero）客服支持页：先从五类最常见问题的排查开始——崩溃、存档、退款、豪华版奖励、更新后崩溃；需要人工时，直达 S-GAME 官方客服表单。'
+            : 'This Phantom Blade Zero support page collects fixes for the five most common issues — crashes, lost saves, refunds, Deluxe rewards, and post-update crashes — and links to the official S-GAME support form when you need a human.'}
         </p>
         <p className="site-body-md text-site-on-surface-variant mt-3">
           {zh
@@ -490,6 +613,108 @@ export default async function SupportPage({
             </li>
           ))}
         </ul>
+        <section aria-labelledby="support-quick-answers-heading">
+          <h2
+            id="support-quick-answers-heading"
+            className="site-headline-md text-site-on-surface mt-12"
+          >
+            {extraTitles.quickAnswers}
+          </h2>
+          <p className="site-body-md text-site-on-surface-variant mt-3">
+            {zh
+              ? '只想要答案的话看这里：下面每条一句话给结论，命中了再到上方对应板块细看排查步骤。'
+              : 'Short on time? Each line below is a one-sentence answer; if one matches your case, scroll up to the matching section for the full steps.'}
+          </p>
+          <ul className="site-body-md text-site-on-surface-variant mt-4 list-disc space-y-2 pl-6">
+            {quickAnswers.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </section>
+        <section aria-labelledby="support-channels-heading">
+          <h2
+            id="support-channels-heading"
+            className="site-headline-md text-site-on-surface mt-12"
+          >
+            {extraTitles.channels}
+          </h2>
+          <p className="site-body-md text-site-on-surface-variant mt-3">
+            {zh
+              ? '客服与求助渠道按可信度分层：官方渠道才能处理账号、订单与崩溃报告；Reddit、Discord 等社区渠道适合交流经验与临时变通，信息需自行甄别。'
+              : 'Where to turn, by trust level: only official channels can touch accounts, orders, or crash reports. Community spaces such as Reddit and Discord are good for player experience and workarounds — verify anything important against official sources before acting on it.'}
+          </p>
+          <ul className="mt-5 list-disc space-y-3 pl-6">
+            {supportChannels.map((c) => (
+              <li key={c.label} className="site-body-md">
+                <a
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-site-on-surface hover:text-site-primary underline underline-offset-4"
+                >
+                  {c.label}
+                </a>
+                <span className="text-site-on-surface-variant"> — {c.desc}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="support-purchase-heading">
+          <h2
+            id="support-purchase-heading"
+            className="site-headline-md text-site-on-surface mt-12"
+          >
+            {extraTitles.purchase}
+          </h2>
+          <p className="site-body-md text-site-on-surface-variant mt-3">
+            {zh
+              ? '本站为免费独立资料站：不出售任何游戏、内容或服务，没有付费墙，也不经手订单；购买与退款只发生在你下单的商店。'
+              : 'This site is a free, independent reference: nothing is for sale here, there is no paywall, and no order ever passes through us — purchases and refunds live entirely with the store you bought from.'}
+          </p>
+          <ul className="site-body-md text-site-on-surface-variant mt-4 list-disc space-y-2 pl-6">
+            {purchaseItems.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </section>
+        <section aria-labelledby="support-crash-check-heading">
+          <h2
+            id="support-crash-check-heading"
+            className="site-headline-md text-site-on-surface mt-12"
+          >
+            {extraTitles.crashCheck}
+          </h2>
+          <p className="site-body-md text-site-on-surface-variant mt-3">
+            {zh
+              ? '找客服之前，按顺序过一遍这份清单：多数启动崩溃与性能问题都能在自查中定位，也让你提交工单时信息更完整。'
+              : 'Run this list in order before you contact support: most startup crashes and performance issues can be located without a ticket, and it makes any ticket you do file far more useful.'}
+          </p>
+          <ol className="site-body-md text-site-on-surface-variant mt-4 list-decimal space-y-2 pl-6">
+            {crashSteps.map((step) => <li key={step}>{step}</li>)}
+          </ol>
+        </section>
+        <section aria-labelledby="support-ask-heading">
+          <h2
+            id="support-ask-heading"
+            className="site-headline-md text-site-on-surface mt-12"
+          >
+            {extraTitles.ask}
+          </h2>
+          <p className="site-body-md text-site-on-surface-variant mt-3">
+            {zh
+              ? '自查无果再求助：无论找官方客服还是在社区发帖，第一条消息就把信息给全，能省掉大部分往返。'
+              : 'If the self-help above did not fix it, ask once and ask well: a complete first message saves most of the back-and-forth, whether you are filling in the official customer service form or posting for community help.'}
+          </p>
+          <ul className="site-body-md text-site-on-surface-variant mt-4 list-disc space-y-2 pl-6">
+            {askTips.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+          <p className="site-body-md mt-4">
+            <a
+              href="#official-form"
+              className="text-site-primary underline underline-offset-4"
+            >
+              {zh
+                ? '跳到 S-GAME 官方客服表单 ↑'
+                : 'Jump to the S-GAME support form ↑'}
+            </a>
+          </p>
+        </section>
       </PageFrame>
     </PageRoot>
   );

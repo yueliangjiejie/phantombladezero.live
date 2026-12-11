@@ -23,6 +23,64 @@ import {
 } from '@/config/ui';
 
 /**
+ * Funnel step 1 for the homepage tools. The blocks are server-rendered and
+ * their context carries React component props (category icons) that cannot
+ * cross the server/client boundary, so usage is captured without hydrating
+ * the whole tree: one delegated listener reports whenever a click or submit
+ * lands inside an element marked `data-tool`:
+ *   - a Clarity custom event `use` (tagged `use_tool` = tool id) when Clarity
+ *     is enabled, and
+ *   - a `use` CustomEvent on `window` (detail.tool) that preview can verify
+ *     with a plain event listener.
+ * Rendered once per homepage render — see src/app/[locale]/page.tsx.
+ */
+const HOME_USE_TRACKER_JS = `(function () {
+  if (window.__homeUseTracked) return;
+  window.__homeUseTracked = true;
+  function report(tool) {
+    try {
+      if (typeof window.clarity === 'function') {
+        window.clarity('set', 'use_tool', tool);
+        window.clarity('event', 'use');
+      }
+    } catch (err) {}
+    try {
+      window.dispatchEvent(new CustomEvent('use', { detail: { tool: tool } }));
+    } catch (err) {}
+  }
+  document.addEventListener(
+    'click',
+    function (e) {
+      if (!(e.target instanceof Element)) return;
+      var el = e.target.closest('[data-tool]');
+      if (!el || el.closest('form[data-tool]')) return;
+      var tool = el.getAttribute('data-tool');
+      if (tool) report(tool);
+    },
+    true
+  );
+  document.addEventListener(
+    'submit',
+    function (e) {
+      if (!(e.target instanceof Element)) return;
+      var el = e.target.closest('[data-tool]');
+      var tool = el ? el.getAttribute('data-tool') : null;
+      if (tool) report(tool);
+    },
+    true
+  );
+})();`;
+
+export function HomeUseTracker() {
+  return (
+    <script
+      id="home-use-tracker"
+      dangerouslySetInnerHTML={{ __html: HOME_USE_TRACKER_JS }}
+    />
+  );
+}
+
+/**
  * Composable homepage renderer. The homepage is NOT a fixed layout — it's the
  * ordered `HOME_BLOCKS` list rendered here. Each block's copy comes from config
  * (src/config/homepage.ts); nothing user-facing is hard-coded in this file.
@@ -371,25 +429,34 @@ function SectionFrame({
 function Ctas({
   ctas,
   center,
+  tool,
 }: {
   ctas: { label: string; href: string }[];
   center?: boolean;
+  /** Tag each CTA for the homepage `use` funnel event (see HomeUseTracker). */
+  tool?: string;
 }) {
+  // Each CTA is wrapped in a display:contents span: no extra box (the flex
+  // layout is unchanged) but a data-tool target for the delegated listener,
+  // so clicks in the row's gaps report nothing.
   return (
     <div
       className={`mt-8 flex flex-wrap gap-3${center ? 'justify-center' : ''}`}
     >
-      {ctas.map((c, i) =>
-        i === 0 ? (
-          <CtaPrimary key={c.href} href={c.href}>
-            {c.label}
-          </CtaPrimary>
-        ) : (
-          <CtaSecondary key={c.href} href={c.href}>
-            {c.label}
-          </CtaSecondary>
-        )
-      )}
+      {ctas.map((c, i) => {
+        const toolId = tool
+          ? `${tool}:${i === 0 ? 'primary' : 'secondary'}`
+          : undefined;
+        return (
+          <span key={c.href} data-tool={toolId} className="contents">
+            {i === 0 ? (
+              <CtaPrimary href={c.href}>{c.label}</CtaPrimary>
+            ) : (
+              <CtaSecondary href={c.href}>{c.label}</CtaSecondary>
+            )}
+          </span>
+        );
+      })}
     </div>
   );
 }
@@ -504,7 +571,7 @@ function HeroBlock({
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
           {chips}
         </div>
-        <Ctas ctas={block.ctas} center />
+        <Ctas ctas={block.ctas} center tool="hero-cta" />
       </section>
     );
   }
@@ -519,7 +586,7 @@ function HeroBlock({
           </h1>
           <p className="site-body-lg mt-7 max-w-[52ch]">{block.description}</p>
           <div className="mt-6 flex flex-wrap gap-2.5">{chips}</div>
-          <Ctas ctas={block.ctas} />
+          <Ctas ctas={block.ctas} tool="hero-cta" />
           {gameConfig.gameVersion ? (
             <p className="site-mono text-site-primary mt-10 border-t border-[var(--site-outline-strong)] pt-4">
               {gameConfig.gameShortName} · v{gameConfig.gameVersion}
@@ -566,7 +633,7 @@ function HeroBlock({
           </h1>
           <p className="site-body-lg mt-7 max-w-[560px]">{block.description}</p>
           <div className="mt-6 flex flex-wrap gap-2.5">{chips}</div>
-          <Ctas ctas={block.ctas} />
+          <Ctas ctas={block.ctas} tool="hero-cta" />
         </div>
       </section>
     );
@@ -582,6 +649,7 @@ function HeroBlock({
         action={locale === 'zh' ? '/zh/search' : '/search'}
         method="get"
         role="search"
+        data-tool="hero-search"
         className="mt-5 flex max-w-[560px] flex-col gap-2 sm:flex-row"
       >
         <label htmlFor="home-guide-search" className="sr-only">
@@ -604,7 +672,7 @@ function HeroBlock({
           {locale === 'zh' ? '搜索' : 'Search'}
         </button>
       </form>
-      <Ctas ctas={block.ctas} />
+      <Ctas ctas={block.ctas} tool="hero-cta" />
     </section>
   );
 }
@@ -646,6 +714,7 @@ function StartCardsBlock({
             >
               <Link
                 href={item.href}
+                data-tool={`start-card:${item.id}`}
                 className="group relative flex min-h-[280px] flex-col justify-end overflow-hidden p-6 no-underline lg:min-h-[360px]"
               >
                 {item.image ? (
@@ -805,6 +874,7 @@ function StartCard({
     <Link
       href={c.href}
       draggable={false}
+      data-tool={`start-card:${c.id}`}
       className={`ui-shaped border-site-outline-strong bg-site-surface-container text-site-on-surface hover:border-site-primary flex border no-underline transition-colors ${featured ? 'flex-col justify-between p-7 lg:min-h-[320px] lg:p-9' : compact ? 'min-h-11 items-center gap-4 p-4' : `min-h-0 flex-col p-6 sm:min-h-[240px] ${rail ? 'w-[88vw] shrink-0 snap-start sm:w-[360px]' : ''}`}`}
     >
       <div className={compact ? 'min-w-0 flex-1' : 'w-full'}>
@@ -1119,7 +1189,7 @@ function AboutBlock({
               {p}
             </p>
           ))}
-          {block.cta ? <Ctas ctas={[block.cta]} /> : null}
+          {block.cta ? <Ctas ctas={[block.cta]} tool="about-cta" /> : null}
         </div>
         <div className="ui-shaped border-site-outline-strong bg-site-surface-container border p-6">
           <p
@@ -1183,17 +1253,19 @@ function FinalCtaBlock({
         </p>
       ) : null}
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        {block.ctas.map((c, i) =>
-          i === 0 ? (
-            <CtaPrimary key={c.href} href={c.href}>
-              {c.label}
-            </CtaPrimary>
-          ) : (
-            <CtaSecondary key={c.href} href={c.href}>
-              {c.label}
-            </CtaSecondary>
-          )
-        )}
+        {block.ctas.map((c, i) => (
+          <span
+            key={c.href}
+            data-tool={`final-cta:${i === 0 ? 'primary' : 'secondary'}`}
+            className="contents"
+          >
+            {i === 0 ? (
+              <CtaPrimary href={c.href}>{c.label}</CtaPrimary>
+            ) : (
+              <CtaSecondary href={c.href}>{c.label}</CtaSecondary>
+            )}
+          </span>
+        ))}
       </div>
     </section>
   );
