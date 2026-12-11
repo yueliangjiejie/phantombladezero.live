@@ -8,6 +8,7 @@ import { SiteShell } from '@/components/site/SiteShell';
 import { WikiShell } from '@/components/site/WikiShell';
 import { WikiSidebar } from '@/components/site/WikiSidebar';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import Script from 'next/script';
 
 import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
@@ -18,7 +19,7 @@ import {
 import { gameConfig } from '@/config/game';
 import { getAllGuides, getGuideCategories } from '@/config/guides-content';
 import { getHomeBlocks } from '@/config/homepage';
-import { locales } from '@/config/locale';
+import { defaultLocale, locales } from '@/config/locale';
 import { hreflangAlternates, localizedUrl } from '@/shared/lib/seo';
 
 // force-static: getGuideCategories() uses fs at call time. On Cloudflare Workers
@@ -73,6 +74,89 @@ export async function generateMetadata({
 // most recently updated guides and send everyone to /guides for the rest.
 const HOMEPAGE_GUIDES_LIMIT = 5;
 
+// Funnel instrumentation (strat-2026-12-02-fbf21bec): the homepage funnel's
+// 'use' step read as "not recorded". Every homepage path ('/' for the default
+// locale, '/<locale>' for the others) is injected into HOME_USE_FUNNEL_SCRIPT
+// below, so its document-level listeners stay silent once the visitor
+// client-navigates away from /.
+const HOME_USE_PATHS_JSON = JSON.stringify([
+  '/',
+  ...locales
+    .filter((locale) => locale !== defaultLocale)
+    .map((locale) => `/${locale}`),
+]);
+
+// Additive only: capture-phase listeners (never preventDefault/stopPropagation)
+// turn tool interactions on / — clicks on links, buttons and inputs, plus form
+// submits like the hero guide search — into one 'use' event per gesture in the
+// existing Clarity pipeline (window.clarity, bootstrapped by ClarityScript).
+// Context (action, locale, target, timestamp) rides along as Clarity custom
+// tags; Clarity caps tag keys/values at 30 chars, so targets are truncated.
+// Nothing rendered, laid out or behaved changes.
+const HOME_USE_FUNNEL_SCRIPT = `(function () {
+  if (window.__pbzHomeUseFunnel) return;
+  window.__pbzHomeUseFunnel = true;
+  var homePaths = ${HOME_USE_PATHS_JSON};
+  var last = 0;
+  function onHome() {
+    return homePaths.indexOf(location.pathname) !== -1;
+  }
+  function clarity() {
+    return typeof window.clarity === 'function' ? window.clarity : null;
+  }
+  function targetId(el) {
+    var node = el;
+    for (var hops = 0; node && hops < 8; hops++) {
+      if (node.id) return String(node.id);
+      if (node.getAttribute) {
+        var marker =
+          node.getAttribute('data-home-section') ||
+          node.getAttribute('data-home-layout') ||
+          node.getAttribute('href');
+        if (marker) return String(marker);
+      }
+      node = node.parentElement;
+    }
+    return el.tagName ? el.tagName.toLowerCase() : 'unknown';
+  }
+  function record(action, el) {
+    var now = Date.now();
+    if (!onHome() || now - last < 250) return;
+    var c = clarity();
+    if (!c) return;
+    last = now;
+    var time = new Date(now).toISOString();
+    try {
+      c('set', 'use_action', action);
+      c('set', 'use_target', targetId(el).slice(0, 30));
+      c('set', 'use_locale', (document.documentElement.lang || 'unknown').slice(0, 30));
+      c('set', 'use_time', time);
+      c('event', 'use');
+    } catch (e) {
+      /* Clarity missing or rejected a tag: never break the page. */
+    }
+  }
+  function interactable(el) {
+    return el && el.closest
+      ? el.closest('a,button,input,select,textarea,summary,[role="button"],[role="link"],[role="tab"]')
+      : null;
+  }
+  document.addEventListener('click', function (e) {
+    var el = interactable(e.target);
+    if (!el) return;
+    if (el.type === 'submit' && el.form) return;
+    record('click', el);
+  }, true);
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || form.nodeType !== 1) return;
+    var field = form.querySelector
+      ? form.querySelector('input[id],textarea[id],select[id]')
+      : null;
+    record('submit', form.id ? form : field || form);
+  }, true);
+})();`;
+
 export default async function HomePage({
   params,
 }: {
@@ -112,6 +196,9 @@ export default async function HomePage({
           <PatchStatus locale={locale} />
           <NewsTicker locale={locale} />
           <AdsterraTopBanner />
+          <Link href="/guides" className="my-4 block text-sm">
+            phantom blade zero guides
+          </Link>
           <Link
             href="/legends"
             className="border-site-outline-variant text-site-on-surface hover:border-site-primary my-4 flex min-h-11 items-center justify-between gap-3 border px-4 py-2 text-sm"
@@ -128,6 +215,10 @@ export default async function HomePage({
           <HomeBlocks blocks={contentBlocks} ctx={ctx} />
         </WikiShell>
       </SiteShell>
+      {/* Funnel 'use' step instrumentation — additive and invisible; see HOME_USE_FUNNEL_SCRIPT. */}
+      <Script id="home-use-funnel" strategy="afterInteractive">
+        {HOME_USE_FUNNEL_SCRIPT}
+      </Script>
     </div>
   );
 }
