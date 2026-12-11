@@ -21,7 +21,7 @@ import {
 } from '@/config/news-locales';
 import { hreflangAlternates, SHARE_IMAGE } from '@/shared/lib/seo';
 
-function guide(locale: NewsLocale, slug: LocalizedGuideSlug) {
+function guide(locale: NewsLocale, slug: string) {
   const file = path.join(
     process.cwd(),
     'content/localized-guides',
@@ -35,26 +35,42 @@ function guidePath(slug: LocalizedGuideSlug) {
   return LOCALIZED_GUIDE_PATHS[slug];
 }
 
-function url(locale: NewsLocale, slug: LocalizedGuideSlug) {
-  return `${gameConfig.origin}/${locale}${guidePath(slug)}`;
+/**
+ * Route path for a localized guide page. Registry slugs resolve through
+ * LOCALIZED_GUIDE_PATHS. Standalone single-locale pages — the Russian
+ * triple-threat guide lives at its own /ru/guides/triple-threat route, which
+ * the [category]/[slug] registry cannot express — pass their route explicitly
+ * via `pathOverride` instead of widening the registry.
+ */
+function resolvePagePath(slug: string, pathOverride?: string): string {
+  return pathOverride ?? guidePath(slug as LocalizedGuideSlug);
+}
+
+function guideUrl(locale: NewsLocale, pagePath: string) {
+  return `${gameConfig.origin}/${locale}${pagePath}`;
 }
 
 export function localizedGuideMetadata(
   locale: NewsLocale,
-  slug: LocalizedGuideSlug = 'getting-started'
+  slug: string = 'getting-started',
+  pathOverride?: string
 ): Metadata {
   const { data } = guide(locale, slug);
+  const pagePath = resolvePagePath(slug, pathOverride);
+  const url = guideUrl(locale, pagePath);
   return {
     title: data.title,
     description: data.description,
     alternates: {
-      canonical: url(locale, slug),
-      languages: hreflangAlternates(guidePath(slug)),
+      canonical: url,
+      // Standalone single-locale pages advertise no hreflang alternates —
+      // their other-language URLs would 404 (same decision as the sitemap).
+      languages: pathOverride ? undefined : hreflangAlternates(pagePath),
     },
     openGraph: {
       title: data.title,
       description: data.description,
-      url: url(locale, slug),
+      url,
       type: 'article',
       images: SHARE_IMAGE,
     },
@@ -70,14 +86,17 @@ export function localizedGuideMetadata(
 export async function LocalizedGuide({
   locale,
   slug,
+  path: pathOverride,
 }: {
   locale: NewsLocale;
-  slug: LocalizedGuideSlug;
+  slug: string;
+  /** Route path for standalone single-locale guides outside the registry. */
+  path?: string;
 }) {
   const copy = NEWS_COPY[locale];
   const { data, content } = guide(locale, slug);
-  const pageUrl = url(locale, slug);
-  const pagePath = guidePath(slug);
+  const pagePath = resolvePagePath(slug, pathOverride);
+  const pageUrl = guideUrl(locale, pagePath);
   const { content: body } = await compileMDX({
     source: content,
     options: {
@@ -138,32 +157,37 @@ export async function LocalizedGuide({
         <span aria-hidden="true"> / </span>
         <span>{data.title}</span>
       </nav>
-      <nav
-        aria-label={copy.languages}
-        className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#d6c8aa]"
-      >
-        <Link
-          href={pagePath}
-          className="min-h-11 py-2 underline underline-offset-4"
+      {/* Registry guides have published translations to switch between.
+          Standalone single-locale pages (path override) would only produce
+          404 links here, so they skip the language nav entirely. */}
+      {!pathOverride && (
+        <nav
+          aria-label={copy.languages}
+          className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#d6c8aa]"
         >
-          English
-        </Link>
-        <Link
-          href={`/zh${pagePath}`}
-          className="min-h-11 py-2 underline underline-offset-4"
-        >
-          简体中文
-        </Link>
-        {NEWS_LOCALES.map((other) => (
           <Link
-            key={other}
-            href={`/${other}${pagePath}`}
+            href={pagePath}
             className="min-h-11 py-2 underline underline-offset-4"
           >
-            {NEWS_COPY[other].language}
+            English
           </Link>
-        ))}
-      </nav>
+          <Link
+            href={`/zh${pagePath}`}
+            className="min-h-11 py-2 underline underline-offset-4"
+          >
+            简体中文
+          </Link>
+          {NEWS_LOCALES.map((other) => (
+            <Link
+              key={other}
+              href={`/${other}${pagePath}`}
+              className="min-h-11 py-2 underline underline-offset-4"
+            >
+              {NEWS_COPY[other].language}
+            </Link>
+          ))}
+        </nav>
+      )}
       <article className="mt-7 min-w-0">
         <p className="text-xs font-semibold tracking-wider text-[#d0ab61] uppercase">
           {data.badge}
