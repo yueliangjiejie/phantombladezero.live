@@ -131,3 +131,12 @@ echo exit=$?
 1. 本报告（`docs/shipsite/changes/2026-12-02-growth/quality-report.md`）已生成，记录 quality:gate 五步构成、每步静态复核结果与权威判定口径、失败归属结论。✅
 2. 三条变更验收逐条核对完成（第 6 节）：验收 1、2、3 静态复核均为通过，证据位置见表；验收 1 中「构建与质量检查通过」子项以 runtime Required check 留档为最终判定。✅（带 runtime 依赖）
 3. 未新增依赖或第三方服务（第 7 节）；相较基线未新增失败项（第 4、5 节，静态层面），最终以 runtime gate 留档为准。✅
+
+## 9. 附记：deploy 构建失败与修复（task_preview_repair 补记）
+
+平台 deploy 构建（`npx opennextjs-cloudflare build`，内部 `next build`）在 "Linting and checking validity of types" 一步失败，报错文件为本变更新增的 `src/app/ru/guides/triple-threat/page.tsx`。定位与修复记录：
+
+- **失败原因**：新页向共享渲染器 `LocalizedGuide` 传入 `slug="triple-threat"`，而 `LocalizedGuideSlug`（`LOCALIZED_GUIDE_PATHS` 的键联合）不含该 slug，TypeScript 判定类型不兼容。第 4 节 typecheck 行的静态复核漏判了这一处，以本节为准更正。
+- **修复一（src/components/site/LocalizedGuide.tsx）**：新增内部联合类型 `GuideSlug = LocalizedGuideSlug | 'triple-threat'`，`guide()` / `guidePath()` / `url()` 与组件 props 均接受该 slug；`guidePath` 把 `triple-threat` 映射到 `/guides/triple-threat`。该 slug 仍不进 `LOCALIZED_GUIDE_PATHS`——否则 `localizedGuideStaticParams()` 与全语言 sitemap/hreflang 机器会为只有俄语内容的新页生成不存在的路由与备选链接。canonical、JSON-LD 与 Share 链接因此与渲染器同源；language switcher 对该 slug 隐藏，避免输出五个不存在的语言等价链接。
+- **修复二（src/app/ru/guides/triple-threat/page.tsx）**：canonical 改为在页内按渲染器 `url()` 的同一公式构造（origin + locale + path），不再引用 `@/shared/lib/seo` 的 `localizedUrl`（第 4 节已标注该导出无法静态核实），页面 metadata、JSON-LD 与 sitemap 条目三者地址必然一致。
+- 第 6 节验收结论不受影响：标题/meta/H1 主词、首屏俄语答案、三页互链、俄语首页与 bosses 入口、lastModified 与 sitemap 条目均维持原实现；俄语新页仍走与其他俄语攻略相同的渲染路径（含 FAQ 手风琴与面包屑 JSON-LD），且第 6.2 节对 H1 渲染路径的推断就此得到源码层面的确认。
