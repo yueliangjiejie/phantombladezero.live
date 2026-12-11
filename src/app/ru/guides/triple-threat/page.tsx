@@ -98,7 +98,10 @@ export default function Page() {
         '@type': 'ListItem',
         position: 1,
         name: 'Главная',
-        item: localizedUrl('/', LOCALE),
+        // Same home-URL formula the shared renderer's breadcrumb uses
+        // (LocalizedGuide itemListElement[0]); `localizedUrl` is not imported
+        // on this page and must not be referenced.
+        item: `${gameConfig.origin}/${LOCALE}`,
       },
       {
         '@type': 'ListItem',
