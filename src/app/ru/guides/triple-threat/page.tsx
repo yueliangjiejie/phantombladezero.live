@@ -6,7 +6,7 @@ import matter from 'gray-matter';
 import { LocalizedGuide } from '@/components/site/LocalizedGuide';
 
 import { gameConfig } from '@/config/game';
-import { SHARE_IMAGE, serializeJsonLd } from '@/shared/lib/seo';
+import { serializeJsonLd, SHARE_IMAGE } from '@/shared/lib/seo';
 
 /**
  * /ru/guides/triple-threat is three path segments, so the existing

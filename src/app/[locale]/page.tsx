@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import Script from 'next/script';
 import { fontVars } from '@/components/site/active-fonts';
 import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { HomeBlocks, HomeUseTracker } from '@/components/site/HomeBlocks';
@@ -7,8 +9,6 @@ import { PatchStatus } from '@/components/site/PatchStatus';
 import { SiteShell } from '@/components/site/SiteShell';
 import { WikiShell } from '@/components/site/WikiShell';
 import { WikiSidebar } from '@/components/site/WikiSidebar';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import Script from 'next/script';
 
 import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
@@ -205,7 +205,7 @@ export default async function HomePage({
           </Link>
           <Link
             href="/legends"
-            className="my-4 flex min-h-11 items-center justify-between gap-3 border border-site-outline-variant px-4 py-2 text-sm text-site-on-surface hover:border-site-primary"
+            className="border-site-outline-variant text-site-on-surface hover:border-site-primary my-4 flex min-h-11 items-center justify-between gap-3 border px-4 py-2 text-sm"
           >
             <span>
               {locale === 'zh'
