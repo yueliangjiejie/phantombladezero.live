@@ -292,7 +292,9 @@ export default async function SupportPage({
             zh ? '联系《影之刃零》客服' : `${gameConfig.gameFullName} support`
           }
         />
-        <p className="site-body-lg text-site-on-surface-variant mt-4 max-w-[70ch]">
+        <p
+          className="site-body-lg text-site-on-surface-variant mt-4 max-w-[70ch]"
+        >
           {zh
             ? '《影之刃零》（Phantom Blade Zero）客服支持页：先从五类最常见问题的排查开始——崩溃、存档、退款、豪华版奖励、更新后崩溃；需要人工时，直达 S-GAME 官方客服表单。'
             : 'This Phantom Blade Zero support page collects fixes for the five most common issues — crashes, lost saves, refunds, Deluxe rewards, and post-update crashes — and links to the official S-GAME support form when you need a human.'}
@@ -429,7 +431,9 @@ export default async function SupportPage({
           >
             {zh ? '按问题继续阅读' : 'Continue with the relevant guide'}
           </h2>
-          <ul className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-disc">
+          <ul
+            className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-disc"
+          >
             <li>
               <Link
                 href={zh ? '/zh/system-requirements' : '/system-requirements'}
@@ -625,7 +629,9 @@ export default async function SupportPage({
               ? '只想要答案的话看这里：下面每条一句话给结论，命中了再到上方对应板块细看排查步骤。'
               : 'Short on time? Each line below is a one-sentence answer; if one matches your case, scroll up to the matching section for the full steps.'}
           </p>
-          <ul className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-disc">
+          <ul
+            className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-disc"
+          >
             {quickAnswers.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -671,7 +677,9 @@ export default async function SupportPage({
               ? '本站为免费独立资料站：不出售任何游戏、内容或服务，没有付费墙，也不经手订单；购买与退款只发生在你下单的商店。'
               : 'This site is a free, independent reference: nothing is for sale here, there is no paywall, and no order ever passes through us — purchases and refunds live entirely with the store you bought from.'}
           </p>
-          <ul className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-disc">
+          <ul
+            className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-disc"
+          >
             {purchaseItems.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -689,7 +697,9 @@ export default async function SupportPage({
               ? '找客服之前，按顺序过一遍这份清单：多数启动崩溃与性能问题都能在自查中定位，也让你提交工单时信息更完整。'
               : 'Run this list in order before you contact support: most startup crashes and performance issues can be located without a ticket, and it makes any ticket you do file far more useful.'}
           </p>
-          <ol className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-decimal">
+          <ol
+            className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-decimal"
+          >
             {crashSteps.map((step) => (
               <li key={step}>{step}</li>
             ))}
@@ -707,7 +717,9 @@ export default async function SupportPage({
               ? '自查无果再求助：无论找官方客服还是在社区发帖，第一条消息就把信息给全，能省掉大部分往返。'
               : 'If the self-help above did not fix it, ask once and ask well: a complete first message saves most of the back-and-forth, whether you are filling in the official customer service form or posting for community help.'}
           </p>
-          <ul className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-disc">
+          <ul
+            className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-disc"
+          >
             {askTips.map((item) => (
               <li key={item}>{item}</li>
             ))}
