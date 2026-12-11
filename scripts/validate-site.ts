@@ -267,6 +267,15 @@ const knownRoutes = new Set([
   ...GUIDE_CATEGORIES.map((category) => `/guides/${category.slug}`),
   ...defaultGuides.map((guide) => guide.href),
 ]);
+// Published single-locale guide routes that live outside the
+// LOCALIZED_GUIDE_PATHS registry. The Russian triple-threat guide has its own
+// three-segment route (src/app/ru/guides/triple-threat/page.tsx) and is only
+// published in Russian, so the href itself carries the locale and is matched
+// per locale instead of through the registry.
+const PUBLISHED_STANDALONE_ROUTES: Record<string, string[]> = {
+  ru: ['/ru/guides/triple-threat'],
+};
+
 function isPublishedInternationalRoute(locale: string, href: string): boolean {
   return (
     href === `/${locale}` ||
@@ -276,7 +285,8 @@ function isPublishedInternationalRoute(locale: string, href: string): boolean {
     Object.values(LOCALIZED_GUIDE_PATHS).some(
       (guidePath) => href === `/${locale}${guidePath}`
     ) ||
-    NEWS_SLUGS.some((slug) => href === `/${locale}/guides/news/${slug}`)
+    NEWS_SLUGS.some((slug) => href === `/${locale}/guides/news/${slug}`) ||
+    (PUBLISHED_STANDALONE_ROUTES[locale] ?? []).includes(href)
   );
 }
 const guideInboundLinks = new Map(
