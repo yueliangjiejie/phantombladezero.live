@@ -3,8 +3,12 @@ import {
   localizedGuideMetadata,
 } from '@/components/site/LocalizedGuide';
 
-export const metadata = localizedGuideMetadata('ru', 'triple-threat');
+export const dynamic = 'force-static';
 
-export default function RuTripleThreatGuidePage() {
+export function generateMetadata() {
+  return localizedGuideMetadata('ru', 'triple-threat');
+}
+
+export default function Page() {
   return <LocalizedGuide locale="ru" slug="triple-threat" />;
 }
