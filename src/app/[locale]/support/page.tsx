@@ -626,7 +626,9 @@ export default async function SupportPage({
               : 'Short on time? Each line below is a one-sentence answer; if one matches your case, scroll up to the matching section for the full steps.'}
           </p>
           <ul className="site-body-md mt-4 list-disc space-y-2 pl-6 text-site-on-surface-variant">
-            {quickAnswers.map((item) => <li key={item}>{item}</li>)}
+            {quickAnswers.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </section>
         <section aria-labelledby="support-channels-heading">
@@ -670,7 +672,9 @@ export default async function SupportPage({
               : 'This site is a free, independent reference: nothing is for sale here, there is no paywall, and no order ever passes through us — purchases and refunds live entirely with the store you bought from.'}
           </p>
           <ul className="site-body-md mt-4 list-disc space-y-2 pl-6 text-site-on-surface-variant">
-            {purchaseItems.map((item) => <li key={item}>{item}</li>)}
+            {purchaseItems.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </section>
         <section aria-labelledby="support-crash-check-heading">
@@ -686,7 +690,9 @@ export default async function SupportPage({
               : 'Run this list in order before you contact support: most startup crashes and performance issues can be located without a ticket, and it makes any ticket you do file far more useful.'}
           </p>
           <ol className="site-body-md mt-4 list-decimal space-y-2 pl-6 text-site-on-surface-variant">
-            {crashSteps.map((step) => <li key={step}>{step}</li>)}
+            {crashSteps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
           </ol>
         </section>
         <section aria-labelledby="support-ask-heading">
@@ -702,7 +708,9 @@ export default async function SupportPage({
               : 'If the self-help above did not fix it, ask once and ask well: a complete first message saves most of the back-and-forth, whether you are filling in the official customer service form or posting for community help.'}
           </p>
           <ul className="site-body-md mt-4 list-disc space-y-2 pl-6 text-site-on-surface-variant">
-            {askTips.map((item) => <li key={item}>{item}</li>)}
+            {askTips.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
           <p className="site-body-md mt-4">
             <a
