@@ -129,7 +129,11 @@ const HOME_USE_FUNNEL_SCRIPT = `(function () {
     try {
       c('set', 'use_action', action);
       c('set', 'use_target', targetId(el).slice(0, 30));
-      c('set', 'use_locale', (document.documentElement.lang || 'unknown').slice(0, 30));
+      c(
+        'set',
+        'use_locale',
+        (document.documentElement.lang || 'unknown').slice(0, 30),
+      );
       c('set', 'use_time', time);
       c('event', 'use');
     } catch (e) {
@@ -141,20 +145,28 @@ const HOME_USE_FUNNEL_SCRIPT = `(function () {
       ? el.closest('a,button,input,select,textarea,summary,[role="button"],[role="link"],[role="tab"]')
       : null;
   }
-  document.addEventListener('click', function (e) {
-    var el = interactable(e.target);
-    if (!el) return;
-    if (el.type === 'submit' && el.form) return;
-    record('click', el);
-  }, true);
-  document.addEventListener('submit', function (e) {
-    var form = e.target;
-    if (!form || form.nodeType !== 1) return;
-    var field = form.querySelector
-      ? form.querySelector('input[id],textarea[id],select[id]')
-      : null;
-    record('submit', form.id ? form : field || form);
-  }, true);
+  document.addEventListener(
+    'click',
+    function (e) {
+      var el = interactable(e.target);
+      if (!el) return;
+      if (el.type === 'submit' && el.form) return;
+      record('click', el);
+    },
+    true,
+  );
+  document.addEventListener(
+    'submit',
+    function (e) {
+      var form = e.target;
+      if (!form || form.nodeType !== 1) return;
+      var field = form.querySelector
+        ? form.querySelector('input[id],textarea[id],select[id]')
+        : null;
+      record('submit', form.id ? form : field || form);
+    },
+    true,
+  );
 })();`;
 
 export default async function HomePage({
