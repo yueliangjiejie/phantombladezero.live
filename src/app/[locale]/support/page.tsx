@@ -662,7 +662,8 @@ export default async function SupportPage({
                   {c.label}
                 </a>
                 <span className="text-site-on-surface-variant">
-                  {' — '}{c.desc}
+                  {' — '}
+                  {c.desc}
                 </span>
               </li>
             ))}
