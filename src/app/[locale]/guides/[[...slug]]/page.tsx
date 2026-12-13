@@ -507,21 +507,27 @@ function ZhHubSections() {
         <HubLinkList links={ZH_HUB_QUEST_LINKS} />
       </section>
       <section>
-        <h2 className="site-label-md mb-4 text-site-on-surface">武器与 Build</h2>
+        <h2 className="site-label-md mb-4 text-site-on-surface">
+          武器与 Build
+        </h2>
         <p className="site-body-lg mb-4 max-w-[70ch] text-site-on-surface-variant">
           正式版的武器强度排名与配装推荐整理自 Game8、Mobalytics 与社区共识，来源之间在个别位置有分歧，子页会标出分歧而不是只给一个答案。装备槽位（两把主武器加两件影之兵器）的官方演示背景单独立页，并注明其历史资料性质。配装之前先把共通机制练稳，比照抄榜单更可靠。
         </p>
         <HubLinkList links={ZH_HUB_BUILD_LINKS} />
       </section>
       <section>
-        <h2 className="site-label-md mb-4 text-site-on-surface">时长与结局速查</h2>
+        <h2 className="site-label-md mb-4 text-site-on-surface">
+          时长与结局速查
+        </h2>
         <p className="site-body-lg mb-4 max-w-[70ch] text-site-on-surface-variant">
           主线约 20-25 小时、全收集约 30-40 小时以上——数字都来自 HowLongToBeat、制作人发售前估计与奖杯路线图等具名外部来源，请当作区间而不是承诺。真结局一周目即可达成，通关后到开启新循环之前保留自由探索窗口，可用来补收奖杯与漏掉的支线。
         </p>
         <HubLinkList links={ZH_HUB_META_LINKS} />
       </section>
       <section>
-        <h2 className="site-label-md mb-4 text-site-on-surface">常见问题与支持</h2>
+        <h2 className="site-label-md mb-4 text-site-on-surface">
+          常见问题与支持
+        </h2>
         <p className="site-body-lg mb-4 max-w-[70ch] text-site-on-surface-variant">
           下面是中文玩家最常问的几件事；安装、崩溃与账号类问题有独立的支持入口，内容纠错也可以直接反馈。
         </p>
