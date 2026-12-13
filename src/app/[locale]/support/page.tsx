@@ -1,9 +1,3 @@
-import { setRequestLocale } from 'next-intl/server';
-
-import { Link } from '@/core/i18n/navigation';
-import { gameConfig } from '@/config/game';
-import { locales } from '@/config/locale';
-import { NEWS_COPY, NEWS_LOCALES } from '@/config/news-locales';
 import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { FaqStatic } from '@/components/site/FaqStatic';
 import {
@@ -12,6 +6,12 @@ import {
   PageRoot,
 } from '@/components/site/PageFrame';
 import { SectionTitle } from '@/components/site/ui';
+import { setRequestLocale } from 'next-intl/server';
+
+import { Link } from '@/core/i18n/navigation';
+import { gameConfig } from '@/config/game';
+import { locales } from '@/config/locale';
+import { NEWS_COPY, NEWS_LOCALES } from '@/config/news-locales';
 
 export const dynamic = 'force-static';
 

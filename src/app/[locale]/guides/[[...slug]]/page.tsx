@@ -12,23 +12,6 @@
  * which run at build time under force-static — safe on Cloudflare Workers.
  */
 import { notFound } from 'next/navigation';
-import { compileMDX } from 'next-mdx-remote/rsc';
-import rehypeSlug from 'rehype-slug';
-import remarkGfm from 'remark-gfm';
-
-import { gameConfig } from '@/config/game';
-import { isGuideCategory } from '@/config/guides';
-import {
-  extractToc,
-  getAllGuides,
-  getGuideCategories,
-  getGuidePage,
-  getGuidesByCategory,
-  getRelatedGuides,
-  type GuideItem,
-} from '@/config/guides-content';
-import { locales } from '@/config/locale';
-import { localizedUrl, serializeJsonLd } from '@/shared/lib/seo';
 import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { ArticleFeedback } from '@/components/site/ArticleFeedback';
 import { EntityLink } from '@/components/site/entities/EntityLink';
@@ -47,6 +30,23 @@ import {
   SectionTitle,
 } from '@/components/site/ui';
 import { getMDXComponents } from '@/mdx-components';
+import { compileMDX } from 'next-mdx-remote/rsc';
+import rehypeSlug from 'rehype-slug';
+import remarkGfm from 'remark-gfm';
+
+import { gameConfig } from '@/config/game';
+import { isGuideCategory } from '@/config/guides';
+import {
+  extractToc,
+  getAllGuides,
+  getGuideCategories,
+  getGuidePage,
+  getGuidesByCategory,
+  getRelatedGuides,
+  type GuideItem,
+} from '@/config/guides-content';
+import { locales } from '@/config/locale';
+import { localizedUrl, serializeJsonLd } from '@/shared/lib/seo';
 
 // No `revalidate`: it puts the route in ISR mode. Cloudflare Workers has no
 // cache backend, so every request MISSes, falls back to a runtime render, and

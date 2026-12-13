@@ -1,6 +1,14 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
+import { fontVars } from '@/components/site/active-fonts';
+import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
+import { HomeBlocks, HomeUseTracker } from '@/components/site/HomeBlocks';
+import { NewsTicker } from '@/components/site/NewsTicker';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { PatchStatus } from '@/components/site/PatchStatus';
+import { SiteShell } from '@/components/site/SiteShell';
+import { WikiShell } from '@/components/site/WikiShell';
+import { WikiSidebar } from '@/components/site/WikiSidebar';
 
 import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
@@ -13,14 +21,6 @@ import { getAllGuides, getGuideCategories } from '@/config/guides-content';
 import { getHomeBlocks } from '@/config/homepage';
 import { defaultLocale, locales } from '@/config/locale';
 import { hreflangAlternates, localizedUrl } from '@/shared/lib/seo';
-import { fontVars } from '@/components/site/active-fonts';
-import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
-import { HomeBlocks, HomeUseTracker } from '@/components/site/HomeBlocks';
-import { NewsTicker } from '@/components/site/NewsTicker';
-import { PatchStatus } from '@/components/site/PatchStatus';
-import { SiteShell } from '@/components/site/SiteShell';
-import { WikiShell } from '@/components/site/WikiShell';
-import { WikiSidebar } from '@/components/site/WikiSidebar';
 
 // force-static: getGuideCategories() uses fs at call time. On Cloudflare Workers
 // the filesystem is unavailable at runtime — pre-render at build time instead.
