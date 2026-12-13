@@ -6,8 +6,8 @@ import { HomeBlocks, HomeUseTracker } from '@/components/site/HomeBlocks';
 import { NewsTicker } from '@/components/site/NewsTicker';
 import { PatchStatus } from '@/components/site/PatchStatus';
 import { SiteShell } from '@/components/site/SiteShell';
-import { WikiSidebar } from '@/components/site/WikiSidebar';
 import { WikiShell } from '@/components/site/WikiShell';
+import { WikiSidebar } from '@/components/site/WikiSidebar';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { Link } from '@/core/i18n/navigation';
