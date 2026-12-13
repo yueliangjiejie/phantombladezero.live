@@ -147,8 +147,8 @@ export async function generateMetadata({
   }
 
   if (slug.length === 1 && isGuideCategory(slug[0])) {
-    const cat = getGuideCategories(locale).find(
-      (item) => item.slug === slug[0]
+    const cat = getGuideCategories(locale).find((item) =>
+      item.slug === slug[0]
     )!;
     return buildPageMetadata({
       titleTopic: cat.overviewTitle ?? cat.title,
@@ -280,8 +280,8 @@ function CategoryListing({
   category: string;
 }) {
   const zh = locale === 'zh';
-  const cat = getGuideCategories(locale).find(
-    (item) => item.slug === category
+  const cat = getGuideCategories(locale).find((item) =>
+    item.slug === category
   )!;
   const items = getGuidesByCategory(category, locale);
 
