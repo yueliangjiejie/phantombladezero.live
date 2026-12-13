@@ -147,8 +147,8 @@ export async function generateMetadata({
   }
 
   if (slug.length === 1 && isGuideCategory(slug[0])) {
-    const cat = getGuideCategories(locale).find((item) =>
-      item.slug === slug[0]
+    const cat = getGuideCategories(locale).find(
+      (item) => item.slug === slug[0]
     )!;
     return buildPageMetadata({
       titleTopic: cat.overviewTitle ?? cat.title,
@@ -192,7 +192,7 @@ export default async function GuidesPage({
   return <ArticleDetail locale={locale} slug={slug} />;
 }
 
-/* ── Hub: /guides ────────────────────────────────────────────────────────── */
+/* ── Hub: /guides ────────────────────────────────────────────────────── */
 
 function Hub({ locale }: { locale: string }) {
   const zh = locale === 'zh';
@@ -270,7 +270,7 @@ function Hub({ locale }: { locale: string }) {
   );
 }
 
-/* ── Category listing: /guides/<category> ────────────────────────────────── */
+/* ── Category listing: /guides/<category> ────────────────────────────── */
 
 function CategoryListing({
   locale,
@@ -280,8 +280,8 @@ function CategoryListing({
   category: string;
 }) {
   const zh = locale === 'zh';
-  const cat = getGuideCategories(locale).find((item) =>
-    item.slug === category
+  const cat = getGuideCategories(locale).find(
+    (item) => item.slug === category
   )!;
   const items = getGuidesByCategory(category, locale);
 
