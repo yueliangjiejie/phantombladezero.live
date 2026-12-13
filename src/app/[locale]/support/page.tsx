@@ -1,3 +1,9 @@
+import { setRequestLocale } from 'next-intl/server';
+
+import { Link } from '@/core/i18n/navigation';
+import { gameConfig } from '@/config/game';
+import { locales } from '@/config/locale';
+import { NEWS_COPY, NEWS_LOCALES } from '@/config/news-locales';
 import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { FaqStatic } from '@/components/site/FaqStatic';
 import {
@@ -6,12 +12,6 @@ import {
   PageRoot,
 } from '@/components/site/PageFrame';
 import { SectionTitle } from '@/components/site/ui';
-import { setRequestLocale } from 'next-intl/server';
-
-import { Link } from '@/core/i18n/navigation';
-import { gameConfig } from '@/config/game';
-import { locales } from '@/config/locale';
-import { NEWS_COPY, NEWS_LOCALES } from '@/config/news-locales';
 
 export const dynamic = 'force-static';
 
@@ -716,7 +716,9 @@ export default async function SupportPage({
               ? '自查无果再求助：无论找官方客服还是在社区发帖，第一条消息就把信息给全，能省掉大部分往返。'
               : 'If the self-help above did not fix it, ask once and ask well: a complete first message saves most of the back-and-forth, whether you are filling in the official customer service form or posting for community help.'}
           </p>
-          <ul className="site-body-md mt-4 list-disc space-y-2 pl-6 text-site-on-surface-variant">
+          <ul
+            className="site-body-md mt-4 list-disc space-y-2 pl-6 text-site-on-surface-variant"
+          >
             {askTips.map((item) => <li key={item}>{item}</li>)}
           </ul>
           <p className="site-body-md mt-4">
