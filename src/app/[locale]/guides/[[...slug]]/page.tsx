@@ -234,7 +234,7 @@ function Hub({ locale }: { locale: string }) {
               : `${gameConfig.gameFullName} guides`
           }
         />
-        <p className="site-body-lg text-site-on-surface-variant mb-10 max-w-[70ch]">
+        <p className="site-body-lg mb-10 max-w-[70ch] text-site-on-surface-variant">
           {zh
             ? `共 ${total} 篇资料，分为 ${categories.length} 个主题。选择主题查看。`
             : `${total} guide${total === 1 ? '' : 's'} across ${categories.length} categor${categories.length === 1 ? 'y' : 'ies'}. Pick a type to dive in.`}
@@ -314,7 +314,7 @@ function CategoryListing({
           title={cat.overviewTitle ?? cat.title}
         />
         {cat.overviewDescription && (
-          <p className="site-body-lg text-site-on-surface-variant mb-10 max-w-[70ch]">
+          <p className="site-body-lg mb-10 max-w-[70ch] text-site-on-surface-variant">
             {cat.overviewDescription}
           </p>
         )}
@@ -438,7 +438,7 @@ async function ArticleDetail({
         <div className="prose prose-lg mt-8">{MDXContent}</div>
         {faq.length > 0 && (
           <section className="mt-12">
-            <h2 className="site-label-md text-site-on-surface mb-4">
+            <h2 className="site-label-md mb-4 text-site-on-surface">
               {zh ? '常见问题' : 'Frequently asked questions'}
             </h2>
             <FaqAccordion items={faq} />
