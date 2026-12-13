@@ -83,7 +83,10 @@ function remarkCjkStrong() {
         for (const match of child.value.matchAll(pattern)) {
           const index = match.index ?? 0;
           if (index > cursor) {
-            parts.push({ type: 'text', value: child.value.slice(cursor, index) });
+            parts.push({
+              type: 'text',
+              value: child.value.slice(cursor, index),
+            });
           }
           parts.push({
             type: 'strong',
