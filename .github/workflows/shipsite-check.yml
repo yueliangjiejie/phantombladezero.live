@@ -35,7 +35,6 @@ jobs:
     name: Build check
     if: ${{ inputs.session == '' }}
     runs-on: ${{ vars.SHIPSITE_RUNNER || 'ubuntu-latest' }}
-    # Inside the engine's 16-minute gate window, queue time included.
     timeout-minutes: 15
     steps:
       - uses: actions/setup-node@v4

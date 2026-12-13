@@ -234,7 +234,9 @@ function Hub({ locale }: { locale: string }) {
               : `${gameConfig.gameFullName} guides`
           }
         />
-        <p className="site-body-lg mb-10 max-w-[70ch] text-site-on-surface-variant">
+        <p
+          className="site-body-lg mb-10 max-w-[70ch] text-site-on-surface-variant"
+        >
           {zh
             ? `共 ${total} 篇资料，分为 ${categories.length} 个主题。选择主题查看。`
             : `${total} guide${total === 1 ? '' : 's'} across ${categories.length} categor${categories.length === 1 ? 'y' : 'ies'}. Pick a type to dive in.`}
@@ -314,7 +316,9 @@ function CategoryListing({
           title={cat.overviewTitle ?? cat.title}
         />
         {cat.overviewDescription && (
-          <p className="site-body-lg mb-10 max-w-[70ch] text-site-on-surface-variant">
+          <p
+            className="site-body-lg mb-10 max-w-[70ch] text-site-on-surface-variant"
+          >
             {cat.overviewDescription}
           </p>
         )}
