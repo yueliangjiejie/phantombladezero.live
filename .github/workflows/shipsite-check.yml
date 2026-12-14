@@ -83,7 +83,7 @@ jobs:
           RULER_CACHE_FILE: ${{ github.workspace }}/.shipsite-ruler/ruler-routes.json
           RULER_CACHE_REUSE: "1"
         run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.92.tgz shipsite-link --ci-check
-      - name: Keep the quality ruler's page measurements
+      - name: Keep the quality ruler's kept page measurements
         if: ${{ always() && hashFiles('.shipsite-ruler/ruler-routes.json') != '' }}
         continue-on-error: true
         uses: actions/cache/save@v4
