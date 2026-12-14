@@ -14,7 +14,7 @@ import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
 import {
   getEntities,
-  getPublishedEntityKinds,
+  getPublishedEntityKinds
 } from '@/config/entities-content';
 import { gameConfig } from '@/config/game';
 import { getAllGuides, getGuideCategories } from '@/config/guides-content';
