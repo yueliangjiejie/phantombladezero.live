@@ -51,6 +51,9 @@ src/generated
 src/config/style/active-theme.css
 src/components/site/active-fonts.ts
 
+# Platform-injected CI/workflow files (ShipSite owns these; never hand-edited)
+.github/
+
 # Other
 coverage
 .DS_Store
