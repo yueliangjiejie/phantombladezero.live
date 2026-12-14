@@ -6,7 +6,7 @@ This is the editorial source of truth for published guide pages. Search demand a
 
 | URL role | Cluster | Primary topic (EN / ZH) | Intent | Evidence basis | Published | Last source check | Internal links out per locale | Status |
 | --- | --- | --- | --- | --- | --- | --- | ---: | --- |
-| `/guides/guide/complete-guide` | Pillar | Phantom Blade Zero complete guide / 影之刃零完整指南 | Informational, navigational | Existing sourced site articles | 2026-10-31 | 2026-12-14 | 37 | Published; links to patch 1.0304629 |
+| `/guides/guide/complete-guide` | Pillar | Phantom Blade Zero complete guide / 影之刃零完整指南 | Informational, navigational | Existing sourced site articles | 2026-10-31 | 2026-12-14 | 38 | Published; links to patch 1.0304629 and playtime breakdown |
 | `/guides/guide/key-art` | Visual reference | official key art and image use / 官方主视觉与图片用途 | Informational | S-GAME images and editorial visual analysis | 2026-10-31 | 2026-10-31 | 4 | Published; image commentary, not a gameplay claim |
 | `/guides/guide/getting-started` | Beginner | getting started, install, graphics / 新手入门、安装、画面设置 | Informational | S-GAME announcements and official Steam posts | 2026-10-30 | 2026-10-31 | 8 | Published |
 | `/guides/guide/controller-and-display-options` | Beginner | controller remapping, screen ratios / 手柄改键、屏幕比例 | Informational | S-GAME launch letter on Steam | 2026-10-31 | 2026-10-31 | 3 | Published; exact menu controls unverified |
