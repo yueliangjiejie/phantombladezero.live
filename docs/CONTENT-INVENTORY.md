@@ -1,12 +1,12 @@
 # Content inventory
 
-Last updated: **2026-11-28**
+Last updated: **2026-12-14**
 
 This is the editorial source of truth for published guide pages. Search demand and difficulty are marked `unknown` until first-party Search Console or a dated keyword export is available; they must not be invented from intuition.
 
 | URL role | Cluster | Primary topic (EN / ZH) | Intent | Evidence basis | Published | Last source check | Internal links out per locale | Status |
 | --- | --- | --- | --- | --- | --- | --- | ---: | --- |
-| `/guides/guide/complete-guide` | Pillar | Phantom Blade Zero complete guide / 影之刃零完整指南 | Informational, navigational | Existing sourced site articles | 2026-10-31 | 2026-10-31 | 24 | Published |
+| `/guides/guide/complete-guide` | Pillar | Phantom Blade Zero complete guide / 影之刃零完整指南 | Informational, navigational | Existing sourced site articles | 2026-10-31 | 2026-12-14 | 37 | Published; links to patch 1.0304629 |
 | `/guides/guide/key-art` | Visual reference | official key art and image use / 官方主视觉与图片用途 | Informational | S-GAME images and editorial visual analysis | 2026-10-31 | 2026-10-31 | 4 | Published; image commentary, not a gameplay claim |
 | `/guides/guide/getting-started` | Beginner | getting started, install, graphics / 新手入门、安装、画面设置 | Informational | S-GAME announcements and official Steam posts | 2026-10-30 | 2026-10-31 | 8 | Published |
 | `/guides/guide/controller-and-display-options` | Beginner | controller remapping, screen ratios / 手柄改键、屏幕比例 | Informational | S-GAME launch letter on Steam | 2026-10-31 | 2026-10-31 | 3 | Published; exact menu controls unverified |
@@ -22,7 +22,9 @@ This is the editorial source of truth for published guide pages. Search demand a
 | `/guides/news/preload-and-launch` | News | preload space and time zones / 预载容量与解锁时间 | Informational, archival | S-GAME October 26 Steam announcement | 2026-10-31 | 2026-10-31 | 3 | Historical notice |
 | `/guides/news/preorder-trailer` | News | preorder trailer and Mó Yuan / 预购预告片与魔渊 | Informational, archival | S-GAME August 12 announcement | 2026-10-31 | 2026-10-31 | 3 | Historical notice |
 | `/guides/news/release-date-letter` | News | release-date change / 发售日期改期 | Informational, archival | S-GAME June 2 letter | 2026-10-31 | 2026-10-31 | 3 | Historical notice |
-| `/guides/news/patch-1-0302256` | Version | November 4 patch notes / 11 月 4 日补丁 | Informational, time-sensitive | S-GAME November 4 Steam announcement | 2026-11-07 | 2026-11-07 | 3 | Published; add rows for future patches |
+| `/guides/news/patch-1-0302256` | Version | November 4 patch notes / 11 月 4 日补丁 | Informational, time-sensitive | S-GAME November 4 official patch notes | 2026-11-07 | 2026-11-07 | 3 | Published; previous build |
+| `/guides/news/patch-1-0304629` | Version | November 28 patch notes / 11 月 28 日补丁 | Informational, time-sensitive | S-GAME official patch notes, posted Nov 26; Steam notice published Nov 28 | 2026-12-14 | 2026-12-14 | 2 | Published in EN/ZH; latest official update checked Dec 14 |
+| `/guides/news/patch-history` | Version | current published build and patch timeline / 当前已公布版本与补丁时间线 | Informational, navigational | S-GAME and Steam official patch notes | 2026-10-31 | 2026-12-14 | 5 | Updated for 1.0304629; dated snapshot, not a live feed |
 | `/guides/bosses/hua-qianxiao` | Boss | Hua Qianxiao guide / 华千笑攻略 | Problem-solving | Dated launch coverage | 2026-11-03 | 2026-11-03 | 1 | Published; verify after patches |
 | `/guides/bosses/peng-meng` | Boss | Peng Meng guide / 彭孟攻略 | Problem-solving | Dated launch coverage | 2026-11-03 | 2026-11-03 | 1 | Published; verify after patches |
 | `/guides/bosses/the-hunt` | Boss | The Hunt guide / 猎手攻略 | Problem-solving | Dated launch coverage | 2026-11-03 | 2026-11-03 | 1 | Published; verify after patches |
@@ -51,7 +53,7 @@ German, Spanish, Brazilian Portuguese, and Russian each have all 16 of these gui
 | Combat | parry, dodge, and counter reference | Verified current controls and move behavior by platform |
 | Boss | one page per additional real boss (about 49 fights remain unlinked in the boss-order list; pick by measurable search demand, e.g. Jagged Steel, Zhu Yuan, Bi Feng) | Official name plus reliable current-version encounter source |
 | Completion | individual missable-tale walkthroughs (Baishan chain, Journey Home) | Named guide with steps this site can attribute |
-| Version | post-launch update history beyond the day-one notice | Dated official patch notes with version identifiers |
+| Version | future updates after 1.0304629 | Dated official patch notes with version identifiers |
 | News | each new important announcement or interview | Original source, publication date, and a distinct reader question |
 | Characters | one profile per officially named character | Official name, role, and cited current-version source; mark speculation clearly |
 | Story | chronology and setting reference | Official story material with a dated source; avoid invented endings or hidden conditions |

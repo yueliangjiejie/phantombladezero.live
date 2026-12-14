@@ -14,7 +14,7 @@ export const PATCH_STATUS = {
   /** ISO date the current build went live. */
   released: '2026-11-28',
   /** ISO date we last confirmed the published build. */
-  verified: '2026-12-07',
+  verified: '2026-12-14',
   /** Deep-dive page that expands this status. */
   href: '/guides/news/patch-history',
 } as const;
