@@ -254,7 +254,7 @@ export default async function SupportPage({
           aria-label={
             zh ? '常见问题快速入口' : 'Jump to common support answers'
           }
-          className="mt-5 grid gap-2 border border-site-outline-variant bg-site-surface-container p-4 sm:grid-cols-2"
+          className="mt-5 grid gap-2 border border-site-outline-variant p-4 sm:grid-cols-2"
         >
           <a
             className="min-h-11 text-site-primary underline underline-offset-4"
