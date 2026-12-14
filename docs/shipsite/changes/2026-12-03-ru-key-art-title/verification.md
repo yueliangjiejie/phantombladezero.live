@@ -134,7 +134,8 @@ The captured gate run stopped at `format:check` with:
 the change touches the RU key-art MDX plus its two docs records only — so the
 unformatted YAML is a **baseline repository defect carried by the pinned base**,
 not a regression introduced here. The task formats that one file to Prettier's
-defaults (wrapped long plain scalars only; no semantic, credential or
+defaults (multi-line plain scalars folded into single-line double-quoted strings so
+Prettier's canonical output is deterministic; no semantic, credential or
 check-definition change: nothing was deleted, skipped or weakened) so the gate
 can proceed past `format:check`. Any step still failing after that must be
 compared against `baseline-quality-gate.md` before it can be called a new
