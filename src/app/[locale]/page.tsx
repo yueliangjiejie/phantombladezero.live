@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { fontVars } from '@/components/site/active-fonts';
 import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { HomeBlocks, HomeUseTracker } from '@/components/site/HomeBlocks';
@@ -8,13 +9,12 @@ import { SiteShell } from '@/components/site/SiteShell';
 import { WikiShell } from '@/components/site/WikiShell';
 import { WikiSidebar } from '@/components/site/WikiSidebar';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import Script from 'next/script';
 
 import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
 import {
   getEntities,
-  getPublishedEntityKinds
+  getPublishedEntityKinds,
 } from '@/config/entities-content';
 import { gameConfig } from '@/config/game';
 import { getAllGuides, getGuideCategories } from '@/config/guides-content';

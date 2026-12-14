@@ -3,7 +3,7 @@ import { FaqStatic } from '@/components/site/FaqStatic';
 import {
   buildPageMetadata,
   PageFrame,
-  PageRoot
+  PageRoot,
 } from '@/components/site/PageFrame';
 import { SectionTitle } from '@/components/site/ui';
 import { setRequestLocale } from 'next-intl/server';
@@ -636,7 +636,9 @@ export default async function SupportPage({
           <ul
             className="site-body-md mt-4 list-disc space-y-2 pl-6 text-site-on-surface-variant"
           >
-            {quickAnswers.map((item) => <li key={item}>{item}</li>)}
+            {quickAnswers.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </section>
         <section aria-labelledby="support-channels-heading">
@@ -682,7 +684,9 @@ export default async function SupportPage({
           <ul
             className="site-body-md mt-4 list-disc space-y-2 pl-6 text-site-on-surface-variant"
           >
-            {purchaseItems.map((item) => <li key={item}>{item}</li>)}
+            {purchaseItems.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </section>
         <section aria-labelledby="support-crash-check-heading">
@@ -700,7 +704,9 @@ export default async function SupportPage({
           <ol
             className="site-body-md mt-4 list-decimal space-y-2 pl-6 text-site-on-surface-variant"
           >
-            {crashSteps.map((step) => <li key={step}>{step}</li>)}
+            {crashSteps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
           </ol>
         </section>
         <section aria-labelledby="support-ask-heading">
@@ -718,7 +724,9 @@ export default async function SupportPage({
           <ul
             className="site-body-md mt-4 list-disc space-y-2 pl-6 text-site-on-surface-variant"
           >
-            {askTips.map((item) => <li key={item}>{item}</li>)}
+            {askTips.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
           <p className="site-body-md mt-4">
             <a
