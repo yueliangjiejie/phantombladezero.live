@@ -1,5 +1,3 @@
-import type { Metadata } from 'next';
-import Script from 'next/script';
 import { fontVars } from '@/components/site/active-fonts';
 import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { HomeBlocks, HomeUseTracker } from '@/components/site/HomeBlocks';
@@ -8,6 +6,8 @@ import { PatchStatus } from '@/components/site/PatchStatus';
 import { SiteShell } from '@/components/site/SiteShell';
 import { WikiShell } from '@/components/site/WikiShell';
 import { WikiSidebar } from '@/components/site/WikiSidebar';
+import type { Metadata } from 'next';
+import Script from 'next/script';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { Link } from '@/core/i18n/navigation';
