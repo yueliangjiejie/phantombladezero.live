@@ -1,3 +1,5 @@
+import { setRequestLocale } from 'next-intl/server';
+
 import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { FaqStatic } from '@/components/site/FaqStatic';
 import {
@@ -6,8 +8,6 @@ import {
   PageRoot,
 } from '@/components/site/PageFrame';
 import { SectionTitle } from '@/components/site/ui';
-import { setRequestLocale } from 'next-intl/server';
-
 import { Link } from '@/core/i18n/navigation';
 import { gameConfig } from '@/config/game';
 import { locales } from '@/config/locale';
@@ -410,9 +410,8 @@ export default async function SupportPage({
               : ' (delete the files inside). With ray tracing off, a one-time shader recompile on the first launch after that patch is expected.'}
           </p>
           <p className="site-body-md mt-3 text-site-on-surface-variant">
-            {zh
-              ? '完整条目与出处见'
-              : 'Full notes and the original source:'}{' '}
+            {zh ? '完整条目与出处见' : 'Full notes and the original source:'}
+            {' '}
             <Link
               href={
                 zh
@@ -540,7 +539,8 @@ export default async function SupportPage({
         <p className="site-body-md mt-6 text-site-on-surface-variant">
           {zh
             ? '个人信息如何处理，请阅读'
-            : 'For information about personal data processing, see the'}{' '}
+            : 'For information about personal data processing, see the'}
+          {' '}
           <a
             href={officialSupportUrl}
             target="_blank"
@@ -664,7 +664,10 @@ export default async function SupportPage({
                 >
                   {c.label}
                 </a>
-                <span className="text-site-on-surface-variant"> — {c.desc}</span>
+                <span className="text-site-on-surface-variant">
+                  {' '}
+                  — {c.desc}
+                </span>
               </li>
             ))}
           </ul>
