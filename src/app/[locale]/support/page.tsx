@@ -1,5 +1,3 @@
-import { setRequestLocale } from 'next-intl/server';
-
 import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { FaqStatic } from '@/components/site/FaqStatic';
 import {
@@ -8,6 +6,8 @@ import {
   PageRoot,
 } from '@/components/site/PageFrame';
 import { SectionTitle } from '@/components/site/ui';
+import { setRequestLocale } from 'next-intl/server';
+
 import { Link } from '@/core/i18n/navigation';
 import { gameConfig } from '@/config/game';
 import { locales } from '@/config/locale';
@@ -251,9 +251,7 @@ export default async function SupportPage({
         ]}
       >
         <nav
-          aria-label={
-            zh ? '常见问题快速入口' : 'Jump to common support answers'
-          }
+          aria-label={zh ? '常见问题快速入口' : 'Jump to common support answers'}
           className="mt-5 grid gap-2 border border-site-outline-variant bg-site-surface-container p-4 sm:grid-cols-2"
         >
           <a
@@ -288,9 +286,7 @@ export default async function SupportPage({
               ? '独立资料站 · 官方客服指路'
               : 'Independent guide · official support link'
           }
-          title={
-            zh ? '联系《影之刃零》客服' : `${gameConfig.gameFullName} support`
-          }
+          title={zh ? '联系《影之刃零》客服' : `${gameConfig.gameFullName} support`}
         />
         <p
           className="site-body-lg mt-4 max-w-[70ch] text-site-on-surface-variant"
@@ -319,9 +315,7 @@ export default async function SupportPage({
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center py-2 text-site-primary underline underline-offset-4"
           >
-            {zh
-              ? '打开 S-GAME 官方客服表单 ↗'
-              : 'Open the S-GAME support form ↗'}
+            {zh ? '打开 S-GAME 官方客服表单 ↗' : 'Open the S-GAME support form ↗'}
           </a>
         </p>
         <AdsterraTopBanner />
@@ -547,9 +541,7 @@ export default async function SupportPage({
             rel="noopener noreferrer"
             className="-my-1 inline-block py-1 text-site-primary underline underline-offset-4"
           >
-            {zh
-              ? '官方客服页面及隐私说明'
-              : 'official support page and privacy notice'}
+            {zh ? '官方客服页面及隐私说明' : 'official support page and privacy notice'}
           </a>
           {zh ? '。' : '.'}
         </p>
