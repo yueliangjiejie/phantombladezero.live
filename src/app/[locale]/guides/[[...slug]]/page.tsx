@@ -11,6 +11,7 @@
  * All fs reads happen during generateStaticParams / generateMetadata / render,
  * which run at build time under force-static — safe on Cloudflare Workers.
  */
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { ArticleFeedback } from '@/components/site/ArticleFeedback';
@@ -237,7 +238,12 @@ function Hub({ locale }: { locale: string }) {
         <p className="site-body-lg text-site-on-surface-variant mb-10 max-w-[70ch]">
           {zh
             ? `共 ${total} 篇资料，分为 ${categories.length} 个主题。选择主题查看。`
-            : `${total} guide${total === 1 ? '' : 's'} across ${categories.length} categor${categories.length === 1 ? 'y' : 'ies'}. Pick a type to dive in.`}
+            : `${total} guide${total === 1 ? '' : 's'} across ${categories.length} categor${categories.length === 1 ? 'y' : 'ies'}. Pick a type to dive in.`}{' '}
+          {zh ? '正在找 ' : 'Looking for '}
+          <Link href="/guides/guide/key-art">phantom blade zero icons</Link>
+          {zh
+            ? '（主视觉 / 概念图 / 封面图）？前往 key-art 分类查看。'
+            : ' (key art, concept art, cover images)? Head to the key-art collection.'}
         </p>
         {categories.length === 0 ? (
           <p className="text-site-on-surface-variant">
