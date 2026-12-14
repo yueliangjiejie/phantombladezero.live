@@ -1,5 +1,6 @@
 import { envConfigs } from '@/config';
 import { gameConfig } from '@/config/game';
+import { serializeJsonLd } from '@/shared/lib/seo';
 
 /**
  * Site-wide JSON-LD @graph — emitted once in the root layout, so every page
@@ -86,7 +87,7 @@ export function SiteJsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(graph) }}
     />
   );
 }

@@ -26,7 +26,11 @@ import {
   START_GUIDE_PATH,
   type NewsLocale,
 } from '@/config/news-locales';
-import { hreflangAlternates, SHARE_IMAGE } from '@/shared/lib/seo';
+import {
+  hreflangAlternates,
+  serializeJsonLd,
+  SHARE_IMAGE,
+} from '@/shared/lib/seo';
 
 const NEWS_ROOT = path.join(process.cwd(), 'content/localized-news');
 const NEWS_PUBLISHED = '2026-11-01';
@@ -168,6 +172,11 @@ export function NewsLayout({
           The lint rule only allows <head> under app/. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
+        <script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9996546501696954"
+          crossOrigin="anonymous"
+          async
+        />
         <ClarityScript />
       </head>
       <>
@@ -522,7 +531,7 @@ export async function NewsArticle({
     <main className="pt-8 sm:pt-12">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
       />
       <BreadcrumbJsonLd
         site={gameConfig.origin}

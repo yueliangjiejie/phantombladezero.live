@@ -10,6 +10,15 @@
  *   - page components      (build time with force-static)
  *
  * Cloudflare Workers never call these at runtime — the site is fully static.
+ *
+ * Registering a new guide needs no entry in this file (or in guides.ts).
+ * Dropping the pair `content/guides/<category>/<slug>.mdx` +
+ * `content/guides/<category>/<slug>.zh.mdx` is the whole registration step:
+ * getAllGuides() feeds the /guides hub and each category listing,
+ * generateStaticParams() in the catch-all route, and src/app/sitemap.ts, so a
+ * published pair appears in all three on the next build. Omitting the locale
+ * sibling is caught by `pnpm validate:site` instead of silently falling back to
+ * English in the zh hub.
  */
 import fs from 'fs';
 import path from 'path';

@@ -93,10 +93,10 @@ gtag('config', '${gaId}');`}
         )}
         {/* AdSense loader in <head>: site verification + ad serving. The pub
          * ID is also declared in public/ads.txt; keep the two in sync. */}
-        <Script
+        <script
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9996546501696954"
           crossOrigin="anonymous"
-          strategy="beforeInteractive"
+          async
         />
         <ClarityScript />
       </head>

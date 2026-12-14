@@ -128,6 +128,7 @@ export const NEWS_COPY: Record<
     menu: string;
     legends: string;
     backToTop: string;
+    faq: string;
   }
 > = {
   de: {
@@ -161,6 +162,7 @@ export const NEWS_COPY: Record<
     menu: 'Menü',
     legends: 'Legenden',
     backToTop: 'Zurück nach oben',
+    faq: 'Häufige Fragen',
   },
   es: {
     language: 'Español',
@@ -194,6 +196,7 @@ export const NEWS_COPY: Record<
     menu: 'Menú',
     legends: 'Leyendas',
     backToTop: 'Volver arriba',
+    faq: 'Preguntas frecuentes',
   },
   pt: {
     language: 'Português (Brasil)',
@@ -226,6 +229,7 @@ export const NEWS_COPY: Record<
     menu: 'Menu',
     legends: 'Lendas',
     backToTop: 'Voltar ao topo',
+    faq: 'Perguntas frequentes',
   },
   ru: {
     language: 'Русский',
@@ -258,5 +262,6 @@ export const NEWS_COPY: Record<
     menu: 'Меню',
     legends: 'Легенды',
     backToTop: 'Наверх',
+    faq: 'Частые вопросы',
   },
 };

@@ -256,6 +256,10 @@ const knownRoutes = new Set([
   '/about',
   '/contact',
   '/faq',
+  // Fumadocs docs section pages linked from guide bodies (content/docs/*):
+  // the official-sources reference is the official-facts home the sourced
+  // length guide links back to.
+  '/docs/official-sources',
   '/database',
   '/privacy-policy',
   '/system-requirements',

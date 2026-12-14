@@ -46,7 +46,7 @@ import {
   type GuideItem,
 } from '@/config/guides-content';
 import { locales } from '@/config/locale';
-import { localizedUrl } from '@/shared/lib/seo';
+import { localizedUrl, serializeJsonLd } from '@/shared/lib/seo';
 
 // No `revalidate`: it puts the route in ISR mode. Cloudflare Workers has no
 // cache backend, so every request MISSes, falls back to a runtime render, and
@@ -464,7 +464,7 @@ function JsonLd({ data }: { data: unknown }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}
     />
   );
 }
