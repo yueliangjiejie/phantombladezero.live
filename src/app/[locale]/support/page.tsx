@@ -479,9 +479,7 @@ export default async function SupportPage({
                 }
                 className="text-site-primary underline underline-offset-4"
               >
-                {zh
-                  ? '核对 Steam 豪华版升级包'
-                  : 'Check the Steam Deluxe upgrade contents'}
+                {zh ? '核对 Steam 豪华版升级包' : 'Check the Steam Deluxe upgrade contents'}
               </Link>
             </li>
             <li>
