@@ -282,9 +282,7 @@ export default async function SupportPage({
         <SectionTitle
           as="h1"
           eyebrow={
-            zh
-              ? '独立资料站 · 官方客服指路'
-              : 'Independent guide · official support link'
+            zh ? '独立资料站 · 官方客服指路' : 'Independent guide · official support link'
           }
           title={zh ? '联系《影之刃零》客服' : `${gameConfig.gameFullName} support`}
         />
@@ -388,9 +386,7 @@ export default async function SupportPage({
             id="post-update-heading"
             className="site-headline-md mt-12 text-site-on-surface"
           >
-            {zh
-              ? '更新之后才崩溃或卡顿？'
-              : 'Crashes only after a game update?'}
+            {zh ? '更新之后才崩溃或卡顿？' : 'Crashes only after a game update?'}
           </h2>
           <p className="site-body-md mt-3 text-site-on-surface-variant">
             {zh
@@ -728,9 +724,7 @@ export default async function SupportPage({
               href="#official-form"
               className="text-site-primary underline underline-offset-4"
             >
-              {zh
-                ? '跳到 S-GAME 官方客服表单 ↑'
-                : 'Jump to the S-GAME support form ↑'}
+              {zh ? '跳到 S-GAME 官方客服表单 ↑' : 'Jump to the S-GAME support form ↑'}
             </a>
           </p>
         </section>
