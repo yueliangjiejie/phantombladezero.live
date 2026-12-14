@@ -18,7 +18,8 @@ on:
         required: true
         type: string
       session:
-        description: Set by ShipSite when one of its agents needs a working copy to run commands in ("read" for one that never pushes)
+        description: Set by ShipSite when one of its agents needs a working copy
+          to run commands in ("read" for one that never pushes)
         required: false
         type: string
         default: ""
