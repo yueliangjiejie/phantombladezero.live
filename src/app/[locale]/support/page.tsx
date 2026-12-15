@@ -410,7 +410,8 @@ export default async function SupportPage({
               : ' (delete the files inside). With ray tracing off, a one-time shader recompile on the first launch after that patch is expected.'}
           </p>
           <p className="site-body-md mt-3 text-site-on-surface-variant">
-            {zh ? '完整条目与出处见' : 'Full notes and the original source:'}{' '}
+            {zh ? '完整条目与出处见' : 'Full notes and the original source:'}
+            {' '}
             <Link
               href={
                 zh
