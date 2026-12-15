@@ -55,4 +55,7 @@ src/components/site/active-fonts.ts
 coverage
 .DS_Store
 
+# Platform-injected CI files — maintained by ShipSite, never hand-formatted
+.github/
+
 src/shared/components
