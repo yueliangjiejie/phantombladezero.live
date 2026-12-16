@@ -68,3 +68,10 @@ src/app/[locale]/page.tsx
 src/app/\[locale\]/page.tsx
 src/app/[locale]/support/page.tsx
 src/app/\[locale\]/support/page.tsx
+
+# Platform-generated workflow (2026-12): shipsite-check.yml is rewritten by
+# ShipSite itself on every platform update, so hand-formatting it never
+# sticks and each regeneration re-breaks format:check. Same policy as the
+# route pages above: ignore the exact path instead of fighting the
+# formatter on a file no human maintains.
+.github/workflows/shipsite-check.yml
