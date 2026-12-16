@@ -1,12 +1,12 @@
 import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { FaqStatic } from '@/components/site/FaqStatic';
+import { setRequestLocale } from 'next-intl/server';
 import {
   buildPageMetadata,
   PageFrame,
   PageRoot,
 } from '@/components/site/PageFrame';
 import { SectionTitle } from '@/components/site/ui';
-import { setRequestLocale } from 'next-intl/server';
 
 import { Link } from '@/core/i18n/navigation';
 import { gameConfig } from '@/config/game';
