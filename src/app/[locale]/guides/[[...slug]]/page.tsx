@@ -46,6 +46,7 @@ import {
   type GuideItem,
 } from '@/config/guides-content';
 import { locales } from '@/config/locale';
+import { Link } from '@/core/i18n/navigation';
 import { localizedUrl, serializeJsonLd } from '@/shared/lib/seo';
 
 // No `revalidate`: it puts the route in ISR mode. Cloudflare Workers has no
@@ -263,6 +264,15 @@ function Hub({ locale }: { locale: string }) {
             ))}
           </div>
         )}
+        <p className="mt-8 text-site-on-surface-variant">
+          {zh ? '推荐：' : 'Featured: '}
+          <Link
+            href="/guides/combat/best-weapons"
+            className="underline underline-offset-4"
+          >
+            phantom blade zero best weapons
+          </Link>
+        </p>
       </PageFrame>
     </PageRoot>
   );
@@ -335,6 +345,17 @@ function CategoryListing({
               />
             ))}
           </div>
+        )}
+        {category === 'combat' && (
+          <p className="mt-8 text-site-on-surface-variant">
+            {zh ? '推荐：' : 'Featured: '}
+            <Link
+              href="/guides/combat/best-weapons"
+              className="underline underline-offset-4"
+            >
+              phantom blade zero best weapons
+            </Link>
+          </p>
         )}
       </PageFrame>
     </PageRoot>
