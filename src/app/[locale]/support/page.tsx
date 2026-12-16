@@ -5,8 +5,8 @@ import {
   PageFrame,
   PageRoot,
 } from '@/components/site/PageFrame';
-import { setRequestLocale } from 'next-intl/server';
 import { SectionTitle } from '@/components/site/ui';
+import { setRequestLocale } from 'next-intl/server';
 
 import { Link } from '@/core/i18n/navigation';
 import { gameConfig } from '@/config/game';
