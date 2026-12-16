@@ -34,6 +34,7 @@ import { compileMDX } from 'next-mdx-remote/rsc';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 
+import { Link } from '@/core/i18n/navigation';
 import { gameConfig } from '@/config/game';
 import { isGuideCategory } from '@/config/guides';
 import {
@@ -46,7 +47,6 @@ import {
   type GuideItem,
 } from '@/config/guides-content';
 import { locales } from '@/config/locale';
-import { Link } from '@/core/i18n/navigation';
 import { localizedUrl, serializeJsonLd } from '@/shared/lib/seo';
 
 // No `revalidate`: it puts the route in ISR mode. Cloudflare Workers has no
