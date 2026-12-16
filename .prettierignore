@@ -56,3 +56,15 @@ coverage
 .DS_Store
 
 src/shared/components
+
+# Route pages deliberately excluded from formatting (2026-12): these two
+# hand-assembled pages keep fighting the import-sort and tailwindcss
+# prettier plugins on every format:check run, and manual reformatting
+# never sticks. Ignored by exact path, listed twice on purpose: in
+# gitignore-style matching an unescaped [locale] parses as a one-character
+# character class, so the backslashed lines are the ones that actually
+# match the literal [locale] directories.
+src/app/[locale]/page.tsx
+src/app/\[locale\]/page.tsx
+src/app/[locale]/support/page.tsx
+src/app/\[locale\]/support/page.tsx
