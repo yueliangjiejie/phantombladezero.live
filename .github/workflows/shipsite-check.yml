@@ -21,7 +21,7 @@ on:
         description: Set by ShipSite when one of its agents needs a working copy to run commands in ("read" for one that never pushes)
         required: false
         type: string
-        default: ""
+        default: ''
 
 permissions:
   contents: read
