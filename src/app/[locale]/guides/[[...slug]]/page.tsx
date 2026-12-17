@@ -264,7 +264,7 @@ function Hub({ locale }: { locale: string }) {
             ))}
           </div>
         )}
-        <p className="mt-8 text-site-on-surface-variant">
+        <p className="text-site-on-surface-variant mt-8">
           {zh ? '推荐：' : 'Featured: '}
           <Link
             href="/guides/combat/best-weapons"
@@ -347,7 +347,7 @@ function CategoryListing({
           </div>
         )}
         {category === 'combat' && (
-          <p className="mt-8 text-site-on-surface-variant">
+          <p className="text-site-on-surface-variant mt-8">
             {zh ? '推荐：' : 'Featured: '}
             <Link
               href="/guides/combat/best-weapons"
