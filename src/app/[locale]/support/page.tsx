@@ -251,9 +251,7 @@ export default async function SupportPage({
         ]}
       >
         <nav
-          aria-label={
-            zh ? '常见问题快速入口' : 'Jump to common support answers'
-          }
+          aria-label={zh ? '常见问题快速入口' : 'Jump to common support answers'}
           className="mt-5 grid gap-2 border border-site-outline-variant bg-site-surface-container p-4 sm:grid-cols-2"
         >
           <a
@@ -288,9 +286,7 @@ export default async function SupportPage({
               ? '独立资料站 · 官方客服指路'
               : 'Independent guide · official support link'
           }
-          title={
-            zh ? '联系《影之刃零》客服' : `${gameConfig.gameFullName} support`
-          }
+          title={zh ? '联系《影之刃零》客服' : `${gameConfig.gameFullName} support`}
         />
         <p className="site-body-lg mt-4 max-w-[70ch] text-site-on-surface-variant">
           {zh
@@ -317,9 +313,7 @@ export default async function SupportPage({
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center py-2 text-site-primary underline underline-offset-4"
           >
-            {zh
-              ? '打开 S-GAME 官方客服表单 ↗'
-              : 'Open the S-GAME support form ↗'}
+            {zh ? '打开 S-GAME 官方客服表单 ↗' : 'Open the S-GAME support form ↗'}
           </a>
         </p>
         <AdsterraTopBanner />
@@ -392,9 +386,7 @@ export default async function SupportPage({
             id="post-update-heading"
             className="site-headline-md mt-12 text-site-on-surface"
           >
-            {zh
-              ? '更新之后才崩溃或卡顿？'
-              : 'Crashes only after a game update?'}
+            {zh ? '更新之后才崩溃或卡顿？' : 'Crashes only after a game update?'}
           </h2>
           <p className="site-body-md mt-3 text-site-on-surface-variant">
             {zh
@@ -539,9 +531,7 @@ export default async function SupportPage({
             rel="noopener noreferrer"
             className="-my-1 inline-block py-1 text-site-primary underline underline-offset-4"
           >
-            {zh
-              ? '官方客服页面及隐私说明'
-              : 'official support page and privacy notice'}
+            {zh ? '官方客服页面及隐私说明' : 'official support page and privacy notice'}
           </a>
           {zh ? '。' : '.'}
         </p>
@@ -717,9 +707,7 @@ export default async function SupportPage({
               href="#official-form"
               className="text-site-primary underline underline-offset-4"
             >
-              {zh
-                ? '跳到 S-GAME 官方客服表单 ↑'
-                : 'Jump to the S-GAME support form ↑'}
+              {zh ? '跳到 S-GAME 官方客服表单 ↑' : 'Jump to the S-GAME support form ↑'}
             </a>
           </p>
         </section>
