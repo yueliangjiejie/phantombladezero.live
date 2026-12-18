@@ -12,6 +12,9 @@
  * which run at build time under force-static — safe on Cloudflare Workers.
  */
 import { notFound } from 'next/navigation';
+import { compileMDX } from 'next-mdx-remote/rsc';
+import rehypeSlug from 'rehype-slug';
+import remarkGfm from 'remark-gfm';
 import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { ArticleFeedback } from '@/components/site/ArticleFeedback';
 import { EntityLink } from '@/components/site/entities/EntityLink';
@@ -30,9 +33,6 @@ import {
   SectionTitle,
 } from '@/components/site/ui';
 import { getMDXComponents } from '@/mdx-components';
-import { compileMDX } from 'next-mdx-remote/rsc';
-import rehypeSlug from 'rehype-slug';
-import remarkGfm from 'remark-gfm';
 
 import { Link } from '@/core/i18n/navigation';
 import { gameConfig } from '@/config/game';
@@ -459,7 +459,7 @@ async function ArticleDetail({
         <div className="prose prose-lg mt-8">{MDXContent}</div>
         {faq.length > 0 && (
           <section className="mt-12">
-            <h2 className="site-label-md text-site-on-surface mb-4">
+            <h2 className="site-label-md mb-4 text-site-on-surface">
               {zh ? '常见问题' : 'Frequently asked questions'}
             </h2>
             <FaqAccordion items={faq} />

@@ -1,6 +1,6 @@
+import { setRequestLocale } from 'next-intl/server';
 import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { FaqStatic } from '@/components/site/FaqStatic';
-import { setRequestLocale } from 'next-intl/server';
 import {
   buildPageMetadata,
   PageFrame,
