@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 import {
   LocalizedBossHub,
   localizedBossHubMetadata,
@@ -41,9 +43,9 @@ export default function Page() {
       <section style={tripleThreatCard}>
         <h2 style={tripleThreatTitle}>Босс-гайд: Тройная угроза</h2>
         <p style={tripleThreatText}>{tripleThreatIntro}</p>
-        <a href="/ru/guides/triple-threat" style={tripleThreatLink}>
+        <Link href="/ru/guides/triple-threat" style={tripleThreatLink}>
           Стратегия «Тройной угрозы» →
-        </a>
+        </Link>
       </section>
     </>
   );
