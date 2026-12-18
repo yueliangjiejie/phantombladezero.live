@@ -10,13 +10,11 @@
  */
 export const PATCH_STATUS = {
   /** PC build string as shown in the game client. */
-  buildPC: '1.0302256',
-  /** PS5 stores report the same update under this number. */
-  buildPS5: '1.302.289',
+  buildPC: '1.0304629',
   /** ISO date the current build went live. */
-  released: '2026-11-04',
-  /** ISO date we last confirmed no newer patch exists. */
-  verified: '2026-11-26',
+  released: '2026-11-28',
+  /** ISO date we last confirmed the published build. */
+  verified: '2026-12-14',
   /** Deep-dive page that expands this status. */
   href: '/guides/news/patch-history',
 } as const;
