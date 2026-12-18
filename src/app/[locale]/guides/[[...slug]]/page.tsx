@@ -34,8 +34,12 @@ import { compileMDX } from 'next-mdx-remote/rsc';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 
+import { Link } from '@/core/i18n/navigation';
 import { gameConfig } from '@/config/game';
-import { isGuideCategory } from '@/config/guides';
+import {
+  GUIDE_INTERNAL_LINKS,
+  isGuideCategory,
+} from '@/config/guides';
 import {
   extractToc,
   getAllGuides,
@@ -263,6 +267,16 @@ function Hub({ locale }: { locale: string }) {
             ))}
           </div>
         )}
+        <p className="site-body text-site-on-surface-variant mt-8">
+          {GUIDE_INTERNAL_LINKS.map((l, i) => (
+            <span key={l.href}>
+              {i > 0 ? ' · ' : ''}
+              <Link href={l.href} className="text-site-primary underline">
+                {l.label}
+              </Link>
+            </span>
+          ))}
+        </p>
       </PageFrame>
     </PageRoot>
   );
@@ -336,6 +350,16 @@ function CategoryListing({
             ))}
           </div>
         )}
+        <p className="site-body text-site-on-surface-variant mt-8">
+          {GUIDE_INTERNAL_LINKS.map((l, i) => (
+            <span key={l.href}>
+              {i > 0 ? ' · ' : ''}
+              <Link href={l.href} className="text-site-primary underline">
+                {l.label}
+              </Link>
+            </span>
+          ))}
+        </p>
       </PageFrame>
     </PageRoot>
   );

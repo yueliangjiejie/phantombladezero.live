@@ -55,6 +55,11 @@ export const GUIDE_CATEGORIES: GuideCategory[] = generatedGuideCategories.map(
   }
 );
 
+/** Curated internal links surfaced on the guides hub and category listings. */
+export const GUIDE_INTERNAL_LINKS: { href: string; label: string }[] = [
+  { href: '/guides/combat/best-weapons', label: 'best weapons' },
+];
+
 export function getCategory(slug: string): GuideCategory | undefined {
   return GUIDE_CATEGORIES.find((category) => category.slug === slug);
 }
