@@ -36,10 +36,7 @@ import remarkGfm from 'remark-gfm';
 
 import { Link } from '@/core/i18n/navigation';
 import { gameConfig } from '@/config/game';
-import {
-  GUIDE_INTERNAL_LINKS,
-  isGuideCategory,
-} from '@/config/guides';
+import { GUIDE_INTERNAL_LINKS, isGuideCategory } from '@/config/guides';
 import {
   extractToc,
   getAllGuides,
@@ -238,7 +235,7 @@ function Hub({ locale }: { locale: string }) {
               : `${gameConfig.gameFullName} guides`
           }
         />
-        <p className="site-body-lg text-site-on-surface-variant mb-10 max-w-[70ch]">
+        <p className="site-body-lg mb-10 max-w-[70ch] text-site-on-surface-variant">
           {zh
             ? `共 ${total} 篇资料，分为 ${categories.length} 个主题。选择主题查看。`
             : `${total} guide${total === 1 ? '' : 's'} across ${categories.length} categor${categories.length === 1 ? 'y' : 'ies'}. Pick a type to dive in.`}
@@ -267,7 +264,7 @@ function Hub({ locale }: { locale: string }) {
             ))}
           </div>
         )}
-        <p className="site-body text-site-on-surface-variant mt-8">
+        <p className="site-body mt-8 text-site-on-surface-variant">
           {GUIDE_INTERNAL_LINKS.map((l, i) => (
             <span key={l.href}>
               {i > 0 ? ' · ' : ''}
@@ -328,7 +325,7 @@ function CategoryListing({
           title={cat.overviewTitle ?? cat.title}
         />
         {cat.overviewDescription && (
-          <p className="site-body-lg text-site-on-surface-variant mb-10 max-w-[70ch]">
+          <p className="site-body-lg mb-10 max-w-[70ch] text-site-on-surface-variant">
             {cat.overviewDescription}
           </p>
         )}
@@ -350,7 +347,7 @@ function CategoryListing({
             ))}
           </div>
         )}
-        <p className="site-body text-site-on-surface-variant mt-8">
+        <p className="site-body mt-8 text-site-on-surface-variant">
           {GUIDE_INTERNAL_LINKS.map((l, i) => (
             <span key={l.href}>
               {i > 0 ? ' · ' : ''}
