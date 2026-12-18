@@ -1,5 +1,4 @@
 import Link from 'next/link';
-
 import { NewsHub, newsHubMetadata } from '@/components/site/LocalizedNews';
 
 export const dynamic = 'force-static';
