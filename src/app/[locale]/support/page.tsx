@@ -1,12 +1,12 @@
 import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { FaqStatic } from '@/components/site/FaqStatic';
+import { setRequestLocale } from 'next-intl/server';
 import {
   buildPageMetadata,
   PageFrame,
   PageRoot,
 } from '@/components/site/PageFrame';
 import { SectionTitle } from '@/components/site/ui';
-import { setRequestLocale } from 'next-intl/server';
 
 import { Link } from '@/core/i18n/navigation';
 import { gameConfig } from '@/config/game';
@@ -429,7 +429,7 @@ export default async function SupportPage({
           >
             {zh ? '按问题继续阅读' : 'Continue with the relevant guide'}
           </h2>
-          <ul className="site-body-md mt-4 list-disc space-y-2 pl-6 text-site-on-surface-variant">
+          <ul className="site-body-md mt-4 space-y-2 pl-6 list-disc text-site-on-surface-variant">
             <li>
               <Link
                 href={zh ? '/zh/system-requirements' : '/system-requirements'}
@@ -512,7 +512,7 @@ export default async function SupportPage({
         <h2 className="site-headline-md mt-12 text-site-on-surface">
           {zh ? '提交前准备' : 'Before submitting'}
         </h2>
-        <ul className="site-body-md mt-4 list-disc space-y-3 pl-6 text-site-on-surface-variant">
+        <ul className="site-body-md mt-4 space-y-3 pl-6 list-disc text-site-on-surface-variant">
           <li>
             {zh
               ? '选择对应平台（PlayStation、Steam 或 Epic Games Store），并填写可联系的邮箱。'
@@ -553,7 +553,7 @@ export default async function SupportPage({
             ? '客服表单处理账号与游戏问题。公告、版本、购买这些事，下面几个官方渠道更直接。'
             : 'The support form handles account and game issues. For announcements, versions and purchases, these official channels are more direct.'}
         </p>
-        <ul className="mt-5 list-disc space-y-3 pl-6">
+        <ul className="mt-5 space-y-3 pl-6 list-disc">
           {(zh
             ? [
                 {
@@ -625,7 +625,7 @@ export default async function SupportPage({
               ? '只想要答案的话看这里：下面每条一句话给结论，命中了再到上方对应板块细看排查步骤。'
               : 'Short on time? Each line below is a one-sentence answer; if one matches your case, scroll up to the matching section for the full steps.'}
           </p>
-          <ul className="site-body-md mt-4 list-disc space-y-2 pl-6 text-site-on-surface-variant">
+          <ul className="site-body-md mt-4 space-y-2 pl-6 list-disc text-site-on-surface-variant">
             {quickAnswers.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </section>
@@ -641,7 +641,7 @@ export default async function SupportPage({
               ? '客服与求助渠道按可信度分层：官方渠道才能处理账号、订单与崩溃报告；Reddit、Discord 等社区渠道适合交流经验与临时变通，信息需自行甄别。'
               : 'Where to turn, by trust level: only official channels can touch accounts, orders, or crash reports. Community spaces such as Reddit and Discord are good for player experience and workarounds — verify anything important against official sources before acting on it.'}
           </p>
-          <ul className="mt-5 list-disc space-y-3 pl-6">
+          <ul className="mt-5 space-y-3 pl-6 list-disc">
             {supportChannels.map((c) => (
               <li key={c.label} className="site-body-md">
                 <a
@@ -669,7 +669,7 @@ export default async function SupportPage({
               ? '本站为免费独立资料站：不出售任何游戏、内容或服务，没有付费墙，也不经手订单；购买与退款只发生在你下单的商店。'
               : 'This site is a free, independent reference: nothing is for sale here, there is no paywall, and no order ever passes through us — purchases and refunds live entirely with the store you bought from.'}
           </p>
-          <ul className="site-body-md mt-4 list-disc space-y-2 pl-6 text-site-on-surface-variant">
+          <ul className="site-body-md mt-4 space-y-2 pl-6 list-disc text-site-on-surface-variant">
             {purchaseItems.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </section>
@@ -685,7 +685,7 @@ export default async function SupportPage({
               ? '找客服之前，按顺序过一遍这份清单：多数启动崩溃与性能问题都能在自查中定位，也让你提交工单时信息更完整。'
               : 'Run this list in order before you contact support: most startup crashes and performance issues can be located without a ticket, and it makes any ticket you do file far more useful.'}
           </p>
-          <ol className="site-body-md mt-4 list-decimal space-y-2 pl-6 text-site-on-surface-variant">
+          <ol className="site-body-md mt-4 space-y-2 pl-6 list-decimal text-site-on-surface-variant">
             {crashSteps.map((step) => <li key={step}>{step}</li>)}
           </ol>
         </section>
@@ -701,7 +701,7 @@ export default async function SupportPage({
               ? '自查无果再求助：无论找官方客服还是在社区发帖，第一条消息就把信息给全，能省掉大部分往返。'
               : 'If the self-help above did not fix it, ask once and ask well: a complete first message saves most of the back-and-forth, whether you are filling in the official customer service form or posting for community help.'}
           </p>
-          <ul className="site-body-md mt-4 list-disc space-y-2 pl-6 text-site-on-surface-variant">
+          <ul className="site-body-md mt-4 space-y-2 pl-6 list-disc text-site-on-surface-variant">
             {askTips.map((item) => <li key={item}>{item}</li>)}
           </ul>
           <p className="site-body-md mt-4">
