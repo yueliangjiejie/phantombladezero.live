@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 import { NewsHub, newsHubMetadata } from '@/components/site/LocalizedNews';
 
 export const dynamic = 'force-static';
@@ -38,9 +40,9 @@ export default function Page() {
       <section style={tripleThreatCard}>
         <h2 style={tripleThreatTitle}>Phantom Blade Zero: Тройная угроза</h2>
         <p style={tripleThreatText}>{tripleThreatIntro}</p>
-        <a href="/ru/guides/triple-threat" style={tripleThreatLink}>
+        <Link href="/ru/guides/triple-threat" style={tripleThreatLink}>
           Читать гайд «Тройная угроза» →
-        </a>
+        </Link>
       </section>
     </>
   );
