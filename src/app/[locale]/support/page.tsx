@@ -398,26 +398,26 @@ export default async function SupportPage({
           </h2>
           <p className="site-body-md mt-3 text-site-on-surface-variant">
             {zh
-              ? 'S-GAME 在 11 月 4 日补丁说明里给了两步：先移除可能与本次更新不兼容的第三方 Mod；若仍崩溃或卡顿，清理游戏着色器缓存后重新启动。Steam 路径：'
-              : 'S-GAME’s November 4 patch notes give two steps: remove third-party mods that may be incompatible with the update, then clear the shader cache and relaunch if crashes or stuttering persist. Steam path: '}
+              ? 'S-GAME 在 11 月 28 日补丁说明中提醒：更新前移除可能不兼容的第三方 Mod；若更新后仍闪退或卡顿，可清理着色器缓存后重新启动。Steam 路径：'
+              : 'S-GAME’s November 28 patch notes advise removing third-party mods before updating, then clearing the shader cache and relaunching if crashes or stuttering persist. Steam path: '}
             <code className="site-data text-site-on-surface">
               PBZ\ProjectPBZ\Saved\Cache
             </code>
             {zh
-              ? '（删除该文件夹内的文件）。未开启光追时，更新后首次启动重新编译一次着色器属于官方说明的正常现象。'
-              : ' (delete the files inside). With ray tracing off, a one-time shader recompile on the first launch after that patch is expected.'}
+              ? '（删除该文件夹内的文件）；下次启动时游戏会重新编译着色器。'
+              : ' (delete the files inside); shaders will recompile the next time you launch the game.'}
           </p>
           <p className="site-body-md mt-3 text-site-on-surface-variant">
             {zh ? '完整条目与出处见' : 'Full notes and the original source:'}{' '}
             <Link
               href={
                 zh
-                  ? '/zh/guides/news/patch-1-0302256'
-                  : '/guides/news/patch-1-0302256'
+                  ? '/zh/guides/news/patch-1-0304629'
+                  : '/guides/news/patch-1-0304629'
               }
               className="-my-1 inline-block py-1 text-site-primary underline underline-offset-4"
             >
-              {zh ? '11 月 4 日补丁 1.0302256' : 'November 4 patch 1.0302256'}
+              {zh ? '11 月 28 日补丁 1.0304629' : 'November 28 patch 1.0304629'}
             </Link>
             {zh ? '。' : '.'}
           </p>
