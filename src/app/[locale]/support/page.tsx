@@ -251,7 +251,9 @@ export default async function SupportPage({
         ]}
       >
         <nav
-          aria-label={zh ? '常见问题快速入口' : 'Jump to common support answers'}
+          aria-label={
+            zh ? '常见问题快速入口' : 'Jump to common support answers'
+          }
           className="mt-5 grid gap-2 border border-site-outline-variant bg-site-surface-container p-4 sm:grid-cols-2"
         >
           <a
@@ -721,7 +723,9 @@ export default async function SupportPage({
               href="#official-form"
               className="text-site-primary underline underline-offset-4"
             >
-              {zh ? '跳到 S-GAME 官方客服表单 ↑' : 'Jump to the S-GAME support form ↑'}
+              {zh
+                ? '跳到 S-GAME 官方客服表单 ↑'
+                : 'Jump to the S-GAME support form ↑'}
             </a>
           </p>
         </section>
