@@ -31,7 +31,7 @@ export async function generateMetadata({
       ? 'Phantom Blade Zero support · 影之刃零官方客服与故障排查'
       : 'Phantom Blade Zero support: contact S-GAME and fix crashes, saves, refunds',
     description: zh
-      ? '《影之刃零》客服支持：账号、订单、崩溃、存档与退款问题排查，直达 S-GAME 官方客服表单。本站为独立玩家资料站。'
+      ? '《影之刃零》客服支持页：账号、订单、崩溃、存档与退款问题排查，直达 S-GAME 官方客服表单。本站为独立玩家资料站。'
       : 'Phantom Blade Zero support for account, order, and technical issues: reach the official S-GAME customer service form, plus fixes for crashes, saves, and refunds. Independent fan site.',
     path: '/support',
     locale,
