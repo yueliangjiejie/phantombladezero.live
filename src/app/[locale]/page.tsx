@@ -31,6 +31,15 @@ export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
+// strat-2026-12-19-eb8be5c5: title/description experiment for the English
+// homepage (/). Kept at the homepage entry — not in shared siteMetadata — so
+// only / picks it up; every other route and locale keeps its own metadata.
+const HOMEPAGE_SEO_EXPERIMENT = {
+  title: 'Phantom Blade Zero: Release Date, Patch Notes, Guides & PC Specs',
+  description:
+    'Independent Phantom Blade Zero reference: current build 1.0304629 (Nov 28, 2026), 39 source-linked guides, boss strategies and PC requirements.',
+} as const;
+
 export async function generateMetadata({
   params,
 }: {
@@ -41,10 +50,18 @@ export async function generateMetadata({
   // block (the SEO title), intentionally distinct from the brand/og:site_name.
   // Fall back to gameConfig so the hero never ships an empty <title>.
   const t = await getTranslations({ locale, namespace: 'common.metadata' });
-  const title = t.has('title') ? t('title') : gameConfig.siteName;
-  const description = t.has('description')
+  // strat-2026-12-19-eb8be5c5: the default-locale (English) homepage runs the
+  // experiment copy above; other locales keep their localized metadata.
+  const fallbackTitle = t.has('title') ? t('title') : gameConfig.siteName;
+  const fallbackDescription = t.has('description')
     ? t('description')
     : gameConfig.tagline;
+  const title =
+    locale === defaultLocale ? HOMEPAGE_SEO_EXPERIMENT.title : fallbackTitle;
+  const description =
+    locale === defaultLocale
+      ? HOMEPAGE_SEO_EXPERIMENT.description
+      : fallbackDescription;
 
   const canonical = localizedUrl('/', locale);
   const languages = hreflangAlternates('/');
