@@ -251,7 +251,9 @@ export default async function SupportPage({
         ]}
       >
         <nav
-          aria-label={zh ? '常见问题快速入口' : 'Jump to common support answers'}
+          aria-label={
+            zh ? '常见问题快速入口' : 'Jump to common support answers'
+          }
           className="mt-5 grid gap-2 border border-site-outline-variant bg-site-surface-container p-4 sm:grid-cols-2"
         >
           <a
@@ -286,7 +288,9 @@ export default async function SupportPage({
               ? '独立资料站 · 官方客服指路'
               : 'Independent guide · official support link'
           }
-          title={zh ? '联系《影之刃零》客服' : `${gameConfig.gameFullName} support`}
+          title={
+            zh ? '联系《影之刃零》客服' : `${gameConfig.gameFullName} support`
+          }
         />
         <p
           className="site-body-lg mt-4 max-w-[70ch] text-site-on-surface-variant"
@@ -732,7 +736,9 @@ export default async function SupportPage({
               href="#official-form"
               className="text-site-primary underline underline-offset-4"
             >
-              {zh ? '跳到 S-GAME 官方客服表单 ↑' : 'Jump to the S-GAME support form ↑'}
+              {zh
+                ? '跳到 S-GAME 官方客服表单 ↑'
+                : 'Jump to the S-GAME support form ↑'}
             </a>
           </p>
         </section>
