@@ -195,7 +195,7 @@ export default async function HomePage({
             custom event + window CustomEvent, tagged with the tool id) each
             time a homepage tool is actually used. */}
         <HomeUseTracker />
-        <div className="px-6 pt-8 mx-auto max-w-[1440px] md:px-14 md:pt-12">
+        <div className="mx-auto max-w-[1440px] px-6 pt-8 md:px-14 md:pt-12">
           <HomeBlocks blocks={heroBlocks} ctx={ctx} />
           <PatchStatus locale={locale} />
           <NewsTicker locale={locale} />
@@ -205,7 +205,7 @@ export default async function HomePage({
           </Link>
           <Link
             href="/legends"
-            className="flex items-center justify-between gap-3 px-4 py-2 my-4 min-h-11 text-sm text-site-on-surface border border-site-outline-variant hover:border-site-primary"
+            className="flex my-4 min-h-11 items-center justify-between gap-3 border border-site-outline-variant px-4 py-2 text-sm text-site-on-surface hover:border-site-primary"
           >
             <span>
               {locale === 'zh'

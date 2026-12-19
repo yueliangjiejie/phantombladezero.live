@@ -252,7 +252,7 @@ export default async function SupportPage({
       >
         <nav
           aria-label={zh ? '常见问题快速入口' : 'Jump to common support answers'}
-          className="grid gap-2 p-4 mt-5 bg-site-surface-container border border-site-outline-variant sm:grid-cols-2"
+          className="grid mt-5 gap-2 border border-site-outline-variant bg-site-surface-container p-4 sm:grid-cols-2"
         >
           <a
             className="min-h-11 text-site-primary underline underline-offset-4"
@@ -311,7 +311,7 @@ export default async function SupportPage({
             href={officialSupportUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center py-2 min-h-11 text-site-primary underline underline-offset-4"
+            className="inline-flex min-h-11 items-center py-2 text-site-primary underline underline-offset-4"
           >
             {zh
               ? '打开 S-GAME 官方客服表单 ↗'
@@ -321,7 +321,7 @@ export default async function SupportPage({
         <AdsterraTopBanner />
         <nav
           aria-label={zh ? '客服页面语言' : 'Support page languages'}
-          className="pt-5 mt-7 border-t border-site-outline-variant"
+          className="mt-7 border-t border-site-outline-variant pt-5"
         >
           <p className="site-label-sm mb-2 text-site-on-surface-variant">
             {zh ? '选择客服页面语言' : 'Read this support page in'}
@@ -330,14 +330,14 @@ export default async function SupportPage({
             <Link
               href="/support"
               aria-current={zh ? undefined : 'page'}
-              className="inline-flex items-center min-h-11 text-site-primary underline underline-offset-4"
+              className="inline-flex min-h-11 items-center text-site-primary underline underline-offset-4"
             >
               English
             </Link>
             <Link
               href="/zh/support"
               aria-current={zh ? 'page' : undefined}
-              className="inline-flex items-center min-h-11 text-site-primary underline underline-offset-4"
+              className="inline-flex min-h-11 items-center text-site-primary underline underline-offset-4"
             >
               简体中文
             </Link>
@@ -345,7 +345,7 @@ export default async function SupportPage({
               <Link
                 key={other}
                 href={`/${other}/support`}
-                className="inline-flex items-center min-h-11 text-site-primary underline underline-offset-4"
+                className="inline-flex min-h-11 items-center text-site-primary underline underline-offset-4"
               >
                 {NEWS_COPY[other].language}
               </Link>
@@ -366,13 +366,13 @@ export default async function SupportPage({
           </p>
           <nav
             aria-label={zh ? '快速定位问题' : 'Jump to a question'}
-            className="flex flex-wrap gap-2 mt-5"
+            className="flex mt-5 flex-wrap gap-2"
           >
             {(zh ? faqItemsZh : faqItemsEn).map((it, i) => (
               <a
                 key={it.id}
                 href={`#${it.id}`}
-                className="site-chip inline-flex items-center gap-2 px-3 min-h-9 text-site-on-surface-variant no-underline border border-site-outline-variant transition-colors hover:border-site-primary hover:text-site-primary"
+                className="site-chip inline-flex min-h-9 items-center gap-2 border border-site-outline-variant px-3 text-site-on-surface-variant no-underline transition-colors hover:border-site-primary hover:text-site-primary"
               >
                 <span aria-hidden className="site-data text-site-primary">
                   {String(i + 1).padStart(2, '0')}
@@ -410,7 +410,7 @@ export default async function SupportPage({
                   ? '/zh/guides/news/patch-1-0302256'
                   : '/guides/news/patch-1-0302256'
               }
-              className="inline-block py-1 -my-1 text-site-primary underline underline-offset-4"
+              className="inline-block -my-1 py-1 text-site-primary underline underline-offset-4"
             >
               {zh ? '11 月 4 日补丁 1.0302256' : 'November 4 patch 1.0302256'}
             </Link>
@@ -425,7 +425,7 @@ export default async function SupportPage({
             {zh ? '按问题继续阅读' : 'Continue with the relevant guide'}
           </h2>
           <ul
-            className="site-body-md pl-6 mt-4 space-y-2 list-disc text-site-on-surface-variant"
+            className="site-body-md mt-4 space-y-2 pl-6 list-disc text-site-on-surface-variant"
           >
             <li>
               <Link
@@ -502,7 +502,7 @@ export default async function SupportPage({
           href={officialSupportUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex px-5 py-3 mt-8 font-semibold text-site-on-primary bg-site-primary"
+          className="inline-flex mt-8 bg-site-primary px-5 py-3 font-semibold text-site-on-primary"
         >
           {zh ? '打开 S-GAME 官方客服表单' : 'Open S-GAME support form'}
         </a>
@@ -510,7 +510,7 @@ export default async function SupportPage({
           {zh ? '提交前准备' : 'Before submitting'}
         </h2>
         <ul
-          className="site-body-md pl-6 mt-4 space-y-3 list-disc text-site-on-surface-variant"
+          className="site-body-md mt-4 space-y-3 pl-6 list-disc text-site-on-surface-variant"
         >
           <li>
             {zh
@@ -537,7 +537,7 @@ export default async function SupportPage({
             href={officialSupportUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block py-1 -my-1 text-site-primary underline underline-offset-4"
+            className="inline-block -my-1 py-1 text-site-primary underline underline-offset-4"
           >
             {zh ? '官方客服页面及隐私说明' : 'official support page and privacy notice'}
           </a>
@@ -551,7 +551,7 @@ export default async function SupportPage({
             ? '客服表单处理账号与游戏问题。公告、版本、购买这些事，下面几个官方渠道更直接。'
             : 'The support form handles account and game issues. For announcements, versions and purchases, these official channels are more direct.'}
         </p>
-        <ul className="pl-6 mt-5 space-y-3 list-disc">
+        <ul className="mt-5 space-y-3 pl-6 list-disc">
           {(zh
             ? [
                 {
@@ -624,7 +624,7 @@ export default async function SupportPage({
               : 'Short on time? Each line below is a one-sentence answer; if one matches your case, scroll up to the matching section for the full steps.'}
           </p>
           <ul
-            className="site-body-md pl-6 mt-4 space-y-2 list-disc text-site-on-surface-variant"
+            className="site-body-md mt-4 space-y-2 pl-6 list-disc text-site-on-surface-variant"
           >
             {quickAnswers.map((item) => (
               <li key={item}>{item}</li>
@@ -643,7 +643,7 @@ export default async function SupportPage({
               ? '客服与求助渠道按可信度分层：官方渠道才能处理账号、订单与崩溃报告；Reddit、Discord 等社区渠道适合交流经验与临时变通，信息需自行甄别。'
               : 'Where to turn, by trust level: only official channels can touch accounts, orders, or crash reports. Community spaces such as Reddit and Discord are good for player experience and workarounds — verify anything important against official sources before acting on it.'}
           </p>
-          <ul className="pl-6 mt-5 space-y-3 list-disc">
+          <ul className="mt-5 space-y-3 pl-6 list-disc">
             {supportChannels.map((c) => (
               <li key={c.label} className="site-body-md">
                 <a
@@ -675,7 +675,7 @@ export default async function SupportPage({
               : 'This site is a free, independent reference: nothing is for sale here, there is no paywall, and no order ever passes through us — purchases and refunds live entirely with the store you bought from.'}
           </p>
           <ul
-            className="site-body-md pl-6 mt-4 space-y-2 list-disc text-site-on-surface-variant"
+            className="site-body-md mt-4 space-y-2 pl-6 list-disc text-site-on-surface-variant"
           >
             {purchaseItems.map((item) => (
               <li key={item}>{item}</li>
@@ -695,7 +695,7 @@ export default async function SupportPage({
               : 'Run this list in order before you contact support: most startup crashes and performance issues can be located without a ticket, and it makes any ticket you do file far more useful.'}
           </p>
           <ol
-            className="site-body-md pl-6 mt-4 space-y-2 list-decimal text-site-on-surface-variant"
+            className="site-body-md mt-4 space-y-2 pl-6 list-decimal text-site-on-surface-variant"
           >
             {crashSteps.map((step) => (
               <li key={step}>{step}</li>
@@ -715,7 +715,7 @@ export default async function SupportPage({
               : 'If the self-help above did not fix it, ask once and ask well: a complete first message saves most of the back-and-forth, whether you are filling in the official customer service form or posting for community help.'}
           </p>
           <ul
-            className="site-body-md pl-6 mt-4 space-y-2 list-disc text-site-on-surface-variant"
+            className="site-body-md mt-4 space-y-2 pl-6 list-disc text-site-on-surface-variant"
           >
             {askTips.map((item) => (
               <li key={item}>{item}</li>
