@@ -205,7 +205,7 @@ export default async function HomePage({
           </Link>
           <Link
             href="/legends"
-            className="border-site-outline-variant text-site-on-surface hover:border-site-primary my-4 flex min-h-11 items-center justify-between gap-3 border px-4 py-2 text-sm"
+            className="border-site-outline-variant text-site-on-surface my-4 flex min-h-11 items-center justify-between gap-3 border px-4 py-2 text-sm hover:border-site-primary"
           >
             <span>
               {locale === 'zh'
