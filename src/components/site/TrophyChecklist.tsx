@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { track } from '@/components/site/PlayerTools';
 import { Check } from 'lucide-react';
 
 import { TROPHIES, TROPHY_TOTAL } from '@/config/trophies-data';
@@ -65,6 +66,7 @@ export function TrophyChecklist({ locale = 'en' }: { locale?: string }) {
   };
 
   const toggle = (name: string) => {
+    track('trophy_toggle');
     persist(
       done.includes(name) ? done.filter((x) => x !== name) : [...done, name]
     );

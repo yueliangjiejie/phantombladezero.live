@@ -20,6 +20,7 @@
  * any refusal, which stops the && chain before the build runs.
  */
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 
 const C = {
   red: (s) => `\x1b[31m${s}\x1b[0m`,
@@ -76,6 +77,26 @@ const head = git(['rev-parse', 'HEAD']);
 // structurally always fail there. The push event itself is the guarantee the
 // rule exists for: nothing local can be behind a branch GitHub just pushed.
 // The dirty-tree check below stays active everywhere.
+// A stale preview can drop the bilingual tools even when the build succeeds.
+function requireEntry(file, marker) {
+  if (!readFileSync(file, 'utf8').includes(marker))
+    fail([file + ' missing ' + marker]);
+}
+requireEntry('src/app/[locale]/page.tsx', '<PlayerNav');
+requireEntry('src/app/[locale]/support/page.tsx', '<SupportEvents');
+requireEntry('src/components/site/PlayerTools.tsx', 'Player Action');
+for (const suffix of ['', '.zh']) {
+  for (const [page, marker] of [
+    ['guide/artbook', '<PlayerGuide kind="book"'],
+    ['guide/key-art', '<PlayerGuide kind="art"'],
+    ['combat/best-builds', '<PlayerGuide kind="build"'],
+    ['bosses/boss-order', '<BossProgressList'],
+    ['guide/trophies-and-achievements', '<TrophyChecklist'],
+    ['guide/steam-awards-2026-vote', 'title:'],
+  ])
+    requireEntry('content/guides/' + page + suffix + '.mdx', marker);
+}
+
 const inCI = process.env.GITHUB_ACTIONS === 'true';
 
 for (const ref of ['main', 'origin/main']) {

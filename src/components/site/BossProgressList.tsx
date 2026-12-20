@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { track } from '@/components/site/PlayerTools';
 import { Check } from 'lucide-react';
 
 import { BOSS_REGIONS, BOSS_TOTAL, BOSSES } from '@/config/bosses-data';
@@ -26,6 +27,7 @@ export function BossProgressList({ locale = 'en' }: { locale?: string }) {
   const [done, setDone] = useState<number[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [filter, setFilter] = useState<Filter>('all');
+  const [query, setQuery] = useState('');
   const [region, setRegion] = useState('all');
   const [confirmReset, setConfirmReset] = useState(false);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -64,6 +66,7 @@ export function BossProgressList({ locale = 'en' }: { locale?: string }) {
   };
 
   const toggle = (n: number) => {
+    track('boss_toggle');
     persist(done.includes(n) ? done.filter((x) => x !== n) : [...done, n]);
   };
 
@@ -83,6 +86,19 @@ export function BossProgressList({ locale = 'en' }: { locale?: string }) {
   };
 
   const visible = BOSSES.filter((b) => {
+    if (
+      query.trim() &&
+      ![
+        b.en,
+        b.zh,
+        String(b.n),
+        ...BOSS_REGIONS.filter((r) => r.key === b.region).flatMap((r) => [
+          r.zh,
+          r.en,
+        ]),
+      ].some((v) => v.toLowerCase().includes(query.trim().toLowerCase()))
+    )
+      return false;
     if (region !== 'all' && b.region !== region) return false;
     if (filter === 'remaining') return !doneSet.has(b.n);
     if (filter === 'guided') return Boolean(b.guide);
@@ -109,6 +125,7 @@ export function BossProgressList({ locale = 'en' }: { locale?: string }) {
 
   return (
     <section
+      id="tracker"
       className="border-site-outline-strong bg-site-surface-container mb-10 border p-5 sm:p-6"
       aria-labelledby="boss-progress-heading"
     >
@@ -192,6 +209,24 @@ export function BossProgressList({ locale = 'en' }: { locale?: string }) {
             </button>
           ))}
         </div>
+        <input
+          className="border-site-outline-strong bg-site-surface min-h-11 w-full min-w-0 border px-3 text-sm"
+          type="search"
+          aria-label={zh ? '搜索首领或区域' : 'Search bosses or regions'}
+          placeholder={
+            zh
+              ? '英文名、序号或区域，例如溪谷平原'
+              : 'Name, number or region, e.g. Zuo Shang'
+          }
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onBlur={() => {
+            if (query.trim()) track('boss_search');
+          }}
+        />
+        <span aria-live="polite">
+          {visible.length} {zh ? '场匹配' : 'matches'}
+        </span>
         <select
           aria-label={zh ? '按区域筛选' : 'Filter by region'}
           value={region}
@@ -242,7 +277,7 @@ export function BossProgressList({ locale = 'en' }: { locale?: string }) {
                       type="button"
                       aria-pressed={isDone}
                       onClick={() => toggle(b.n)}
-                      className="flex min-h-11 flex-1 items-center gap-2.5 px-2 py-1 text-left"
+                      className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 px-2 py-1 text-left"
                     >
                       <span
                         aria-hidden
@@ -258,7 +293,7 @@ export function BossProgressList({ locale = 'en' }: { locale?: string }) {
                         {String(b.n).padStart(2, '0')}
                       </span>
                       <span
-                        className={`min-w-0 flex-1 truncate text-[13px] leading-5 ${
+                        className={`min-w-0 flex-1 text-[13px] leading-5 break-words ${
                           isDone
                             ? 'text-site-on-surface-variant line-through'
                             : 'text-site-on-surface'

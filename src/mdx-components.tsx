@@ -1,6 +1,7 @@
 import React from 'react';
 import { BossProgressList } from '@/components/site/BossProgressList';
 import { PatchAge, PatchStatus } from '@/components/site/PatchStatus';
+import { PlayerGuide } from '@/components/site/PlayerTools';
 import { TrophyChecklist } from '@/components/site/TrophyChecklist';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
@@ -123,6 +124,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     Video: MdxVideo,
     table: MdxTable,
     BossProgressList,
+    PlayerGuide,
     TrophyChecklist,
     PatchStatus,
     PatchAge,
