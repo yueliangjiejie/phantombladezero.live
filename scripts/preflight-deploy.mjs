@@ -82,6 +82,9 @@ function requireEntry(file, marker) {
   if (!readFileSync(file, 'utf8').includes(marker))
     fail([file + ' missing ' + marker]);
 }
+requireEntry('src/components/site/HomeBlocks.tsx', '/wuxia-bridge.webp');
+if (!readFileSync('public/wuxia-bridge.webp').length)
+  fail(['Empty homepage illustration']);
 requireEntry('src/app/[locale]/page.tsx', '<PlayerNav');
 requireEntry('src/app/[locale]/support/page.tsx', '<SupportEvents');
 requireEntry('src/components/site/PlayerTools.tsx', 'Player Action');

@@ -641,9 +641,36 @@ function HeroBlock({
 
   return (
     <section>
-      {eyebrow}
-      <h1 className="site-display-lg text-site-on-surface">{block.title}</h1>
-      <p className="site-body-lg mt-7 max-w-[560px]">{block.description}</p>
+      <div className="relative isolate flex min-h-[280px] items-end overflow-hidden bg-[#101417] p-5 sm:min-h-[340px] sm:items-center sm:p-10 lg:min-h-[420px]">
+        <Image
+          src="/wuxia-bridge.webp"
+          alt={
+            locale === 'zh'
+              ? '原创武侠插画：雨中石桥上的剑客与山寺'
+              : 'Original illustration of a swordswoman on a rain-swept bridge overlooking a mountain temple'
+          }
+          fill
+          priority
+          unoptimized
+          className="-z-20 object-cover object-[71%_center] sm:object-[60%_center] lg:object-center"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#080e12_0%,transparent_72%)] sm:bg-[linear-gradient(90deg,#080e12ed_0%,#080e1280_40%,transparent_68%)]"
+        />
+        <div className="sm:w-[52%]">
+          <p className="mb-2 text-xs font-semibold tracking-widest text-[#f3c583] uppercase">
+            {block.eyebrow}
+          </p>
+          <h1 className="text-[clamp(2rem,5vw,5rem)] leading-[1.05] font-bold tracking-tight text-white">
+            {block.title}
+          </h1>
+          <p className="mt-4 hidden max-w-md text-base leading-relaxed text-white sm:block">
+            {block.description}
+          </p>
+        </div>
+      </div>
+      <p className="mt-4 text-sm sm:hidden">{block.description}</p>
       <div className="mt-6 flex flex-wrap gap-2.5">{chips}</div>
       <form
         action={locale === 'zh' ? '/zh/search' : '/search'}
