@@ -5,6 +5,7 @@ import {
   PageFrame,
   PageRoot,
 } from '@/components/site/PageFrame';
+import { SupportEvents } from '@/components/site/PlayerTools';
 import { SectionTitle } from '@/components/site/ui';
 import { setRequestLocale } from 'next-intl/server';
 
@@ -250,6 +251,7 @@ export default async function SupportPage({
           { label: zh ? '官方客服' : 'Official support', href: '/support' },
         ]}
       >
+        <SupportEvents />
         <nav
           aria-label={
             zh ? '常见问题快速入口' : 'Jump to common support answers'
@@ -258,24 +260,28 @@ export default async function SupportPage({
         >
           <a
             className="text-site-primary min-h-11 underline underline-offset-4"
+            data-player-action="support_topic"
             href="#support-faq-1"
           >
             {zh ? '崩溃、黑屏与卡加载' : 'Crashes, black screens, and loading'}
           </a>
           <a
             className="text-site-primary min-h-11 underline underline-offset-4"
+            data-player-action="support_topic"
             href="#support-faq-2"
           >
             {zh ? '存档损坏或丢失' : 'Lost or corrupted saves'}
           </a>
           <a
             className="text-site-primary min-h-11 underline underline-offset-4"
+            data-player-action="support_topic"
             href="#support-faq-3"
           >
             {zh ? '退款该找谁' : 'Where to request a refund'}
           </a>
           <a
             className="text-site-primary min-h-11 underline underline-offset-4"
+            data-player-action="support_topic"
             href="#support-faq-4"
           >
             {zh ? '豪华版奖励未到账' : 'Missing Deluxe rewards'}
@@ -297,11 +303,14 @@ export default async function SupportPage({
             ? '《影之刃零》（Phantom Blade Zero）客服支持页：先从五类最常见问题的排查开始——崩溃、存档、退款、豪华版奖励、更新后崩溃；需要人工时，直达 S-GAME 官方客服表单。'
             : 'This Phantom Blade Zero support page collects fixes for the five most common issues — crashes, lost saves, refunds, Deluxe rewards, and post-update crashes — and links to the official S-GAME support form when you need a human.'}
         </p>
-        <p className="site-body-md text-site-on-surface-variant mt-3">
+        <a
+          href="#support-crash-check-heading"
+          className="text-site-primary inline-block py-3 underline"
+        >
           {zh
-            ? '也常被搜作：phantom blade zero support、影之刃零 客服、PBZ support、S-GAME 客服表单、官方 bug 反馈入口。'
-            : 'Also searched as: phantom blade zero support, PBZ support, S-GAME support form, Phantom Blade Zero contact, report a bug.'}
-        </p>
+            ? '更新后才崩溃？先记录补丁版本，再按顺序排查 →'
+            : 'Crashing after a patch? Note the version and run these checks →'}
+        </a>
         <p className="site-body-md mt-3">
           <Link
             href="/bug-report"
@@ -312,6 +321,7 @@ export default async function SupportPage({
         </p>
         <p className="site-body-md mt-6">
           <a
+            data-player-action="official_support"
             href={officialSupportUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -502,6 +512,7 @@ export default async function SupportPage({
         </p>
         <a
           id="official-form"
+          data-player-action="official_support"
           href={officialSupportUrl}
           target="_blank"
           rel="noopener noreferrer"
@@ -534,6 +545,7 @@ export default async function SupportPage({
             ? '个人信息如何处理，请阅读'
             : 'For information about personal data processing, see the'}{' '}
           <a
+            data-player-action="official_support"
             href={officialSupportUrl}
             target="_blank"
             rel="noopener noreferrer"

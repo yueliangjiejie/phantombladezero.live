@@ -5,6 +5,7 @@ import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { HomeBlocks, HomeUseTracker } from '@/components/site/HomeBlocks';
 import { NewsTicker } from '@/components/site/NewsTicker';
 import { PatchStatus } from '@/components/site/PatchStatus';
+import { PlayerNav } from '@/components/site/PlayerTools';
 import { SiteShell } from '@/components/site/SiteShell';
 import { WikiShell } from '@/components/site/WikiShell';
 import { WikiSidebar } from '@/components/site/WikiSidebar';
@@ -197,6 +198,7 @@ export default async function HomePage({
         <HomeUseTracker />
         <div className="mx-auto max-w-[1440px] px-6 pt-8 md:px-14 md:pt-12">
           <HomeBlocks blocks={heroBlocks} ctx={ctx} />
+          <PlayerNav locale={locale} />
           <PatchStatus locale={locale} />
           <NewsTicker locale={locale} />
           <AdsterraTopBanner />
