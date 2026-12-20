@@ -378,7 +378,7 @@ export default async function SupportPage({
               <a
                 key={it.id}
                 href={`#${it.id}`}
-                className="site-chip border-site-outline-variant text-site-on-surface-variant hover:border-site-primary hover:text-site-primary inline-flex min-h-9 items-center gap-2 border px-3 no-underline transition-colors"
+                className="site-chip border-site-outline-variant text-site-on-surface-variant inline-flex min-h-9 items-center gap-2 border px-3 no-underline transition-colors hover:border-site-primary hover:text-site-primary"
               >
                 <span aria-hidden className="site-data text-site-primary">
                   {String(i + 1).padStart(2, '0')}
@@ -435,7 +435,7 @@ export default async function SupportPage({
             {zh ? '按问题继续阅读' : 'Continue with the relevant guide'}
           </h2>
           <ul
-            className="site-body-md text-site-on-surface-variant mt-4 list-disc space-y-2 pl-6"
+            className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-disc"
           >
             <li>
               <Link
@@ -520,7 +520,7 @@ export default async function SupportPage({
           {zh ? '提交前准备' : 'Before submitting'}
         </h2>
         <ul
-          className="site-body-md text-site-on-surface-variant mt-4 list-disc space-y-3 pl-6"
+          className="site-body-md text-site-on-surface-variant mt-4 space-y-3 pl-6 list-disc"
         >
           <li>
             {zh
@@ -563,7 +563,7 @@ export default async function SupportPage({
             ? '客服表单处理账号与游戏问题。公告、版本、购买这些事，下面几个官方渠道更直接。'
             : 'The support form handles account and game issues. For announcements, versions and purchases, these official channels are more direct.'}
         </p>
-        <ul className="mt-5 list-disc space-y-3 pl-6">
+        <ul className="mt-5 space-y-3 pl-6 list-disc">
           {(zh
             ? [
                 {
@@ -615,7 +615,7 @@ export default async function SupportPage({
                 href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-site-on-surface hover:text-site-primary underline underline-offset-4"
+                className="text-site-on-surface underline underline-offset-4 hover:text-site-primary"
               >
                 {c.label}
               </a>
@@ -636,7 +636,7 @@ export default async function SupportPage({
               : 'Short on time? Each line below is a one-sentence answer; if one matches your case, scroll up to the matching section for the full steps.'}
           </p>
           <ul
-            className="site-body-md text-site-on-surface-variant mt-4 list-disc space-y-2 pl-6"
+            className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-disc"
           >
             {quickAnswers.map((item) => (
               <li key={item}>{item}</li>
@@ -655,14 +655,14 @@ export default async function SupportPage({
               ? '客服与求助渠道按可信度分层：官方渠道才能处理账号、订单与崩溃报告；Reddit、Discord 等社区渠道适合交流经验与临时变通，信息需自行甄别。'
               : 'Where to turn, by trust level: only official channels can touch accounts, orders, or crash reports. Community spaces such as Reddit and Discord are good for player experience and workarounds — verify anything important against official sources before acting on it.'}
           </p>
-          <ul className="mt-5 list-disc space-y-3 pl-6">
+          <ul className="mt-5 space-y-3 pl-6 list-disc">
             {supportChannels.map((c) => (
               <li key={c.label} className="site-body-md">
                 <a
                   href={c.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-site-on-surface hover:text-site-primary underline underline-offset-4"
+                  className="text-site-on-surface underline underline-offset-4 hover:text-site-primary"
                 >
                   {c.label}
                 </a>
@@ -686,7 +686,7 @@ export default async function SupportPage({
               : 'This site is a free, independent reference: nothing is for sale here, there is no paywall, and no order ever passes through us — purchases and refunds live entirely with the store you bought from.'}
           </p>
           <ul
-            className="site-body-md text-site-on-surface-variant mt-4 list-disc space-y-2 pl-6"
+            className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-disc"
           >
             {purchaseItems.map((item) => (
               <li key={item}>{item}</li>
@@ -706,7 +706,7 @@ export default async function SupportPage({
               : 'Run this list in order before you contact support: most startup crashes and performance issues can be located without a ticket, and it makes any ticket you do file far more useful.'}
           </p>
           <ol
-            className="site-body-md text-site-on-surface-variant mt-4 list-decimal space-y-2 pl-6"
+            className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-decimal"
           >
             {crashSteps.map((step) => (
               <li key={step}>{step}</li>
@@ -726,7 +726,7 @@ export default async function SupportPage({
               : 'If the self-help above did not fix it, ask once and ask well: a complete first message saves most of the back-and-forth, whether you are filling in the official customer service form or posting for community help.'}
           </p>
           <ul
-            className="site-body-md text-site-on-surface-variant mt-4 list-disc space-y-2 pl-6"
+            className="site-body-md text-site-on-surface-variant mt-4 space-y-2 pl-6 list-disc"
           >
             {askTips.map((item) => (
               <li key={item}>{item}</li>
