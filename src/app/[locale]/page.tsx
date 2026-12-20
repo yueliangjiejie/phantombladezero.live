@@ -42,9 +42,8 @@ export async function generateMetadata({
   // Fall back to gameConfig so the hero never ships an empty <title>.
   const t = await getTranslations({ locale, namespace: 'common.metadata' });
   const title = t.has('title') ? t('title') : gameConfig.siteName;
-  const description = t.has('description')
-    ? t('description')
-    : gameConfig.tagline;
+  const description =
+    t.has('description') ? t('description') : gameConfig.tagline;
 
   const canonical = localizedUrl('/', locale);
   const languages = hreflangAlternates('/');
