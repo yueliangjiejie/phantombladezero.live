@@ -1,6 +1,7 @@
 import '@/config/style/global.css';
 
 import type { Metadata, Viewport } from 'next';
+import { ClarityScript } from '@/components/site/ClarityScript';
 
 import { envConfigs } from '@/config';
 
@@ -34,14 +35,25 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Pass-through root layout. <html>/<body> are rendered in app/[locale]/layout.tsx
-// so the lang attribute can use the route locale during static generation.
-// The four news-only locales provide their own layout; root-level handlers
-// (sitemap, robots, llms.txt) need no <html>.
+// Root layout. <html>/<body> are rendered in app/[locale]/layout.tsx so the
+// lang attribute can use the route locale during static generation. The four
+// news-only locales provide their own layout; root-level handlers (sitemap,
+// robots, llms.txt) need no <html>.
+//
+// ClarityScript mounts here — above every locale layout, including the
+// news-only ones — so every document route ships the Clarity loader.
+// app/[locale]/layout.tsx also renders it inside <head>; the snippet is
+// idempotent (it returns early once window.clarity exists), so pages that
+// pass through both layouts still bootstrap Clarity exactly once.
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return children;
+  return (
+    <>
+      <ClarityScript />
+      {children}
+    </>
+  );
 }
