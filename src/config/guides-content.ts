@@ -169,7 +169,14 @@ export function getGuidesByCategory(
   category: string,
   locale = 'en'
 ): GuideItem[] {
-  return getAllGuides(locale).filter((it) => it.category === category);
+  return getAllGuides(locale).filter((it) => belongsToListing(it, category));
+}
+
+function belongsToListing(item: GuideItem, category: string) {
+  return (
+    item.category === category ||
+    (category === 'news' && item.slug === 'guide/steam-awards-2026-vote')
+  );
 }
 
 /**
@@ -250,7 +257,7 @@ export function getGuideCategories(locale = 'en'): GuideCategoryGroup[] {
           },
         }[cat.slug] ?? {})
       : {}),
-    items: all.filter((it) => it.category === cat.slug),
+    items: all.filter((it) => belongsToListing(it, cat.slug)),
   }))
     .filter((cat) => cat.items.length > 0)
     .map((cat) => ({ ...cat, count: cat.items.length }));
