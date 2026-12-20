@@ -408,7 +408,8 @@ export default async function SupportPage({
               : ' (delete the files inside); shaders will recompile the next time you launch the game.'}
           </p>
           <p className="site-body-md text-site-on-surface-variant mt-3">
-            {zh ? '完整条目与出处见' : 'Full notes and the original source:'}{' '}
+            {zh ? '完整条目与出处见' : 'Full notes and the original source:'}
+            {' '}
             <Link
               href={
                 zh
@@ -417,7 +418,9 @@ export default async function SupportPage({
               }
               className="text-site-primary -my-1 inline-block py-1 underline underline-offset-4"
             >
-              {zh ? '11 月 28 日补丁 1.0304629' : 'November 28 patch 1.0304629'}
+              {zh
+                ? '11 月 28 日补丁 1.0304629'
+                : 'November 28 patch 1.0304629'}
             </Link>
             {zh ? '。' : '.'}
           </p>
@@ -532,7 +535,8 @@ export default async function SupportPage({
         <p className="site-body-md text-site-on-surface-variant mt-6">
           {zh
             ? '个人信息如何处理，请阅读'
-            : 'For information about personal data processing, see the'}{' '}
+            : 'For information about personal data processing, see the'}
+          {' '}
           <a
             href={officialSupportUrl}
             target="_blank"
@@ -655,8 +659,7 @@ export default async function SupportPage({
                   {c.label}
                 </a>
                 <span className="text-site-on-surface-variant">
-                  {' '}
-                  — {c.desc}
+                  {' '} — {c.desc}
                 </span>
               </li>
             ))}
