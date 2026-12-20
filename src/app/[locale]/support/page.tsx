@@ -232,7 +232,8 @@ export default async function SupportPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const zh = locale === 'zh';
-  const officialSupportUrl = `https://pbz.s-game.com/support/${zh ? 'zh-CN' : 'en-US'}/`;
+  const officialSupportUrl =
+    `https://pbz.s-game.com/support/${zh ? 'zh-CN' : 'en-US'}/`;
   const extraTitles = zh ? extraTitlesZh : extraTitlesEn;
   const quickAnswers = zh ? quickAnswersZh : quickAnswersEn;
   const supportChannels = zh ? channelsZh : channelsEn;
