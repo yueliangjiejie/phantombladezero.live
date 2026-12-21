@@ -90,7 +90,7 @@ const CHECKS = [
         body.includes('<h1') &&
         body.includes('ca-pub-9996546501696954') &&
         body.includes('game-overview#buy') &&
-        !body.includes('bauval.org/22/')
+        body.includes('data-article-banner="32124212"')
       );
     },
   },
@@ -109,6 +109,7 @@ const CHECKS = [
         status === 200 &&
         body.includes('ca-pub-9996546501696954') &&
         body.includes('game-overview#buy') &&
+        !body.includes('data-article-banner') &&
         !body.includes('bauval.org/22/')
       );
     },
