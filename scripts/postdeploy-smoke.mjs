@@ -27,6 +27,38 @@ const ROUND_WAIT_MS = 5000;
 /** Every entry: { name, check(body, status, headers) } — true = healthy. */
 const CHECKS = [
   {
+    name: 'ads.txt matches AdSense publisher',
+    path: '/ads.txt',
+    async check(body, status) {
+      return (
+        status === 200 &&
+        body.includes(
+          'google.com, pub-9996546501696954, DIRECT, f08c47fec0942fa0'
+        )
+      );
+    },
+  },
+  ...['', '/zh'].flatMap((prefix) => [
+    {
+      name: prefix + ' PC checker',
+      path: prefix + '/system-requirements',
+      async check(body, status) {
+        return status === 200 && body.includes('id="pc-check"');
+      },
+    },
+    {
+      name: prefix + ' store comparison',
+      path: prefix + '/guides/guide/game-overview',
+      async check(body, status) {
+        return (
+          status === 200 &&
+          body.includes('id="buy"') &&
+          body.includes('fanatical.com/en/game/phantom-blade-zero')
+        );
+      },
+    },
+  ]),
+  {
     name: 'sitemap.xml serves URLs (was 500 when static cache went missing)',
     path: '/sitemap.xml',
     async check(body, status) {
@@ -50,13 +82,15 @@ const CHECKS = [
     },
   },
   {
-    name: 'guide detail page renders with the display banner (en boss page)',
+    name: 'guide detail page renders with store link and AdSense (en boss page)',
     path: '/guides/bosses/gold-masked-one',
     async check(body, status) {
       return (
         status === 200 &&
         body.includes('<h1') &&
-        body.includes('6c46523c21c215901cfe4737ceb7af30')
+        body.includes('ca-pub-9996546501696954') &&
+        body.includes('game-overview#buy') &&
+        !body.includes('bauval.org/22/')
       );
     },
   },
@@ -68,11 +102,14 @@ const CHECKS = [
     },
   },
   {
-    name: 'homepage loads with the 320x50 display banner',
+    name: 'homepage loads with AdSense and buying guide',
     path: '/',
     async check(body, status) {
       return (
-        status === 200 && body.includes('6c46523c21c215901cfe4737ceb7af30')
+        status === 200 &&
+        body.includes('ca-pub-9996546501696954') &&
+        body.includes('game-overview#buy') &&
+        !body.includes('bauval.org/22/')
       );
     },
   },
