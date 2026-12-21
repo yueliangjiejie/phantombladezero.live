@@ -85,11 +85,15 @@ function requireEntry(file, marker) {
 requireEntry('src/components/site/HomeBlocks.tsx', '/wuxia-bridge.webp');
 if (!readFileSync('public/wuxia-bridge.webp').length)
   fail(['Empty homepage illustration']);
+requireEntry('src/app/[locale]/system-requirements/page.tsx', '<PCCheck');
+requireEntry('src/components/site/Buying.tsx', 'fanatical.com');
+requireEntry('public/ads.txt', 'google.com, pub-9996546501696954, DIRECT');
 requireEntry('src/app/[locale]/page.tsx', '<PlayerNav');
 requireEntry('src/app/[locale]/support/page.tsx', '<SupportEvents');
 requireEntry('src/components/site/PlayerTools.tsx', 'Player Action');
 for (const suffix of ['', '.zh']) {
   for (const [page, marker] of [
+    ['guide/game-overview', '<Buying'],
     ['guide/artbook', '<PlayerGuide kind="book"'],
     ['guide/key-art', '<PlayerGuide kind="art"'],
     ['combat/best-builds', '<PlayerGuide kind="build"'],

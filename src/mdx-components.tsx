@@ -1,5 +1,6 @@
 import React from 'react';
 import { BossProgressList } from '@/components/site/BossProgressList';
+import { Buying } from '@/components/site/Buying';
 import { PatchAge, PatchStatus } from '@/components/site/PatchStatus';
 import { PlayerGuide } from '@/components/site/PlayerTools';
 import { TrophyChecklist } from '@/components/site/TrophyChecklist';
@@ -125,6 +126,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     table: MdxTable,
     BossProgressList,
     PlayerGuide,
+    Buying,
     TrophyChecklist,
     PatchStatus,
     PatchAge,

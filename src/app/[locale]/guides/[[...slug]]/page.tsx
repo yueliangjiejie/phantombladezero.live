@@ -12,7 +12,6 @@
  * which run at build time under force-static — safe on Cloudflare Workers.
  */
 import { notFound } from 'next/navigation';
-import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { ArticleFeedback } from '@/components/site/ArticleFeedback';
 import { EntityLink } from '@/components/site/entities/EntityLink';
 import { OnThisPage } from '@/components/site/OnThisPage';
@@ -434,7 +433,14 @@ async function ArticleDetail({
           locale={locale}
         />
         {toc.length > 0 && <OnThisPage items={toc} locale={locale} />}
-        <AdsterraTopBanner />
+        {item.slug !== 'guide/game-overview' && (
+          <a
+            className="text-site-primary my-4 inline-flex min-h-11 items-center underline"
+            href={(zh ? '/zh' : '') + '/guides/guide/game-overview#buy'}
+          >
+            {zh ? '比较游戏版本与购买渠道 →' : 'Compare editions and stores →'}
+          </a>
+        )}
         <div className="prose prose-lg mt-8">{MDXContent}</div>
         {faq.length > 0 && (
           <section className="mt-12">

@@ -22,6 +22,8 @@ const paths = [
   'guide/artbook',
   'guide/key-art',
   '/support',
+  '/system-requirements#pc-check',
+  'guide/game-overview#buy',
 ];
 export function PlayerNav({ locale }: { locale: string }) {
   const zh = locale === 'zh';
@@ -53,6 +55,8 @@ export function PlayerNav({ locale }: { locale: string }) {
         '数字画册',
         '美术与影像',
         '故障与客服',
+        'PC 配置测算',
+        '购买与版本',
       ]
     : [
         'Boss tracker',
@@ -61,6 +65,8 @@ export function PlayerNav({ locale }: { locale: string }) {
         'Digital artbook',
         'Art & trailers',
         'Fixes & support',
+        'Check my PC',
+        'Compare editions',
       ];
   return (
     <nav

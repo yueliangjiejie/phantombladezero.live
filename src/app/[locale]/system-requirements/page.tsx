@@ -1,3 +1,4 @@
+import { PCCheck } from '@/components/site/Buying';
 import {
   buildPageMetadata,
   PageFrame,
@@ -173,6 +174,7 @@ export default async function SystemRequirementsPage({
             : 'Summarized from S-GAME’s PC requirements announcement published August 12, 2026. Ray tracing and path tracing are separate targets in that announcement; “Not separately listed” means no separate value was provided for that tier.'}
         </p>
 
+        <PCCheck rows={rows} zh={zh} />
         <DataTable
           locale={locale}
           caption={zh ? '官方 PC 配置需求' : 'Official PC system requirements'}

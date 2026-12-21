@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { fontVars } from '@/components/site/active-fonts';
-import { AdsterraTopBanner } from '@/components/site/AdsterraAdSlots';
 import { HomeBlocks, HomeUseTracker } from '@/components/site/HomeBlocks';
 import { NewsTicker } from '@/components/site/NewsTicker';
 import { PatchStatus } from '@/components/site/PatchStatus';
@@ -201,7 +200,7 @@ export default async function HomePage({
           <PlayerNav locale={locale} />
           <PatchStatus locale={locale} />
           <NewsTicker locale={locale} />
-          <AdsterraTopBanner />
+
           <Link href="/guides" className="my-4 block text-sm">
             phantom blade zero guides
           </Link>
