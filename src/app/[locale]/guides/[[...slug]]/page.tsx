@@ -12,6 +12,7 @@
  * which run at build time under force-static — safe on Cloudflare Workers.
  */
 import { notFound } from 'next/navigation';
+import { ArticleBanner } from '@/components/site/AdsterraAdSlots';
 import { ArticleFeedback } from '@/components/site/ArticleFeedback';
 import { EntityLink } from '@/components/site/entities/EntityLink';
 import { OnThisPage } from '@/components/site/OnThisPage';
@@ -432,6 +433,7 @@ async function ArticleDetail({
           title={data.title}
           locale={locale}
         />
+        <ArticleBanner key={page.url} zh={zh} />
         {toc.length > 0 && <OnThisPage items={toc} locale={locale} />}
         {item.slug !== 'guide/game-overview' && (
           <a
