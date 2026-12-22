@@ -117,11 +117,11 @@ jobs:
   # job is that working copy: a checkout of this repository with the version
   # being worked on laid over it. It runs the commands the engineer sends and
   # reports their output, until the engineer is done or ShipSite has been
-  # quiet for five minutes. The engineer works here the way you would with a coding
-  # agent of your own: it can commit and push to a shipsite/ branch of this
-  # repository, and it operates your Cloudflare account with the access you
-  # gave ShipSite (it asks ShipSite for a short-lived token; none is stored
-  # in this repository).
+  # quiet for five minutes. The engineer works here the way you would with a
+  # coding agent of your own: it can commit and push to a shipsite/ branch of
+  # this repository, and it operates your Cloudflare account with the access
+  # you gave ShipSite (it asks ShipSite for a short-lived token; none is
+  # stored in this repository).
   session:
     name: Engineer session
     if: ${{ inputs.session != '' && inputs.session != 'read' }}
