@@ -6,7 +6,7 @@ run-name: ShipSite Check ${{ inputs.check_id }}
 # accessibility and backend checks and reports the verdict to ShipSite. It
 # runs on this repository's Actions, never deploys and never writes here.
 
-on:
+"on":
   workflow_dispatch:
     inputs:
       check_id:
