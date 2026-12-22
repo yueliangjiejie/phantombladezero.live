@@ -32,6 +32,7 @@ export function ClarityScript() {
 // the form's own behavior is untouched.
 document.addEventListener("submit",function(e){var f=e.target;if(f&&f.querySelector("#home-guide-search")){window.clarity("set","tool_reason","homepage-guide-search");window.clarity("event","home_tool_use");}},true);
 }
+`}
     </Script>
   );
 }
