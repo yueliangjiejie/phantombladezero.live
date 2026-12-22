@@ -83,7 +83,7 @@ jobs:
         env:
           SHIPSITE_CHECK_ID: ${{ inputs.check_id }}
           SHIPSITE_VERSION_ID: ${{ inputs.version_id }}
-          RULER_CACHE_FILE: ${{ github.workspace }}
+          RULER_CACHE_FILE: ${{ github.workspace
             }}/.shipsite-ruler/ruler-routes.json
           RULER_CACHE_REUSE: "1"
         run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.106.tgz
