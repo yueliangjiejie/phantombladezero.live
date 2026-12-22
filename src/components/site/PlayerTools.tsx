@@ -2,7 +2,31 @@
 
 import { useEffect, useState } from 'react';
 
+// Analytics guardrails for Plausible: events leave the browser only from the
+// production host (never on localhost, 127.0.0.1, *.shipsite.dev previews or
+// any other domain), and the same action name is sent at most once per 2 s
+// (double clicks, StrictMode double-invocations). Dedupe state is in-memory
+// only — no storage, no cookies, nothing recorded beyond the action name.
+const PRODUCTION_HOSTS = new Set([
+  'phantombladezero.live',
+  'www.phantombladezero.live',
+]);
+const DEDUPE_WINDOW_MS = 2000;
+const lastSentAt = new Map<string, number>();
+
 export function track(action: string) {
+  if (
+    typeof window === 'undefined' ||
+    !PRODUCTION_HOSTS.has(window.location.hostname)
+  ) {
+    return;
+  }
+  const now = Date.now();
+  const previous = lastSentAt.get(action);
+  if (previous !== undefined && now - previous < DEDUPE_WINDOW_MS) {
+    return;
+  }
+  lastSentAt.set(action, now);
   const client = window as Window & {
     plausible?: (name: string, options: object) => void;
   };
