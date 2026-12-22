@@ -9,6 +9,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check protected files against PR base
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git cat-file -e "$BASE:scripts/seo-baseline.json" 2>/dev/null; then
+            git diff --exit-code "$BASE" HEAD -- scripts/seo-baseline.json scripts/seo-lock.mjs
+            git show "$BASE:scripts/seo-additions.json" > "$RUNNER_TEMP/previous-seo.json"
+            echo "SEO_PREVIOUS=$RUNNER_TEMP/previous-seo.json" >> "$GITHUB_ENV"
+          fi
       - uses: pnpm/action-setup@v4
         with:
           version: 10.34.5
