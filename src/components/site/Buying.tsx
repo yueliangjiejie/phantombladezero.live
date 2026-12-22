@@ -82,6 +82,7 @@ export function Buying({ locale }: { locale: string }) {
           </a>
         ))}
       </div>
+      {owned === 0 && <PriceCompare zh={zh} />}
       {owned !== 2 && (
         <p className="my-3 text-sm">
           {zh
@@ -108,6 +109,67 @@ export function Buying({ locale }: { locale: string }) {
         →
       </a>
     </section>
+  );
+}
+
+function PriceCompare({ zh }: { zh: boolean }) {
+  const [result, setResult] = useState('');
+  return (
+    <details className="border-site-outline-variant my-4 border-y py-3">
+      <summary className="text-site-primary cursor-pointer">
+        {zh
+          ? 'Steam 和 Fanatical 哪家更便宜？'
+          : 'Compare Steam and Fanatical prices'}
+      </summary>
+      <p className="my-3 text-sm">
+        {zh
+          ? '确认激活地区和版本一致。输入同一币种的含税、含手续费结算价。'
+          : 'Check the activation region and match editions. Use the same currency and include taxes and fees.'}
+      </p>
+      <form
+        onChange={() => setResult('')}
+        onSubmit={(e) => {
+          e.preventDefault();
+          const data = new FormData(e.currentTarget);
+          const cents = (k: string) => Math.round(Number(data.get(k)) * 100);
+          const diff = cents('Steam') - cents('Fanatical');
+          const store = diff > 0 ? 'Fanatical' : 'Steam';
+          const saving = (Math.abs(diff) / 100).toFixed(2);
+          setResult(
+            diff === 0
+              ? zh
+                ? '两家同价，优先比较退款条件。'
+                : 'Same total. Compare refund terms.'
+              : store + (zh ? ' 便宜 ' : ' costs less by ') + saving
+          );
+          track('price_compare');
+        }}
+      >
+        <div className="grid gap-3 sm:grid-cols-2">
+          {['Steam', 'Fanatical'].map((name) => (
+            <label key={name} className="min-w-0">
+              {name}
+              <input
+                className={field}
+                type="number"
+                inputMode="decimal"
+                min="0"
+                max="999999999"
+                step="0.01"
+                name={name}
+                required
+              />
+            </label>
+          ))}
+        </div>
+        <button type="submit" className={link + ' mt-3'}>
+          {zh ? '计算差价' : 'Compare totals'}
+        </button>
+        <output className="mt-2 block" aria-live="polite">
+          {result}
+        </output>
+      </form>
+    </details>
   );
 }
 
@@ -230,6 +292,7 @@ export function PCCheck({
             {outcome !== 'below' && outcome !== 'unknown' && (
               <a
                 className="text-site-primary underline"
+                onClick={() => track('pc_to_buy')}
                 href={(zh ? '/zh' : '') + '/guides/guide/game-overview#buy'}
               >
                 {zh ? '比较版本与商店' : 'Compare editions and stores'} →
