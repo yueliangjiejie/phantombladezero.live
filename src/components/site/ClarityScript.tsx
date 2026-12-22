@@ -23,13 +23,15 @@ export function ClarityScript() {
     // rendered only from the root document layouts.
     // eslint-disable-next-line @next/next/no-before-interactive-script-outside-document
     <Script id="clarity-bootstrap" strategy="beforeInteractive">
-      {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${clarityId}");
+      {`if(!window.__SHIPSITE_ANALYTICS_BLOCKED){
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${clarityId}");
 // Homepage tool-use event (fact: use: not recorded). The homepage tool is the
 // hero guide-search form (#home-guide-search). A capture-phase submit
 // delegation survives hydration and records the previously-missing use event,
 // tagging the reason so the gain baseline is attributable. Additive only —
 // the form's own behavior is untouched.
-document.addEventListener("submit",function(e){var f=e.target;if(f&&f.querySelector("#home-guide-search")){window.clarity("set","tool_reason","homepage-guide-search");window.clarity("event","home_tool_use");}},true);`}
+document.addEventListener("submit",function(e){var f=e.target;if(f&&f.querySelector("#home-guide-search")){window.clarity("set","tool_reason","homepage-guide-search");window.clarity("event","home_tool_use");}},true);
+}
     </Script>
   );
 }

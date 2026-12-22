@@ -52,11 +52,37 @@ export default async function LocaleLayout({
         {/* Site-wide @graph: WebSite + Organization + VideoGame, cross-linked
          * by @id. Per-page Article JSON-LD references #website / #game. */}
         <SiteJsonLd />
+        {/* Analytics gate + Plausible manual pageview. Runs before every
+         * analytics loader. Zero send when: automation (navigator.webdriver),
+         * a QA probe marker ([data-qa] attribute, __SHIPSITE_PROBE class or
+         * sessionStorage key), or a non-production hostname (previews,
+         * localhost). Manual Plausible mode sends only a pageview whose u is
+         * origin + pathname — no query string, so /search?q= never leaves. */}
         <Script id="plausible-queue" strategy="beforeInteractive">
-          {`window.plausible = window.plausible || function(){(window.plausible.q = window.plausible.q || []).push(arguments);};`}
+          {`(function(){
+try{
+var ok = location.hostname === "phantombladezero.live" || /(^|\.)phantombladezero\.live$/.test(location.hostname);
+var probeHit = false;
+try{ probeHit = document.querySelector("[data-qa],[class*='__SHIPSITE_PROBE']") !== null; }catch(e){}
+var sessionHit = false;
+try{ sessionHit = window.sessionStorage.getItem("__SHIPSITE_PROBE") !== null; }catch(e){}
+window.__SHIPSITE_ANALYTICS_BLOCKED = !ok || navigator.webdriver === true || probeHit || sessionHit;
+}catch(e){ window.__SHIPSITE_ANALYTICS_BLOCKED = true; }
+window.plausible = window.plausible || function(){(window.plausible.q = window.plausible.q || []).push(arguments);};
+if(!window.__SHIPSITE_ANALYTICS_BLOCKED){
+window.plausible("pageview", { u: location.origin + location.pathname });
+var lastPath = location.pathname;
+var trackPage = function(){
+if(location.pathname !== lastPath){ lastPath = location.pathname; window.plausible("pageview", { u: location.origin + location.pathname }); }
+};
+var pushState = history.pushState;
+history.pushState = function(){ pushState.apply(this, arguments); trackPage(); };
+window.addEventListener("popstate", trackPage);
+}
+})();`}
         </Script>
         <Script
-          src="https://plausible.shipsolo.io/js/script.js"
+          src="https://plausible.shipsolo.io/js/script.manual.js"
           data-domain="phantombladezero.live"
           defer
           strategy="beforeInteractive"
@@ -87,7 +113,7 @@ export default async function LocaleLayout({
               {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${gaId}');`}
+if (!window.__SHIPSITE_ANALYTICS_BLOCKED) { gtag('config', '${gaId}'); }`}
             </Script>
           </>
         )}
