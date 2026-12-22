@@ -1,7 +1,8 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { track } from '@/components/site/PlayerTools';
 
 import { Link } from '@/core/i18n/navigation';
 
@@ -64,6 +65,14 @@ export function SiteSearch({
       .filter((result): result is NonNullable<typeof result> => Boolean(result))
       .sort((a, b) => a.rank - b.rank || a.title.localeCompare(b.title));
   }, [documents, normalizedQuery]);
+
+  // One analytics event per resolved search, action name only — never the
+  // query text, result entries, or any visitor data. The shared PlayerTools
+  // track() enforces the production-host guard and the 2 s dedupe window.
+  useEffect(() => {
+    if (!normalizedQuery) return;
+    track(results.length > 0 ? 'search_complete' : 'search_empty');
+  }, [normalizedQuery, results.length]);
 
   return (
     <div>
