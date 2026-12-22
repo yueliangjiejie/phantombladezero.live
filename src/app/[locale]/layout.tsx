@@ -52,15 +52,66 @@ export default async function LocaleLayout({
         {/* Site-wide @graph: WebSite + Organization + VideoGame, cross-linked
          * by @id. Per-page Article JSON-LD references #website / #game. */}
         <SiteJsonLd />
-        <Script id="plausible-queue" strategy="beforeInteractive">
-          {`window.plausible = window.plausible || function(){(window.plausible.q = window.plausible.q || []).push(arguments);};`}
+        {/* Plausible: single instance, gated + manual pageview mode.
+         * Blocked (no request at all) when ANY of:
+         *  - hostname is not the production domain (preview/non-prod → zero send)
+         *  - navigator.webdriver is true (automated browsers)
+         *  - a QA/probe marker is present: window.__SHIPSITE_PROBE,
+         *    sessionStorage['__SHIPSITE_PROBE'], or [data-qa]/[data-qa-probe]/
+         *    [data-shipsite-probe] in the DOM (checked after DOM parse so
+         *    body-level markers are seen).
+         * Manual mode: script.manual.js only. Pageviews are sent explicitly
+         * with u = origin + pathname (query string stripped), so /search's q
+         * never reaches Plausible. Event names sent by components via the
+         * window.plausible queue are unchanged. */}
+        <Script id="plausible-loader" strategy="beforeInteractive">
+          {`(function(){
+  function isProbe(){
+    if (window.__SHIPSITE_PROBE === true) return true;
+    try { if (sessionStorage.getItem('__SHIPSITE_PROBE')) return true; } catch(e){}
+    try { if (!!document.querySelector('[data-qa],[data-qa-probe],[data-shipsite-probe]')) return true; } catch(e){}
+    return false;
+  }
+  function blocked(){
+    return location.hostname !== 'phantombladezero.live'
+      || navigator.webdriver === true
+      || isProbe();
+  }
+  window.plausible = window.plausible || function(){(window.plausible.q = window.plausible.q || []).push(arguments);};
+  function cleanUrl(){ return location.origin + location.pathname; }
+  function start(){
+    if (window.__PBZ_PLAUSIBLE_STARTED) return;
+    window.__PBZ_PLAUSIBLE_STARTED = true;
+    if (blocked()) {
+      window.plausible = function(){};
+      window.plausible.q = [];
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'https://plausible.shipsolo.io/js/script.manual.js';
+    s.setAttribute('data-domain', 'phantombladezero.live');
+    s.defer = true;
+    document.head.appendChild(s);
+    var last = cleanUrl();
+    function pageview(){
+      var u = cleanUrl();
+      if (u === last) return;
+      last = u;
+      window.plausible('pageview', { u: u });
+    }
+    var push = history.pushState, replace = history.replaceState;
+    history.pushState = function(){ push.apply(this, arguments); pageview(); };
+    history.replaceState = function(){ replace.apply(this, arguments); pageview(); };
+    window.addEventListener('popstate', pageview);
+    window.plausible('pageview', { u: cleanUrl() });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();`}
         </Script>
-        <Script
-          src="https://plausible.shipsolo.io/js/script.js"
-          data-domain="phantombladezero.live"
-          defer
-          strategy="beforeInteractive"
-        />
         {/* First-party, cookieless traffic + geo collector (MoonAI infra).
          * sessionStorage (not cookies) → page_path / referrer host / device
          * type / engagement seconds only. Passed via next/script so
