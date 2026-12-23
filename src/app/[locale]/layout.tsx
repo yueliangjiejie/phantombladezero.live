@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
+import { AnalyticsScript } from '@/components/site/AnalyticsScript';
 import { BackToTop } from '@/components/site/BackToTop';
 import { ClarityScript } from '@/components/site/ClarityScript';
 import { SiteJsonLd } from '@/components/site/SiteJsonLd';
@@ -52,28 +53,10 @@ export default async function LocaleLayout({
         {/* Site-wide @graph: WebSite + Organization + VideoGame, cross-linked
          * by @id. Per-page Article JSON-LD references #website / #game. */}
         <SiteJsonLd />
-        <Script id="plausible-queue" strategy="beforeInteractive">
-          {`window.plausible = window.plausible || function(){(window.plausible.q = window.plausible.q || []).push(arguments);};`}
+        <AnalyticsScript />
+        <Script id="moonai-traffic" strategy="afterInteractive">
+          {`if(window.pbzCanTrack?.()){var s=document.createElement('script');s.src='https://moonai-geo.com/site-traffic.js';s.dataset.siteId='6f3fd539-3a15-4dfb-bfc6-cff769db3bbf';s.dataset.endpoint='https://api.moonai-geo.com/functions/v1/collect-site-traffic';s.async=true;document.head.appendChild(s);}`}
         </Script>
-        <Script
-          src="https://plausible.shipsolo.io/js/script.js"
-          data-domain="phantombladezero.live"
-          defer
-          strategy="beforeInteractive"
-        />
-        {/* First-party, cookieless traffic + geo collector (MoonAI infra).
-         * sessionStorage (not cookies) → page_path / referrer host / device
-         * type / engagement seconds only. Passed via next/script so
-         * document.currentScript.dataset resolves; afterInteractive keeps it
-         * off the first-paint critical path. */}
-        <Script
-          id="moonai-traffic"
-          src="https://moonai-geo.com/site-traffic.js"
-          data-site-id="6f3fd539-3a15-4dfb-bfc6-cff769db3bbf"
-          data-endpoint="https://api.moonai-geo.com/functions/v1/collect-site-traffic"
-          defer
-          strategy="afterInteractive"
-        />
         {/* GA must load in <head> with beforeInteractive — afterInteractive at
          * the end of <body> can miss the initial pageview on fast navigations,
          * so analytics under-reports. See docs/PITFALLS.md. */}
@@ -87,7 +70,7 @@ export default async function LocaleLayout({
               {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${gaId}');`}
+if(window.pbzCanTrack?.())gtag('config', '${gaId}',{page_location:location.origin+location.pathname});`}
             </Script>
           </>
         )}

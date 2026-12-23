@@ -76,7 +76,7 @@ export function Buying({ locale }: { locale: string }) {
             key={name}
             href={url}
             className={link}
-            onClick={() => track('store_' + name.split(' ')[0] + ('_' + owned))}
+            onClick={() => track('external_store_click')}
           >
             {name} ↗
           </a>

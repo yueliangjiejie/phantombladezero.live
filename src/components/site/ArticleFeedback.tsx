@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { Check, ThumbsDown, ThumbsUp } from 'lucide-react';
 
+import { trackPlausible } from '@/shared/lib/site-analytics';
+
 type Vote = 'helpful' | 'not-helpful';
 
 export function ArticleFeedback({
@@ -24,13 +26,7 @@ export function ArticleFeedback({
   const submit = (nextVote: Vote) => {
     setVote(nextVote);
     window.localStorage.setItem(storageKey, nextVote);
-    const analyticsWindow = window as Window & {
-      plausible?: (
-        event: string,
-        options: { props: Record<string, string> }
-      ) => void;
-    };
-    analyticsWindow.plausible?.('Article Feedback', {
+    trackPlausible('Article Feedback', {
       props: { article: articleSlug, vote: nextVote, locale },
     });
   };

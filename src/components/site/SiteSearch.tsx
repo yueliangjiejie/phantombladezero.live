@@ -1,7 +1,8 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { track } from '@/components/site/PlayerTools';
 
 import { Link } from '@/core/i18n/navigation';
 
@@ -64,6 +65,14 @@ export function SiteSearch({
       .filter((result): result is NonNullable<typeof result> => Boolean(result))
       .sort((a, b) => a.rank - b.rank || a.title.localeCompare(b.title));
   }, [documents, normalizedQuery]);
+
+  const lastReported = useRef('');
+  useEffect(() => {
+    if (normalizedQuery && lastReported.current !== normalizedQuery) {
+      lastReported.current = normalizedQuery;
+      track('search_complete');
+    }
+  }, [normalizedQuery]);
 
   return (
     <div>

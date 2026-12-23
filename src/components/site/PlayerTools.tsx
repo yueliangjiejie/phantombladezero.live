@@ -2,11 +2,10 @@
 
 import { useEffect, useState } from 'react';
 
+import { trackPlausible } from '@/shared/lib/site-analytics';
+
 export function track(action: string) {
-  const client = window as Window & {
-    plausible?: (name: string, options: object) => void;
-  };
-  client.plausible?.('Player Action', {
+  trackPlausible('Player Action', {
     interactive: false,
     props: {
       action,

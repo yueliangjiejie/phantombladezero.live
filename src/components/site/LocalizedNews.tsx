@@ -4,8 +4,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import Script from 'next/script';
 import { fontVars } from '@/components/site/active-fonts';
+import { AnalyticsScript } from '@/components/site/AnalyticsScript';
 import { BackToTop } from '@/components/site/BackToTop';
 import { ClarityScript } from '@/components/site/ClarityScript';
 import { LocalizedSearchBox } from '@/components/site/LocalizedSearchBox';
@@ -177,19 +177,9 @@ export function NewsLayout({
           crossOrigin="anonymous"
           async
         />
+        <AnalyticsScript />
         <ClarityScript />
       </head>
-      <>
-        <Script id="plausible-queue" strategy="afterInteractive">
-          {`window.plausible = window.plausible || function(){(window.plausible.q = window.plausible.q || []).push(arguments);};`}
-        </Script>
-        <Script
-          src="https://plausible.shipsolo.io/js/script.js"
-          data-domain="phantombladezero.live"
-          defer
-          strategy="afterInteractive"
-        />
-      </>
       <body className={`${fontVars} min-h-screen bg-[#090c0d] text-[#e9e4d8]`}>
         <header className="border-b border-[#9b824c]/40 bg-[#0e1213]/90">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">

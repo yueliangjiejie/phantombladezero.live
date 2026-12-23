@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Check, Copy, Share2 } from 'lucide-react';
 
 import { legendsCopy } from '@/config/legends-copy';
+import { trackPlausible } from '@/shared/lib/site-analytics';
 
 export function ShareActions({
   url,
@@ -23,13 +24,7 @@ export function ShareActions({
     try {
       await navigator.clipboard.writeText(url);
       setState('copied');
-      const analyticsWindow = window as Window & {
-        plausible?: (
-          event: string,
-          options: { props: { path: string } }
-        ) => void;
-      };
-      analyticsWindow.plausible?.(
+      trackPlausible(
         kind === 'guide' ? 'Guide Link Copied' : 'Legends Link Copied',
         {
           props: { path: new URL(url).pathname },
