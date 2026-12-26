@@ -17,6 +17,11 @@ const CACHE_CONTROL = 'public, s-maxage=3600, stale-while-revalidate=14400';
 export async function middleware(request: NextRequest) {
   const response = intlMiddleware(request);
 
+  // This guide exists only in English. Avoid advertising a missing translation.
+  if (request.nextUrl.pathname === '/support/ps5-crashing') {
+    response.headers.delete('Link');
+  }
+
   response.headers.set('Cache-Control', CACHE_CONTROL);
   response.headers.set('CDN-Cache-Control', CACHE_CONTROL);
   response.headers.set('Cloudflare-CDN-Cache-Control', CACHE_CONTROL);
