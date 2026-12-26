@@ -233,31 +233,37 @@ export function MobileNav({
                 {locale === 'zh' ? '语言' : 'Language'}
               </p>
               <ul className="flex flex-wrap gap-x-5 gap-y-2">
-                {locales.map((itemLocale) => (
-                  <li key={itemLocale}>
-                    {/* Same default-locale exception as LocaleSwitcher: an
+                {locales
+                  .filter(
+                    (lang) =>
+                      pathname !== '/support/ps5-crashing' ||
+                      lang === defaultLocale
+                  )
+                  .map((itemLocale) => (
+                    <li key={itemLocale}>
+                      {/* Same default-locale exception as LocaleSwitcher: an
                         explicit locale="en" makes next-intl emit `/en/...`,
                         which middleware 307s away. See that file for detail. */}
-                    {itemLocale === defaultLocale ? (
-                      <NextLink
-                        href={pathname}
-                        onClick={() => setOpen(false)}
-                        className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm whitespace-nowrap"
-                      >
-                        {localeNames[itemLocale] ?? itemLocale.toUpperCase()}
-                      </NextLink>
-                    ) : (
-                      <Link
-                        href={pathname}
-                        locale={itemLocale}
-                        onClick={() => setOpen(false)}
-                        className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm whitespace-nowrap"
-                      >
-                        {localeNames[itemLocale] ?? itemLocale.toUpperCase()}
-                      </Link>
-                    )}
-                  </li>
-                ))}
+                      {itemLocale === defaultLocale ? (
+                        <NextLink
+                          href={pathname}
+                          onClick={() => setOpen(false)}
+                          className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm whitespace-nowrap"
+                        >
+                          {localeNames[itemLocale] ?? itemLocale.toUpperCase()}
+                        </NextLink>
+                      ) : (
+                        <Link
+                          href={pathname}
+                          locale={itemLocale}
+                          onClick={() => setOpen(false)}
+                          className="text-site-on-surface-variant hover:text-site-primary -my-1.5 inline-block py-1.5 text-sm whitespace-nowrap"
+                        >
+                          {localeNames[itemLocale] ?? itemLocale.toUpperCase()}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
                 {isPublishedInternationalPath(pathname) &&
                   NEWS_LOCALES.map((newsLocale) => (
                     <li key={newsLocale}>

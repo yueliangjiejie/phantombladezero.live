@@ -698,6 +698,14 @@ export default async function SupportPage({
           >
             {extraTitles.crashCheck}
           </h2>
+          {!zh && (
+            <Link
+              className="text-site-primary inline-block py-3 underline"
+              href="/support/ps5-crashing"
+            >
+              Playing on PS5? Check disc, download and save issues →
+            </Link>
+          )}
           <p className="site-body-md text-site-on-surface-variant mt-3">
             {zh
               ? '找客服之前，按顺序过一遍这份清单：多数启动崩溃与性能问题都能在自查中定位，也让你提交工单时信息更完整。'
