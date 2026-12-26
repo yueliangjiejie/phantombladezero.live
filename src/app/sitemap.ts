@@ -262,5 +262,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: languageAlternates(pagePath),
     }))
   );
-  return [...published, ...localizedPages];
+  return [
+    ...published,
+    ...localizedPages,
+    {
+      url: SITE + '/support/ps5-crashing',
+      lastModified: '2026-12-26',
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+  ];
 }

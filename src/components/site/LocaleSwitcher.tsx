@@ -37,35 +37,40 @@ export function LocaleSwitcher() {
           <span>{locale === 'zh' ? '语言' : 'Language'}</span>
         </summary>
         <div className="border-site-outline bg-site-surface absolute top-full right-0 z-50 mt-1 min-w-[168px] border py-1 shadow-lg">
-          {locales.map((l) =>
-            // The default locale is unprefixed (`as-needed`), so an explicit
-            // `locale="en"` must NOT be handed to next-intl's Link: it renders
-            // `/en/guides/...`, which the middleware then 307s to `/guides/...`.
-            // Every page emitted one such link, so crawlers discovered an /en/
-            // twin of the whole site: Ahrefs reported 136 redirects and Google
-            // got a redirecting internal link on every URL. Plain next/link keeps
-            // it one hop.
-            l === defaultLocale ? (
-              <NextLink
-                key={l}
-                href={pathname}
-                className="text-site-on-surface-variant hover:bg-site-surface-container hover:text-site-primary block px-4 py-2 whitespace-nowrap transition-colors"
-                style={{ fontFamily: 'var(--font-site-body)', fontSize: 13 }}
-              >
-                {localeNames[l] ?? l.toUpperCase()}
-              </NextLink>
-            ) : (
-              <Link
-                key={l}
-                href={pathname}
-                locale={l}
-                className="text-site-on-surface-variant hover:bg-site-surface-container hover:text-site-primary block px-4 py-2 whitespace-nowrap transition-colors"
-                style={{ fontFamily: 'var(--font-site-body)', fontSize: 13 }}
-              >
-                {localeNames[l] ?? l.toUpperCase()}
-              </Link>
+          {locales
+            .filter(
+              (lang) =>
+                pathname !== '/support/ps5-crashing' || lang === defaultLocale
             )
-          )}
+            .map((l) =>
+              // The default locale is unprefixed (`as-needed`), so an explicit
+              // `locale="en"` must NOT be handed to next-intl's Link: it renders
+              // `/en/guides/...`, which the middleware then 307s to `/guides/...`.
+              // Every page emitted one such link, so crawlers discovered an /en/
+              // twin of the whole site: Ahrefs reported 136 redirects and Google
+              // got a redirecting internal link on every URL. Plain next/link keeps
+              // it one hop.
+              l === defaultLocale ? (
+                <NextLink
+                  key={l}
+                  href={pathname}
+                  className="text-site-on-surface-variant hover:bg-site-surface-container hover:text-site-primary block px-4 py-2 whitespace-nowrap transition-colors"
+                  style={{ fontFamily: 'var(--font-site-body)', fontSize: 13 }}
+                >
+                  {localeNames[l] ?? l.toUpperCase()}
+                </NextLink>
+              ) : (
+                <Link
+                  key={l}
+                  href={pathname}
+                  locale={l}
+                  className="text-site-on-surface-variant hover:bg-site-surface-container hover:text-site-primary block px-4 py-2 whitespace-nowrap transition-colors"
+                  style={{ fontFamily: 'var(--font-site-body)', fontSize: 13 }}
+                >
+                  {localeNames[l] ?? l.toUpperCase()}
+                </Link>
+              )
+            )}
           {isPublishedInternationalPath(pathname) &&
             NEWS_LOCALES.map((newsLocale) => (
               <a
